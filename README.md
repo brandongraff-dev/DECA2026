@@ -26,7 +26,7 @@ Credits and licenses: `ATTRIBUTION.md`.
 | `sim/` | CesiumJS + satellite.js simulation source (published as the artifact) |
 | `offline/OrbitalCurbside-Demo/` | No-internet demo package with launchers |
 | `paper/`, `onepager/` | Paper and summary (HTML template + build script + PDF) |
-| `deck/` | Snapshot of the Slides-artifact deck: slide HTML, images, PDF, speaker notes (`build_deck.py` rebuilds). The editable deck is the Slides artifact; re-export if you edit it there |
+| `deck/` | Pitch deck: slide HTML, images, PDF, speaker notes. `make_slides.py` holds the slide design and writes `slides/*.html` (speaker notes are kept); `build_deck.py` then builds the PDF. The older Slides artifact still has the previous design |
 | `research/` | Sourced inputs, verified expert and industry contacts, outreach tracker |
 | `model/` | 3D concept truck + journey (three.js, offline). Sized from `model/data/truck.json` (`engine/scripts/export_model.py`). Earth from NASA imagery (`model/earth.js`) |
 | `video/` | `OrbitalCurbside_demo.mp4`, the 2½-minute backup video of the demo, and `record_video.py`, which renders it frame by frame from the offline demo (about 80 min) |
@@ -51,6 +51,6 @@ python -m scripts.export_sim                # data for the 3D simulation
 python -m scripts.export_model              # numbers for the 3D truck model
 cd .. && python sim/build_offline.py        # offline demo package
 python paper/build_paper.py                  # paper PDF (needs playwright)
-python deck/build_deck.py                    # deck PDF + speaker notes (needs playwright)
+python deck/make_slides.py && python deck/build_deck.py   # deck design -> slides, then PDF + speaker notes (needs playwright)
 ```
 Data note: CelesTrak needs a browser-like User-Agent from some networks; it also rate-limits, so download politely.

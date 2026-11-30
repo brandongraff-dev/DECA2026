@@ -5,7 +5,7 @@ Outputs (in deck/):
   OrbitalCurbside_deck.pdf    1920x1080 pages, fonts embedded (works offline; bring on USB)
   speaker_notes.md            the word-for-word script for every slide
 
-The live, editable deck is the Slides artifact; this is the backup copy.
+The slide design is written by deck/make_slides.py; run that first if you change the design.
 Run: .venv/bin/python deck/build_deck.py
 """
 import html
@@ -58,6 +58,9 @@ table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-weight: 600; padding: 14px 18px; border-bottom: 2px solid currentColor; }
 td { padding: 14px 18px; vertical-align: top; border-bottom: 1px solid rgba(128,128,128,0.25); line-height: 1.3; }
 u { text-decoration-color: #E8620C; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+section::after { content: ""; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
+  background: url(assets/grain_dark.png); }
+section[data-theme="light"]::after { background: url(assets/grain_light.png); }
 """
 
 

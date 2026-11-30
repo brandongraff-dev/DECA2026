@@ -78,6 +78,10 @@
     "ibm-plex-mono": {
       "family": "IBM Plex Mono",
       "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap"
+    },
+    "caveat": {
+      "family": "Caveat",
+      "href": "https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&display=swap"
     }
   },
   "designSystems": []
