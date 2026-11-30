@@ -577,7 +577,7 @@ S["demo"] = section("demo", D,
     + f'<div style="{ABS};left:830px;top:0;width:300px;height:1080px;'
       f'background:linear-gradient(90deg, rgba(0,0,0,0) 0%, {D["bg"]} 100%)"></div>'
     + col(
-        p("One pickup, start to finish", 26, D["acc"], "font-weight:600")
+        p("One trip, step by step", 26, D["acc"], "font-weight:600")
         + h("Watch one trip: 10 pickups, 16 months.", 76, extra="margin-top:10px")
         + row(_demo("10", "old stages removed", True) + _demo("490", "days, launch to last stop")
               + _demo("198 kg", "of xenon fuel"),

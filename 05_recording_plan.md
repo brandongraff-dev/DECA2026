@@ -1,6 +1,6 @@
 # Videos
 
-**In the deck:** `video/OrbitalCurbside_pitch.mp4` (16 s, silent, captions on screen) loops by itself on slide 15 of `deck/OrbitalCurbside_present.html`. What to say over it is in the slide-15 speaker notes. `OrbitalCurbside_pitch.gif` is the same clip for PowerPoint or Google Slides. Re-make it with `python video/record_pitch.py`, then `python deck/build_present.py`.
+**In the deck:** `video/OrbitalCurbside_pitch.mp4` (40 s, silent, captions on screen) is on slide 15 of `deck/OrbitalCurbside_present.html`: each press of Next plays one of its ten steps and then holds. What to say at each step is in the slide-15 speaker notes. `OrbitalCurbside_pitch.gif` is a short loop of the pickup for PowerPoint or Google Slides. Re-make it with `python video/record_pitch.py`, then `python deck/build_present.py`.
 
 The rest of this page is about the older, longer walk-through video.
 

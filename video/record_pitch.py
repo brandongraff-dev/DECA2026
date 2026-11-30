@@ -1,16 +1,21 @@
-"""Render the short pitch clip: one pickup, start to finish, in about 16 seconds, as a loop.
+"""Render the pitch clip: one trip in ten short steps, from launch to the tenth stop.
 
     python video/record_pitch.py
 
-Writes video/OrbitalCurbside_pitch.mp4 (plays on a loop inside slide 15 of the presenting copy of
-the deck, see deck/build_present.py) and video/OrbitalCurbside_pitch.gif (drops into PowerPoint or
-Google Slides). Silent, with captions on screen. The shots come from the cinematic cut of the 3D
-model (model/index.html#cine); SHOTS below picks the moments and how fast each one plays.
+Writes, in video/:
+  OrbitalCurbside_pitch.mp4    the clip (about 40 s, silent, captions on screen)
+  OrbitalCurbside_pitch.json   where each step ends, so the deck can stop there and wait for you
+  OrbitalCurbside_pitch.gif    a short loop of the pickup itself, for PowerPoint or Google Slides
+
+In the presenting copy of the deck (deck/build_present.py) the clip sits on slide 15 and plays one
+step per press of Next. The shots come from the cinematic cut of the 3D model
+(model/index.html#cine); STEPS below picks the moments and how fast each one plays.
 Frames are rendered in headless Chromium with software WebGL by several workers, then encoded
-with ffmpeg. About 10 minutes.
+with ffmpeg. About 20 minutes.
 """
 import base64
 import functools
+import json
 import http.server
 import os
 import shutil
@@ -25,24 +30,32 @@ ROOT = Path(__file__).resolve().parents[1]
 W, H = 1280, 720
 FPS = int(os.environ.get("VIDEO_FPS", 24))      # VIDEO_FPS=2 for a quick test
 WORKERS = int(os.environ.get("VIDEO_WORKERS", 4))
-# (start, end) in seconds of the cinematic cut, and how long the shot lasts in the clip
-SHOTS = [
-    (18.3, 21.0, 2.0),    # over the truck's shoulder: there is the old rocket stage
-    (29.0, 33.5, 2.5),    # the arm grabs it and the spin stops
-    (33.9, 38.4, 3.0),    # close-up: a kit clips on
-    (42.5, 48.0, 2.5),    # the truck backs off and the kit fires
-    (49.0, 52.8, 2.0),    # weeks later it burns up
-    (54.3, 62.0, 2.6),    # the other nine stops, counted
-    (62.2, 63.9, 2.0),    # ten pickups, one trip, the price
+# Each step: a name, then its shots as (start, end) in seconds of the cinematic cut plus how long
+# the shot lasts in the clip. The clip stops on the last frame of every step.
+STEPS = [
+    ("Launch", [(0.4, 4.97, 4.0)]),
+    ("Unfold", [(5.2, 10.97, 4.6)]),
+    ("Climb", [(11.2, 17.97, 4.2)]),
+    ("Meet stop 1", [(18.3, 21.0, 2.4), (22.5, 27.9, 3.2)]),
+    ("Grab it", [(28.6, 33.5, 3.8)]),
+    ("Clip on a kit", [(33.9, 38.4, 4.6)]),
+    ("Fire the kit", [(42.3, 48.2, 4.0)]),
+    ("It burns up", [(48.6, 52.9, 3.4)]),
+    ("Drive on", [(54.3, 62.0, 4.4)]),
+    ("Ten pickups", [(62.2, 63.95, 1.8)]),
 ]
+GIF_STEPS = range(3, 10)                         # the gif loops the pickup itself
 
 
 def frame_times():
-    out = []
-    for a, b, d in SHOTS:
-        n = round(d * FPS)
-        out += [a + (b - a) * k / n for k in range(n)]
-    return out
+    """Cine time of every frame, and the frame number just past the end of each step."""
+    times, ends = [], []
+    for _, shots in STEPS:
+        for a, b, d in shots:
+            n = round(d * FPS)
+            times += [a + (b - a) * k / (n - 1) for k in range(n)]
+        ends.append(len(times))
+    return times, ends
 
 
 WAIT_RENDER = "() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))"
@@ -66,7 +79,7 @@ def worker(index: int, frames_dir: Path):
         page.goto(f"http://127.0.0.1:{httpd.server_address[1]}/index.html#cine")
         page.wait_for_function("window.__ready === true", timeout=120000)
         page.wait_for_timeout(1500)
-        times = frame_times(); n = len(times)
+        times, _ = frame_times(); n = len(times)
         for k in range(index, n, WORKERS):                       # every WORKERS-th frame
             out = frames_dir / f"f{k:05d}.jpg"
             if out.exists():
@@ -88,15 +101,20 @@ def main():
     procs = [subprocess.Popen([sys.executable, __file__, "--worker", str(i), str(frames)]) for i in range(WORKERS)]
     if any(p.wait() for p in procs):
         sys.exit("a render worker failed; run again with VIDEO_FRAMES=%s to resume" % frames)
+    times, ends = frame_times()
     n = len(list(frames.glob("f*.jpg")))
-    assert n == len(frame_times()), f"expected {len(frame_times())} frames, found {n}"
+    assert n == len(times), f"expected {len(times)} frames, found {n}"
     src = ["-framerate", str(FPS), "-i", str(frames / "f%05d.jpg")]
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *src,
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *src, "-g", str(FPS // 2),
                     "-c:v", "libx264", "-profile:v", "main", "-level", "4.0", "-pix_fmt", "yuv420p", "-crf", "20",
                     "-preset", "slow", "-movflags", "+faststart", str(out)], check=True)
+    out.with_suffix(".json").write_text(json.dumps(
+        {"fps": FPS, "steps": [{"name": name, "end": e / FPS} for (name, _), e in zip(STEPS, ends)]}, indent=1) + "\n")
     gif = out.with_suffix(".gif")
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *src, "-filter_complex",
-                    "fps=12,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=200:stats_mode=diff[p];"
+    a, b = ends[GIF_STEPS[0] - 1], ends[GIF_STEPS[-1]]
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-framerate", str(FPS), "-start_number", str(a),
+                    "-i", str(frames / "f%05d.jpg"), "-frames:v", str(b - a), "-filter_complex",
+                    "setpts=PTS/1.6,fps=10,scale=720:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=200:stats_mode=diff[p];"
                     "[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle", "-loop", "0", str(gif)],
                    check=True)
     if "VIDEO_FRAMES" not in os.environ:

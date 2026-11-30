@@ -154,15 +154,31 @@ Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our mode
 
 ## Slide 15: demo
 
-[CLIP CUE: in the presenting copy this slide is a 16-second clip that plays by itself on a loop. No click, no internet. It is silent, so talk over it and let it go round once or twice. P pauses; V shows the still slide instead. In the PDF this slide is a still picture. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
+[CLIP CUE: in the presenting copy, each press of Next plays one step of the trip and then freezes on its last frame until you press again. Ten steps, about 40 seconds of motion. Talk while it is frozen. Back goes one step back. A plays it straight through, S skips to the next slide. No internet needed. In the PDF this slide is a still picture. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
 
-"Here's one pickup. The truck meets an old rocket stage: nine hundred kilograms, slowly tumbling. The arm grabs on and steadies it.
+"Let me show you one trip."
 
-Then it clips on a small rocket kit, backs away, and the kit fires. Weeks later the stage burns up over the ocean.
+[Next: 1 Launch] "The truck rides a shared rocket from California, the cheapest seat to space."
 
-And the truck drives on to the next one. Ten stops in one trip, sixteen months, about two hundred kilograms of fuel."
+[Next: 2 Unfold] "It pops off the launch plate with the other passengers and unfolds its solar wings."
 
-[About 20 seconds. Then Next.]
+[Next: 3 Climb] "For eighty days its electric engines push it up to its first stop."
+
+[Next: 4 Meet stop 1] "There it is: an old rocket stage, nine hundred kilograms, slowly tumbling. The truck turns with it."
+
+[Next: 5 Grab it] "The arm grabs on, and small thrusters stop the spin."
+
+[Next: 6 Clip on a kit] "Then it clips on a small rocket kit. The truck carries ten."
+
+[Next: 7 Fire the kit] "The truck backs off and the kit fires."
+
+[Next: 8 It burns up] "Weeks later the stage burns up over the ocean."
+
+[Next: 9 Drive on] "And the truck drives on: it parks, lets Earth line up the next orbit, and hops over."
+
+[Next: 10 Ten pickups] "Ten stops in one trip, sixteen months, about twelve million dollars per piece."
+
+[About 75 seconds with the talking. Short on time? Press A and talk over it: 40 seconds. Then Next.]
 
 Q&A backup: The route comes from our Python planner, on real orbits from the 16 October catalogue. The truck is a concept sized from our mass budget, not a flight design. The clip is rendered from our own 3D model.
 

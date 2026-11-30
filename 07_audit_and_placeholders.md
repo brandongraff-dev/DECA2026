@@ -17,7 +17,7 @@ Source PDF: https://cdn.prod.website-files.com/635c470cc81318fc3e9c1e0e/6a3c727b
 - **File size:** the ICDC 2026 upload instructions say "Two separate files should be uploaded as PDF files. Files cannot exceed 50 MB." (2027 instructions are not out yet.) `deck/OrbitalCurbside_deck.pdf` is about 3 MB.
 - **Florida:** no state-level technology or file-size rules found on fldeca.org. District 6 judged 2026–27 pitch-deck events from the deck plus a one-take video on YouTube (due 30 Oct 2026), with no live round. Check your own district's packet.
 
-So there are two copies of the deck: `deck/OrbitalCurbside_deck.pdf` to upload, and `deck/OrbitalCurbside_present.html` to present from (same 20 slides; slide 15 is a 16-second clip that loops by itself, fully offline). A GIF would not move in a PDF either, so the PDF keeps a still picture on slide 15.
+So there are two copies of the deck: `deck/OrbitalCurbside_deck.pdf` to upload, and `deck/OrbitalCurbside_present.html` to present from (same 20 slides; on slide 15 each press of Next plays one step of a 40-second clip and then holds, fully offline). A GIF would not move in a PDF either, so the PDF keeps a still picture on slide 15.
 
 Deck: Slides artifact https://claude.ai/artifact/6f8NpoMRLD1zp9vsZ6h4Kf. It is private until you share it from the Share menu. A copy of the source is in `deck/` in the repo.
 
@@ -137,7 +137,7 @@ These were correct on 16 Oct 2026 but can change:
 - [ ] Fill every placeholder in section C. Run `grep -rn "\[__\|\[\$__" .` to find leftovers.
 - [ ] Sign the Statement of Assurances and Academic Integrity (separate document).
 - [ ] Ask your advisor to confirm that Florida allows a video in the presentation, and how and when the deck PDF is submitted.
-- [ ] Copy `deck/OrbitalCurbside_present.html` (present from this) and `deck/OrbitalCurbside_deck.pdf` (upload this) to the laptop and a USB stick. Open the HTML in Chrome or Edge with Wi-Fi **off**, press F, and check that the clip on slide 15 plays.
+- [ ] Copy `deck/OrbitalCurbside_present.html` (present from this) and `deck/OrbitalCurbside_deck.pdf` (upload this) to the laptop and a USB stick. Open the HTML in Chrome or Edge with Wi-Fi **off**, press F, and step through the clip on slide 15 once.
 - [ ] Test `offline/OrbitalCurbside-Demo/Start Demo.bat` on the competition laptop with Wi-Fi **off**.
 - [ ] Copy `video/OrbitalCurbside_pitch.mp4` and `.gif` to the desktop and a USB stick as well, in case the browser copy misbehaves.
 - [ ] Scan the slide-18 QR with a phone to confirm the demo link opens (it is shared as “anyone with the link”).

@@ -20,7 +20,7 @@ const pulse = (dt, len) => (dt < 0 || dt > len ? 0 : Math.sin(Math.PI * dt / len
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-const COL = { truck: 0xffd21f, xenon: 0x8c7cff, kit: 0xf2b33d };   // truck = road-marking yellow, as in the deck
+const COL = { truck: 0xffd21f, xenon: 0x7d8cff, kit: 0xf2b33d };   // truck = road-marking yellow, as in the deck
 const SUN_DIR = new THREE.Vector3(0.55, 0.62, 0.56).normalize();
 
 // ------------------------------------------------------------------ renderer + post-processing
@@ -296,7 +296,7 @@ function buildTruck(D) {
     const ring = mesh(new THREE.RingGeometry(0.08, 0.15, 48), M.thrusterRing, g, [0, 0, -0.172], [0, Math.PI, 0]);
     mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 24), M.steel, g, [0, 0, -0.175], [Math.PI / 2, 0, 0]);
     mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.18, 12), M.steel, g, [0.2, 0.12, -0.12], [Math.PI / 2 - 0.4, 0, -0.5]);
-    const plume = mesh(new THREE.ConeGeometry(0.5, 3.2, 40, 1, true), additive(COL.xenon, 0), g, [0, 0, -1.78], [-Math.PI / 2, 0, 0]);
+    const plume = mesh(new THREE.ConeGeometry(0.34, 2.4, 40, 1, true), additive(COL.xenon, 0), g, [0, 0, -1.38], [-Math.PI / 2, 0, 0]);
     const core = mesh(new THREE.ConeGeometry(0.16, 1.4, 32, 1, true), additive(0xdcd6ff, 0), g, [0, 0, -0.88], [-Math.PI / 2, 0, 0]);
     thr.push({ ring, plume, core });
   }
@@ -483,9 +483,9 @@ function setBeacon(T, t, on = 1) {           // double flash every 1.2 s
 }
 function setThrust(T, on) {
   for (const t of T.thr) {
-    t.ring.material.emissiveIntensity = 3.0 * on;
-    t.plume.material.opacity = 0.28 * on;
-    t.core.material.opacity = 0.6 * on;
+    t.ring.material.emissiveIntensity = 2.2 * on;
+    t.plume.material.opacity = 0.1 * on;
+    t.core.material.opacity = 0.42 * on;
   }
 }
 function setRcs(T, t, events) {            // events: [[time, index], ...]; index -1 = all four
@@ -1156,7 +1156,7 @@ function loop() {
   if (mode === 'truck') {
     if (wingAnim) { wingAnim.t = Math.min(1, wingAnim.t + dt / 1.6); setWings(T, lerp(wingAnim.from, wingAnim.to, wingAnim.t)); if (wingAnim.t >= 1) wingAnim = null; }
     if (flyTarget) { controls.target.lerp(flyTarget, 0.08); if (controls.target.distanceTo(flyTarget) < 0.01) flyTarget = null; }
-    if ($('tFire').getAttribute('aria-pressed') === 'true') { const p = 0.85 + 0.15 * Math.sin(clock.elapsedTime * 9); T.thr.forEach((x) => { x.plume.material.opacity = 0.28 * p; }); }
+    if ($('tFire').getAttribute('aria-pressed') === 'true') { const p = 0.85 + 0.15 * Math.sin(clock.elapsedTime * 9); T.thr.forEach((x) => { x.plume.material.opacity = 0.1 * p; }); }
     backdrop.rotation.x = 0.35 + clock.elapsedTime * 0.004;
     setBeacon(T, clock.elapsedTime);
     controls.update();
