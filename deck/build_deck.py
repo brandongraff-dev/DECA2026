@@ -44,6 +44,8 @@ BLOBS = {
     "e5469e7698611e387c19c7541be6518f": "journey_smoke.jpg",
     "0c6f103207ed312c367bd755e27c96ff": "truck_hero.jpg",
     "7db19cceb6252ff6e5fc7df2b49e1f03": "journey_grip.jpg",
+    "19498b66d160a703d655c73c49cd6c45": "demo_poster.jpg",                          # still frame of the demo-slide clip
+    "22a548c17c861334bc67c6fe71b0c372": "../../video/OrbitalCurbside_demo_slide.mp4",  # the clip itself (data-video)
 }
 
 CSS = """

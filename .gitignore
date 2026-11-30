@@ -5,3 +5,5 @@ __pycache__/
 # third-party paper (download from Zenodo, see README)
 data/gtoc9/jpl_gtoc9.pdf
 data/gtoc9/jpl_gtoc9.txt
+video/raw.mp4
+video/_tmp/

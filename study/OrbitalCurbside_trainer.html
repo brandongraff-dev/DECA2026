@@ -1,0 +1,413 @@
+<title>Orbital Curbside Trainer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800&family=Hanken+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column, sticky tab bar, one working surface at a time. Dark-first (matches the deck: navy, orange, cyan). */
+:root{
+  --bg:#05080f; --surface:#0b1220; --raised:#111a2c; --line:rgba(120,170,255,.16); --line2:rgba(120,170,255,.28);
+  --fg:#f1f5fa; --muted:#9aa7ba; --accent:#ff7a2e; --accent-ink:#1a0a00; --cyan:#5fd4ff; --ok:#5ee0a0; --bad:#ffb454;
+  --display:'Big Shoulders Display','Arial Narrow',Impact,sans-serif; --body:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Arial,sans-serif; --mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){
+  --bg:#f3f6fb; --surface:#ffffff; --raised:#eaf0f9; --line:rgba(20,50,100,.14); --line2:rgba(20,50,100,.26);
+  --fg:#0b1220; --muted:#506078; --accent:#c2410c; --accent-ink:#ffffff; --cyan:#0a6a96; --ok:#0f7a4a; --bad:#a65a00; color-scheme:light;}}
+:root[data-theme="light"]{
+  --bg:#f3f6fb; --surface:#ffffff; --raised:#eaf0f9; --line:rgba(20,50,100,.14); --line2:rgba(20,50,100,.26);
+  --fg:#0b1220; --muted:#506078; --accent:#c2410c; --accent-ink:#ffffff; --cyan:#0a6a96; --ok:#0f7a4a; --bad:#a65a00; color-scheme:light;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 17px/1.5 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+.wrap{max-width:980px;margin:0 auto}
+header{padding-top:30px}
+.eyebrow{font:500 13px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);display:flex;align-items:center;gap:12px}
+.eyebrow i{width:10px;height:10px;background:var(--accent);display:inline-block}
+h1{font:800 clamp(44px,8vw,84px)/.92 var(--display);text-transform:uppercase;margin:14px 0 8px;letter-spacing:.01em;text-wrap:balance}
+h1 span{color:var(--accent)}
+.lede{color:var(--muted);max-width:60ch;margin:0}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);margin-top:22px;border-bottom:1px solid var(--line)}
+nav .row{display:flex;gap:6px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+nav .row::-webkit-scrollbar{display:none}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tab{flex:0 0 auto;appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:600 15px/1 var(--body);padding:11px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--fg);border-color:var(--line2)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+main{padding-top:26px}
+section[hidden]{display:none}
+h2{font:700 clamp(30px,5vw,44px)/1 var(--display);text-transform:uppercase;margin:0 0 6px;letter-spacing:.01em}
+h3{font:600 19px/1.25 var(--body);margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 20px;max-width:64ch}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.card p{margin:0 0 10px}.card p:last-child{margin:0}
+.label{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:10px;display:block}
+.muted{color:var(--muted)}
+.big{font:700 44px/1 var(--display);color:var(--accent);letter-spacing:.01em}
+.bar{height:8px;border-radius:99px;background:var(--raised);overflow:hidden;margin:10px 0 6px}
+.bar b{display:block;height:100%;background:var(--ok);border-radius:99px;width:0;transition:width .3s}
+.btn{appearance:none;border:1px solid var(--line2);background:var(--raised);color:var(--fg);font:600 16px/1 var(--body);padding:13px 18px;border-radius:10px;cursor:pointer;min-height:46px}
+.btn:hover{border-color:var(--cyan)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ok{border-color:var(--ok);color:var(--ok)}.btn.bad{border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.chip{appearance:none;border:1px solid var(--line);background:transparent;color:var(--muted);font:500 14px/1 var(--body);padding:8px 13px;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{border-color:var(--cyan);color:var(--cyan);background:var(--raised)}
+.stage{background:var(--surface);border:1px solid var(--line2);border-radius:18px;padding:clamp(20px,4vw,34px);min-height:300px;display:flex;flex-direction:column;gap:14px}
+.stage .cat{font:500 12px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);display:flex;justify-content:space-between;gap:10px}
+.stage .q{font:600 clamp(22px,3.6vw,30px)/1.25 var(--body);text-wrap:balance}
+.stage .a{border-top:1px dashed var(--line2);padding-top:14px;font-size:18px;white-space:pre-line}
+.stage .a b{color:var(--accent)}
+.stage .src{font:400 13px/1.5 var(--mono);color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
+.spacer{flex:1}
+.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin:0 0 12px}
+.kbd{font:500 12px/1 var(--mono);border:1px solid var(--line2);border-radius:5px;padding:2px 6px;color:var(--muted)}
+.opt{display:block;width:100%;text-align:left;appearance:none;background:var(--raised);border:1px solid var(--line);color:var(--fg);font:500 17px/1.35 var(--body);padding:14px 16px;border-radius:12px;cursor:pointer;margin:0 0 10px}
+.opt:hover:not(:disabled){border-color:var(--cyan)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--raised))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--raised))}
+.opt:disabled{cursor:default}
+.explain{border-left:3px solid var(--cyan);padding:4px 0 4px 14px;color:var(--muted);margin:6px 0 4px}
+table{width:100%;border-collapse:collapse;font-size:16px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 12px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cyan);white-space:nowrap}
+tr:last-child td{border-bottom:0}
+td.n{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--accent);font-weight:600}
+.script{font-size:19px;line-height:1.6;border-left:3px solid var(--accent);padding:2px 0 2px 18px;margin:0 0 12px;max-width:68ch}
+.check{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.check:last-child{border-bottom:0}
+.check input{width:20px;height:20px;margin-top:3px;accent-color:var(--accent);flex:0 0 auto}
+.check.done span{color:var(--muted);text-decoration:line-through}
+.ph{font:500 14px/1 var(--mono);color:var(--bad)}
+.note{font-size:15px;color:var(--muted);margin-top:18px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow"><i></i>DECA Innovation Plan · Study kit</div>
+  <h1>Orbital <span>Curbside</span> trainer</h1>
+  <p class="lede">Everything you need to say, know and answer, built from your own script, Q&amp;A sheet and math notes. Progress is saved in this browser.</p>
+</header>
+<nav><div class="row" role="tablist" id="tabs"></div></nav>
+<main>
+
+<section id="p-start">
+  <h2>Start here</h2>
+  <p class="sub">Judges play venture capitalists. They want a clear idea, honest numbers and answers that are short and true. Work through these in order.</p>
+  <div class="grid" id="progress" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))"></div>
+  <div class="grid" style="margin-top:14px">
+    <div class="card"><span class="label">Study order</span>
+      <p><b>1.</b> Say the 40-second hook out loud without looking (Run of show tab).</p>
+      <p><b>2.</b> Go through the Numbers cards until you know the green ones cold.</p>
+      <p><b>3.</b> Drill the Judge Q&amp;A: answer out loud first, then reveal.</p>
+      <p><b>4.</b> Take the quiz. Retry the ones you missed.</p>
+      <p><b>5.</b> Read Plain English once, so you can explain the physics to a kid.</p></div>
+    <div class="card"><span class="label">The story in nine beats</span>
+      <p class="muted">What is up there → why it matters → why it isn't fixed → who pays → our idea → how it works → proof → the money → the ask.</p>
+      <p>If you lose your place on stage, say the next beat in one sentence and move on.</p></div>
+    <div class="card"><span class="label">One rule for answers</span>
+      <p>Answer, give one piece of evidence, then stop. Twenty to thirty seconds.</p>
+      <p>If you don't know: <i>"That's a great question, and I don't know yet. Here's how I'd find out."</i></p></div>
+  </div>
+</section>
+
+<section id="p-facts" hidden></section>
+<section id="p-qa" hidden></section>
+<section id="p-quiz" hidden></section>
+
+<section id="p-plain" hidden>
+  <h2>Plain English</h2>
+  <p class="sub">The ideas behind the numbers, in the words you'd use with a judge who has never studied space.</p>
+  <div class="grid" id="plain"></div>
+</section>
+
+<section id="p-show" hidden>
+  <h2>Run of show</h2>
+  <p class="sub">The competition is 15 minutes including questions. Your script is about 10½ minutes plus about a minute of demo.</p>
+  <h3>Time plan</h3>
+  <div class="tw"><table><thead><tr><th>Slides</th><th>Section</th><th>Target</th></tr></thead><tbody id="timing"></tbody></table></div>
+  <p class="note">Past 6:00 when you reach slide 10? Cut the demo to 30 seconds. Running long overall? Skip the market number on slide 7 and read only the risk titles on slide 17.</p>
+
+  <h3 style="margin-top:28px">The hook (cover slide, about 40 seconds)</h3>
+  <p class="script">Look up tonight and you won't see it. But right now, about forty-seven thousand objects that we can track are racing around Earth at about twenty-seven thousand kilometres an hour. Two out of every three are junk: dead satellites, old rocket parts and broken pieces.</p>
+  <p class="script">When two of them crash, they shatter into thousands more. And the satellites we use every day, for maps, weather and the internet, have to fly through it.</p>
+  <p class="script">Today, cleaning up just one piece of junk costs forty to ninety million dollars. We're building a cheaper way: a garbage truck for space. That's Orbital Curbside.</p>
+  <p class="note">Say it slowly. Pause after "thousands more". Look at the judge on "a garbage truck for space". Don't read the slide.</p>
+  <h3>The 10-second version</h3>
+  <p class="script">Orbital Curbside is a space garbage truck. One electric spacecraft removes ten dead satellites per trip by letting Earth's bulge line their orbits up, at about an eighth of today's price per object.</p>
+
+  <h3 style="margin-top:28px">What the judges score</h3>
+  <div class="tw"><table><thead><tr><th>Criterion</th><th>Pts</th><th>Where you earn it</th></tr></thead><tbody id="rubric"></tbody></table></div>
+  <p class="note">The weakest criterion is Customer Segments, because there are no real interviews yet. One or two true findings from real conversations lift it more than any slide polish.</p>
+
+  <h3 style="margin-top:28px">Before competition</h3>
+  <div class="card" id="checklist"></div>
+  <p class="note">Never invent an interview result or a funding number in the room. Say what is true, even if it is "not yet".</p>
+</section>
+</main>
+</div>
+
+<script>
+/* ============================== DATA ============================== */
+var FACTS = [
+ // ---- Numbers
+ {c:'Numbers',q:'How many objects are tracked in orbit, and how many still work?',a:'About <b>47,000</b> tracked, about <b>16,000</b> still working. So about two in three are junk.',s:'ESA DISCOSweb, Oct 2026'},
+ {c:'Numbers',q:'How fast do they move?',a:'About <b>27,000 km/h</b> (7.4 to 7.7 km/s at 400 to 1,000 km). Picture a highway where two of every three cars are abandoned wrecks, still at full speed.',s:'Basic orbital physics'},
+ {c:'Numbers',q:'What does cleanup cost today, per piece?',a:'<b>$40–93 million</b> per piece, each one a custom mission for one or two objects.\nESA €86M (2020) · JAXA ≈$82M (2024) · UK ≈$80M for two (Oct 2026) · US SDA $52.5M with options (2026).',s:'Public contracts; slide 7'},
+ {c:'Numbers',q:'What does your model say it costs, per piece?',a:'<b>$12.2 million</b>, launch included, for the first route of 10 pickups.\n80% of 20,000 simulated cases land between $11.2M and $15.4M.',s:'Model, 20,000-run Monte Carlo'},
+ {c:'Numbers',q:'What if the same truck picked up only one piece?',a:'About <b>$97 million</b>. A sanity check: it matches today\'s prices, so the saving comes from sharing the truck and launch across ten pickups.',s:'Slide 16'},
+ {c:'Numbers',q:'What does a reused truck cost per piece?',a:'About <b>$5.2 million</b>: keep the truck, send up new kits. About 50 pickups over about 6 years, when the thrusters reach their rated life.',s:'Slide 16; paper chart 10'},
+ {c:'Numbers',q:'What price would you charge?',a:'About <b>$15.3 million</b> per object at a 20% margin on a single route, falling with reuse. A fixed fee, paid on confirmed deorbit.',s:'Q&A Q19'},
+ {c:'Numbers',q:'Describe the first trip in numbers.',a:'<b>10</b> stages · <b>490 days</b> from launch to last stop · first pickup <b>80 days</b> after launch · about <b>200 kg</b> of xenon (198 kg).',s:'Slides 9, 15'},
+ {c:'Numbers',q:'Which ten stages are on the first route?',a:'<b>4</b> Indian PSLV, <b>4</b> French Ariane, <b>2</b> US (Agena, Delta). 600 to 1,900 kg each, in the sun-synchronous band at 650 to 850 km.',s:'Slide 9'},
+ {c:'Numbers',q:'How heavy is the truck at launch, and what is it made of?',a:'About <b>1,650 kg</b>, like a car. Kits 852 kg (10 × about 85 kg) · truck 600 kg · xenon 198 kg. More than half is the kits.',s:'Slide 13'},
+ {c:'Numbers',q:'Wait versus burn: what is the headline comparison?',a:'Closing a 19° plane gap with fuel: about <b>1,094 kg</b> of propellant. Parking and waiting a year: about <b>19 kg</b>.',s:'Slide 11'},
+ {c:'Numbers',q:'What is the JPL benchmark?',a:'All <b>113</b> legs of JPL\'s 2017 winning route. Your fuel total is within <b>2.2%</b> (24,574 vs 25,136 m/s), correlation <b>r = 0.99</b>.',s:'Slide 14'},
+ {c:'Numbers',q:'What is the SGP4 check?',a:'Orbit predictions match SGP4 within <b>0.06°</b> (median, SL-8 route) and <b>0.30°</b> on the first route. The model is about 2% optimistic, so plans carry a 10% fuel margin.',s:'Slide 14; paper'},
+ {c:'Numbers',q:'How many big derelicts really matter?',a:'About <b>500</b> big dead stages and satellites (1 to 9 tonnes). Removing the <b>worst 50</b> cuts the risk of junk-making crashes about in half. NASA\'s benchmark is about <b>5 a year</b>; one reused truck does about <b>8 a year</b>.',s:'Slide 6'},
+ {c:'Numbers',q:'How much junk did the 2009 Iridium–Cosmos crash make?',a:'About <b>2,200</b> tracked pieces.',s:'CelesTrak'},
+ {c:'Numbers',q:'What are the new rules?',a:'US: dead satellites must come down within <b>5 years</b>, and up to <b>1 in 10</b> may fail at it (0.9 disposal reliability). So some will always need a pickup.',s:'FCC 22-74; FCC 26-47'},
+ {c:'Numbers',q:'How do you launch, and what does it cost?',a:'SpaceX rideshare at about <b>$7,500 per kg</b>, to a sun-synchronous orbit at about 550 km. A dedicated rocket adds <b>$4–7M</b> per removal. Custom quote needed above the 831 kg standard port limit.',s:'Q&A Q13b'},
+ {c:'Numbers',q:'What happens to the price as stops per truck go up?',a:'3 stops → <b>$34M</b> · 5 → <b>$22M</b> · 10 → <b>$12.2M</b> · 15 → <b>$10.0M</b> · 20 → <b>$8.1M</b> per removal.',s:'Paper chart 7'},
+ {c:'Numbers',q:'What is the biggest cost unknown?',a:'<b>Truck hardware</b>: $50–115M (NASA OTPS 2023). It swings cost per piece from about <b>$9.0M to $16.0M</b>. Xenon price barely moves it.',s:'Slide 20'},
+ {c:'Numbers',q:'What are the deorbit kits?',a:'A small solid rocket motor plus attachment and avionics. Lowers the stage\'s lowest point to <b>250 km</b> so it re-enters within months. About <b>85 kg</b> each here; price assumed <b>$1.5M</b> each (no public number).',s:'Q&A Q10'},
+ {c:'Numbers',q:'What is the time trade-off?',a:'Operations cost about <b>$5M a year</b>. For the electric truck one day is worth about <b>11 m/s</b> of Δv. The route is cost-optimal, not just fuel-optimal.',s:'Q&A Q13'},
+ {c:'Numbers',q:'How many routes can the thrusters do?',a:'Rated for about <b>13 MN·s</b> of total impulse: about <b>5.7</b> ten-stop routes. You count <b>5</b>, which gives about 50 pickups.',s:'Slide 18 notes'},
+ {c:'Numbers',q:'Tell me about Iridium.',a:'<b>24</b> dead first-generation satellites still up; a 10-stop route through them models about <b>$12.5M</b> each. Rocket Lab agreed in June 2026 to buy Iridium for about <b>$8B</b> (closing mid-2027).',s:'Q&A Q8b; slide 8 notes'},
+ // ---- Facts and names
+ {c:'Names & sources',q:'Who pays first, second, third?',a:'<b>1. Space agencies</b> (ESA, JAXA, UK, US) · <b>2. Satellite companies</b> (Iridium, OneWeb, Planet) · <b>3. Insurers</b>. Agencies have budgets now; companies are price-sensitive design partners; insurers wait for a proven demo.',s:'Slide 8; Q&A Q7, Q8'},
+ {c:'Names & sources',q:'What did Iridium\'s CEO say?',a:'Matt Desch (2019): costs in "the millions or tens of millions" mean <b>"it doesn\'t make sense."</b> Your answer: a route is about 8× cheaper than one mission per object, reuse reaches $5.2M, and pricing is your first interview question.',s:'Henry, SpaceNews, 30 Dec 2019'},
+ {c:'Names & sources',q:'Who are the competitors?',a:'<b>Astroscale</b> and <b>ClearSpace</b> (capture missions, mostly one or two objects per contract) and <b>Starfish Space</b> (US disposal contract). Treat them as partners: they solve capture, you bring route planning and per-object price.',s:'Q&A Q2'},
+ {c:'Names & sources',q:'What is GTOC9?',a:'ESA\'s 2017 "Kessler Run" competition to plan a route that removes many debris objects. NASA\'s <b>Jet Propulsion Laboratory</b> won and published every move. You rebuilt all 113 legs.',s:'Izzo 2017; Petropoulos 2018'},
+ {c:'Names & sources',q:'Which stages are on the "worst 50" list, and are yours?',a:'34 of 50 are Russian/Soviet, 10 Chinese. <b>Yours are not</b>: the first route uses US, Indian and French stages because owners can say yes and cheap rideshares go there. The SL-8 stages are the next route, with Russia\'s consent. SL-16 (≈9 t) needs a bigger tug.',s:'McKnight 2021, 2025; Q&A Q2c'},
+ {c:'Names & sources',q:'What is the SL-8 cluster?',a:'<b>142</b> Soviet-era stages at about 960 km and 83°, about 1,434 kg each. Kit about 130 kg. Route about <b>$13.0M</b> per removal, because the truck needs about a year to change its tilt.',s:'Slide 9; Q&A Q13b'},
+ {c:'Names & sources',q:'What is the legal basis for needing permission?',a:'<b>Outer Space Treaty, Article VIII</b>: the country that registers an object keeps jurisdiction and control. You can\'t touch another country\'s object without consent.',s:'UN 1967'},
+ {c:'Names & sources',q:'Is anyone grabbing a tumbling rocket stage yet?',a:'No. Capture is the hardest, least-proven step. Japan\'s <b>ADRAS-J2</b> plans to try around <b>2027–28</b>. Your plan: partner with whoever proves it, not invent your own arm.',s:'Q&A Q9'},
+ {c:'Names & sources',q:'Has this been studied before?',a:'The physics, yes: GTOC9 (2017), Di Carlo &amp; Vasile (2017), and a 2026 IAC paper. What is new: a <b>priced service</b> with two products, today\'s real catalogue, a cost model and a reusable truck.',s:'Q&A Q1'},
+ {c:'Names & sources',q:'Where do your data and tools come from?',a:'Orbits: <b>CelesTrak</b> catalogue (16 Oct 2026), masses from McDowell\'s GCAT, propagation with <b>SGP4</b>. Earth images: NASA Visible Earth, rendered by you. Credits in ATTRIBUTION.md.',s:'Slide 19'}
+];
+
+var QA = [
+ {c:'Is it new? Is it real?',q:'Hasn\'t someone already done this?',a:'The physics, yes. Using Earth\'s bulge to plan multi-target routes was studied for ESA\'s 2017 GTOC9 competition, by Di Carlo and Vasile, and in a 2026 IAC paper. What\'s new is turning it into a priced service: two products, on today\'s real catalogue, with a cost model and a reusable truck. Nobody we found is selling that.'},
+ {c:'Is it new? Is it real?',q:'Who are your competitors?',a:'Astroscale and ClearSpace are building capture missions, mostly one or two objects per contract. Starfish Space has a US disposal contract. We see them as potential partners, because they\'re solving capture. Our edge is the route planning and the per-object price.'},
+ {c:'Is it new? Is it real?',q:'Why should we believe a high-school student\'s math?',a:'I checked it against NASA JPL\'s winning GTOC9 solution: across their 113 legs I\'m within 2.2 percent, with a correlation of 0.99. I also checked my orbit predictions against SGP4, the model used for real satellite tracking, and they match within 0.06 degrees. The code and data are public in my repository.'},
+ {c:'Is it new? Is it real?',q:'There are 47,000 pieces up there. How can 10 at a time ever matter?',a:'Nobody has to remove them all. More than half are small fragments that can\'t be grabbed. The danger sits in about five hundred big dead rocket stages and satellites, because they\'re what shatter into thousands of new pieces. Experts ranked the fifty worst: removing just those would cut the risk of junk-making crashes about in half. NASA\'s models say removing about five big objects a year could keep low orbit from getting worse, and one of our reusable trucks does about eight a year.'},
+ {c:'Is it new? Is it real?',q:'Are your first-route stages on that most-dangerous list?',a:'No, and I want to be upfront about it. The worst-fifty list is mostly Russian and Soviet stages (34 of 50) and Chinese ones (10). My first route uses US, Indian and French stages because their owners can say yes today and cheap rideshares already go there. That route proves the truck. The 1.4-tonne Soviet SL-8 stages, which are on the list, fit our truck and are the next route, once Russia agrees. The 9-tonne SL-16 stages at the top of the list are too heavy for a ten-stop truck; they\'d need a bigger tug or a partner.'},
+ {c:'Customers and market',q:'Has anyone said they\'d pay?',a:'Answer from your real interview log only.\n\nNo interviews yet: "Not yet. Customer validation is the first thing this funding pays for. I\'ve drafted the interview guide and contacted [number] people."\n\nWith interviews: give real counts and quotes, for example "[N] interviews; [finding]."\n\nNever invent a result.'},
+ {c:'Customers and market',q:'Iridium\'s CEO said it doesn\'t make sense at millions per satellite. You\'re at $12 million. Isn\'t that a fail?',a:'It\'s a real gap and I show it on purpose. We\'re about eight times cheaper than one mission per object, and reuse takes us to about $5.2 million. Operators may never pay the full cost. That\'s why agencies, who already pay $40 to $90 million per object, are our first customer, and why pricing is my first interview question.'},
+ {c:'Customers and market',q:'How big is the market?',a:'Analysts put debris monitoring and removal at about $1.1 to $1.6 billion in 2025, with removal alone around $150 million and growing fast. These reports disagree, so I don\'t build on them. I build bottom-up: public removal contracts already total hundreds of millions of dollars, at $40 to $93 million per object.'},
+ {c:'Customers and market',q:'Why agencies first and not operators?',a:'Agencies have budgets now: ESA, JAXA, the UK and the US Space Development Agency have all signed contracts. Operators own their objects, which makes them legally simpler, but they\'re price-sensitive. So operators are early design partners, and agencies are first revenue.'},
+ {c:'Customers and market',q:'Why would insurers care?',a:'Insurers carry the cost of collisions and failed satellites. A proven removal service lets them offer removal-backed policies. They won\'t commit before a demo, so they\'re third.'},
+ {c:'Customers and market',q:'Isn\'t Iridium being bought by Rocket Lab?',a:'Yes. Rocket Lab agreed in June 2026 to buy Iridium for about $8 billion, with closing expected in mid-2027. That could help us: Rocket Lab builds and launches spacecraft and would own the dead first-generation Iridium satellites, so it\'s both a possible customer and a possible launch or bus partner.'},
+ {c:'Technology',q:'How do you actually grab the object?',a:'That\'s the hardest, least-proven part, and I say so. Nobody has captured a tumbling rocket stage yet. Japan\'s ADRAS-J2 plans to try around 2027–28. Our plan is to partner with whoever proves capture, not invent our own arm.'},
+ {c:'Technology',q:'What\'s in the deorbit kit?',a:'A small solid rocket motor plus an attachment and avionics. It lowers the object\'s lowest point to 250 km, so it re-enters within months. For the stages on our first route it\'s about 85 kg; for a 1.4-tonne SL-8 stage, about 130 kg. The price is my biggest unknown: I assume $1.5 million each, and I\'m testing that with experts.'},
+ {c:'Technology',q:'Why electric propulsion?',a:'Electric engines are about five times more fuel-efficient. Our first route takes about 200 kg of xenon from launch to the last stop. Once on the route, it only changes cost per object by a few percent versus chemical, because fuel is cheap. It matters a lot when the truck must change its tilt after launch: to reach the SL-8 stages, a chemical truck would launch at about 4 tonnes. And an electric truck can run about five routes without refuelling.'},
+ {c:'Technology',q:'Why does waiting help?',a:'Earth\'s equatorial bulge makes every orbit plane slowly rotate, faster at lower heights. If I park slightly above or below a target, the planes drift into line for free. Closing a 19-degree gap by brute force costs about 1,094 kg of propellant; drifting for a year costs about 19 kg.'},
+ {c:'Technology',q:'Isn\'t 16 months slow?',a:'Time costs money, about $5 million a year in operations, so my planner prices time explicitly. For the electric truck one day is worth about 11 m/s of Δv. The route is the cost-optimal trade, not just the fuel-optimal one.'},
+ {c:'Technology',q:'How does it get to space?',a:'On a SpaceX rideshare, the cheapest ride, at about $7,500 per kilogram. It only goes to one kind of orbit, sun-synchronous. That\'s why our first route targets stages already in that band: the truck reaches its first one 80 days after launch. For the Soviet SL-8 stages, which are tilted differently, it would spend about a year changing its tilt, which raises the cost to about $13 million each. A dedicated rocket like Rocket Lab\'s Neutron costs $4 to $7 million more per removal.'},
+ {c:'Technology',q:'What about falling debris hurting someone?',a:'Small objects burn up completely. Heavy ones get a controlled re-entry over the open ocean. That\'s also why we don\'t target the 9-tonne SL-16 stages: their kits would weigh about 870 kg.'},
+ {c:'Technology',q:'Can you legally touch those Soviet rocket stages?',a:'Not without Russia\'s consent. Article VIII of the Outer Space Treaty keeps objects under their owner\'s control. So our first route uses stages owned by the US, India and France, and the SL-8 cluster comes later, with consent.'},
+ {c:'Money',q:'Where do your cost numbers come from?',a:'Launch from SpaceX\'s published rideshare price, truck hardware from NASA\'s 2023 cost study ($50 to $115 million), and xenon from market data. Kit cost, operations and insurance are my own assumptions, and they\'re marked as such in the appendix.'},
+ {c:'Money',q:'What\'s your biggest risk to the price?',a:'Truck hardware. Across NASA\'s range it swings cost per removal from $9.0 million to $16.0 million. Fuel barely matters.'},
+ {c:'Money',q:'How confident is the $12.2 million?',a:'I ran 20,000 Monte Carlo cases on the uncertain inputs. Eighty percent land between $11.2 million and $15.4 million. That\'s model uncertainty, not flight data.'},
+ {c:'Money',q:'What would you charge, and how do you make money?',a:'A fixed fee per object, paid on confirmed deorbit. At a 20 percent margin that\'s about $15.3 million per object on a single route, falling with reuse. The final price depends on what interviews show customers will pay.'},
+ {c:'Money',q:'What exactly is the ask for?',a:'"[$ amount] for twelve months: complete customer and expert interviews, a design study for the deorbit kit, and a signed pathfinder or capture partner."\n\nFill in the amount with your advisor. Don\'t invent one in the room.'},
+ {c:'Money',q:'What happens next if we fund you?',a:'First, validate pricing with operators and agencies. Then sign a capture partner. Then a pathfinder with two or three stops for one paying customer, around 2028–29. The first ten-stop truck follows from 2029.'}
+];
+
+var QUIZ = [
+ {q:'About how many tracked objects are in orbit, and how many still work?',o:['47,000 tracked, 16,000 working','47,000 tracked, 40,000 working','16,000 tracked, 5,000 working','100,000 tracked, 16,000 working'],a:0,e:'ESA DISCOSweb, Oct 2026. Two in three are junk.'},
+ {q:'What does one cleanup cost today, per piece?',o:['$400K–900K','$4–9 million','$40–93 million','$400–930 million'],a:2,e:'Public contracts from ESA, JAXA, the UK and the US run $40–93M per piece.'},
+ {q:'What does your model say per piece for the 10-pickup first route, launch included?',o:['$1.2M','$12.2M','$97M','$5.2M'],a:1,e:'$12.2M. $97M is one pickup; $5.2M is a reused truck.'},
+ {q:'Why can the truck wait instead of burning fuel?',o:['Space is empty, so it can coast','Earth\'s equatorial bulge swings orbits at different speeds by height','Solar wings give free thrust','Junk slows down over time'],a:1,e:'The J2 effect (nodal precession): lower orbits swing faster, so planes drift into line.'},
+ {q:'Closing a 19° plane gap: fuel burn versus waiting a year?',o:['1,094 kg vs 19 kg','190 kg vs 19 kg','19 kg vs 1,094 kg','1,094 kg vs 190 kg'],a:0,e:'About a thousand kilograms by brute force, about nineteen by drifting.'},
+ {q:'How did you check the physics against JPL?',o:['Matched 11 legs within 20%','Rebuilt all 113 legs, within 2.2%, r = 0.99','Compared one leg, exact match','Used JPL\'s code directly'],a:1,e:'113 legs, 24,574 vs 25,136 m/s. The model is about 2% optimistic, hence the 10% fuel margin.'},
+ {q:'Removing the worst 50 derelicts would cut the risk of junk-making crashes by about…',o:['5%','A quarter','Half','90%'],a:2,e:'McKnight et al., Top 50 update at IAC 2025.'},
+ {q:'Are your first-route stages on the most-dangerous list?',o:['Yes, they are the top ten','No: chosen for owner consent and cheap rideshare access; SL-8 is the later route','Yes, all 10 are Russian','Nobody knows'],a:1,e:'Say it upfront. The worst-50 list is mostly Russian/Soviet (34) and Chinese (10).'},
+ {q:'Why don\'t you target the 9-tonne SL-16 stages?',o:['They are too far away','No one owns them','Their kits would weigh about 870 kg, too heavy for a 10-stop truck','They are already removed'],a:2,e:'They would need a bigger tug or a partner.'},
+ {q:'Which treaty article means you need an owner\'s consent?',o:['Outer Space Treaty, Article VIII','Kyoto Protocol, Article 3','FCC 22-74, Section 1','Treaty of Versailles'],a:0,e:'The registering state keeps jurisdiction and control of its objects.'},
+ {q:'Which input moves the price most?',o:['Xenon price','Insurance rate','Truck hardware cost ($50–115M)','Launch day'],a:2,e:'It swings cost per piece from about $9.0M to $16.0M. Fuel barely matters.'},
+ {q:'Which of these is an assumption rather than a sourced number?',o:['SpaceX rideshare price','Kit price of $1.5M each','NASA\'s truck cost range','Xenon market price'],a:1,e:'Kits have no public price. It is a top question for expert interviews.'},
+ {q:'A reused truck with new kits costs about…',o:['$5.2M per piece over about 50 pickups','$12.2M per piece','$40M per piece','$0.5M per piece'],a:0,e:'About six years, until the thrusters reach their rated life.'},
+ {q:'How does the truck get to orbit?',o:['A dedicated rocket at $4–7M per removal less','A SpaceX rideshare at about $7,500/kg to a sun-synchronous orbit','A balloon launch','It is built in orbit'],a:1,e:'A dedicated rocket adds $4–7M per removal.'},
+ {q:'About how heavy is the truck at launch?',o:['165 kg','1,650 kg, about a car','16,500 kg','165 tonnes'],a:1,e:'Kits 852 kg, truck 600 kg, xenon 198 kg.'},
+ {q:'In what order do customers pay?',o:['Insurers, then agencies, then companies','Satellite companies, then insurers, then agencies','Space agencies, then satellite companies, then insurers','All at once'],a:2,e:'Agencies have budgets now; insurers join once removal is proven.'},
+ {q:'When will the first capture of a tumbling rocket stage be tried?',o:['Already done in 2020','Japan\'s ADRAS-J2, around 2027–28','Never','Your company, in 2026'],a:1,e:'Capture is the least-proven step. You plan to partner.'},
+ {q:'"Eighty percent of 20,000 runs land between…"',o:['$2M and $3M','$11.2M and $15.4M','$40M and $93M','$50M and $115M'],a:1,e:'Model uncertainty, not flight data.'},
+ {q:'How many big derelicts can one reused truck remove per year, compared with NASA\'s benchmark of about 5?',o:['About 1','About 3','About 8','About 80'],a:2,e:'About 50 removals over about 6 years.'},
+ {q:'What does a kit do to the old stage?',o:['Pushes it to a higher orbit','Lowers its lowest point to about 250 km so it re-enters within months','Cuts it into pieces','Parks it in a graveyard orbit'],a:1,e:'Heavy objects get a controlled re-entry over the open ocean.'},
+ {q:'A judge asks "Has anyone said they\'d pay?" and you have no interviews. You say…',o:['"Yes, several companies."','"Not yet. Customer validation is the first thing this funding pays for."','"Everyone loves it."','Change the subject'],a:1,e:'Honesty beats bluffing. Never invent a result.'}
+];
+
+var PLAIN = [
+ {t:'Kessler syndrome',b:'Crashes make debris, and debris causes more crashes. Kessler and Cour-Palais described it in 1978. The 2009 Iridium–Cosmos crash made about 2,200 tracked pieces. That is why the big dead stages matter most: each one is a bomb waiting for a partner.'},
+ {t:'The conveyor belt (J2)',b:'Earth is not a perfect ball; it bulges at the equator. That bulge slowly twists every orbit around, like the hand of a clock, and lower orbits twist faster. Park a little higher or lower than your target and the two orbits line up by themselves. Formula for the curious: dΩ/dt = −1.5 · n · J2 · (R/p)² · cos i.'},
+ {t:'Why not just turn?',b:'Changing height is cheap. Twisting the tilt of an orbit is brutally expensive: about 10° costs 1.3 km/s, roughly what it takes to land a spacecraft from orbit. So the truck waits for Earth to do the turning.'},
+ {t:'Electric versus chemical',b:'Electric engines (two Busek BHT-1500 Hall thrusters, specific impulse about 1,710 s) push gently on xenon gas and use about five times less propellant than chemical engines (about 300 s). The slow spirals cost more Δv, but far less mass, so the truck launches lighter and can run about five routes.'},
+ {t:'Rocket equation',b:'The more Δv you need, the exponentially more fuel you carry: m_final = m_initial · e^(−Δv / (Isp · g₀)). It is why SL-16 kits (about 870 kg) are too heavy, and why electric wins on launch mass.'},
+ {t:'Sun-synchronous orbit',b:'A near-polar orbit that keeps the same sun angle. SpaceX rideshares go there, it is cheap, and 26 stages owned by the US, India and France sit above 650 km in that band. That is why the first route is there.'},
+ {t:'SGP4',b:'The standard model used to predict where real catalogue objects will be, with drag included. You used it to re-check every meeting point: median error 0.06° on the SL-8 route and 0.30° on the first route.'},
+ {t:'GTOC9 and the JPL check',b:'ESA ran a 2017 contest to plan a multi-debris removal route. NASA\'s JPL won and published every move. You rebuilt all 113 legs with your model and landed within 2.2% on fuel (r = 0.99). Honest reading: your model is about 2% optimistic, and this proves the physics, not the business.'},
+ {t:'Choosing the order',b:'Ten fixed stops can be ordered 3.6 million ways. Choosing and ordering 10 of 142 SL-8 stages gives about 2.4 × 10²¹ options. Four search methods (beam search, simulated annealing, genetic algorithm, ant colony) compete, and a timer picks each wait jointly. No single method wins.'},
+ {t:'Monte Carlo',b:'Run the cost model 20,000 times, picking each uncertain input at random inside its range. Eighty percent of runs landed between $11.2M and $15.4M. It shows how much to trust the price, and it is model uncertainty, not flight data.'},
+ {t:'Why the price drops',b:'The truck, the launch and the team are big fixed costs. Ten stops split them ten ways: one pickup costs about $97M, ten about $12.2M, and a reused truck about $5.2M. Fuel is nearly free; time and hardware are not.'},
+ {t:'Outer Space Treaty, Article VIII',b:'The country that launched and registered an object keeps jurisdiction and control of it for life. You cannot remove it without consent. That decides your customers and your first route.'}
+];
+
+var TIMING = [
+ ['1–3','Hook, title, contents','1:00'],['4','I. Overview: the idea on one page','0:35'],
+ ['5–7','II. Business Opportunity: the junk, why it matters, why it isn\'t fixed','2:10'],
+ ['8–9','III. Customer Segments: who pays, our first route','1:30'],
+ ['10–11','IV. Unique Value Proposition: one trip, ten pickups; Earth does the steering','1:15'],
+ ['12–14','V. Solution: four steps, the truck, proof','1:50'],['15','Demo video (or live, offline)','0:45–1:00'],
+ ['16–17','V. Solution: the money, risks and roadmap','1:30'],['18','VI. Conclusion and ask','0:40'],
+ ['19–20','Bibliography and appendix (not presented; for questions)','–']
+];
+var RUBRIC = [
+ ['Overview','15','Slide 4: problem, fix, who pays, price, in plain words'],
+ ['Business Opportunity','15','Slides 5–7: 47,000 objects, the worst 50, $40–93M and new rules'],
+ ['Customer Segments','15','Slides 8–9: three payers and the first route. Needs real interview evidence'],
+ ['Unique Value Proposition','15','Slides 10–11: one trip, ten pickups; Earth does the steering'],
+ ['Solution','15','Slides 12–17: how it works, the truck, NASA check, demo, money, risks'],
+ ['Organization','5','Official I–VIII order and the contents page'],
+ ['Persuasion','5','One story from problem to ask'],
+ ['Delivery','5','Demo, garbage-truck story, eye contact. Rehearse the hand-off'],
+ ['Presentation Design','5','Earth plates, big type, one idea per slide'],
+ ['Overall Impression','5','Business attire, poise, timed practice three times']
+];
+var CHECKS = [
+ 'Fill in the title slide: school name, address, city/state/ZIP, date, headshot',
+ 'Decide the pre-seed ask with your advisor and put it on slide 18 (it is a placeholder now)',
+ 'Run a few real customer and expert interviews and add one or two true findings to slide 8',
+ 'Sign and submit the Statement of Assurances and Academic Integrity (separately, not numbered)',
+ 'Get the Penalty Point Checklist from your advisor and check the deck against it',
+ 'Time the full run three times: under 15 minutes including questions',
+ 'Practise opening the laptop, the deck and the demo in under 60 seconds',
+ 'Charge the laptop. No power or internet is supplied',
+ 'Bring the deck as a PDF on a USB stick, and the one-page summary to leave behind',
+ 'Check the QR code opens the 3D demo on a phone'
+];
+
+/* ============================== STATE ============================== */
+var KEY='oc-trainer-v1', S={facts:{},qa:{},quizBest:0,checks:{}};
+try{var raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+var $=function(id){return document.getElementById(id)};
+var esc=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+
+/* ============================== TABS ============================== */
+var TABS=[['start','Start'],['facts','Numbers & names'],['qa','Judge Q&A'],['quiz','Quiz'],['plain','Plain English'],['show','Run of show']];
+function showTab(id){
+  TABS.forEach(function(t){ $('p-'+t[0]).hidden = t[0]!==id; var b=$('tab-'+t[0]); b.setAttribute('aria-selected', t[0]===id?'true':'false'); });
+  if(id==='start') renderProgress();
+  try{history.replaceState(null,'','#'+id)}catch(e){}
+  window.scrollTo(0,0);
+}
+$('tabs').innerHTML=TABS.map(function(t){return '<button class="tab" role="tab" id="tab-'+t[0]+'" aria-selected="false">'+esc(t[1])+'</button>'}).join('');
+TABS.forEach(function(t){ $('tab-'+t[0]).addEventListener('click',function(){showTab(t[0])}); });
+
+/* ============================== DECK (flashcards + Q&A) ============================== */
+function makeDeck(root, data, store, opts){
+  var el=$(root), cat='All', onlyOpen=false, order=[], pos=0, shown=false;
+  var cats=['All'].concat(data.map(function(d){return d.c}).filter(function(v,i,a){return a.indexOf(v)===i}));
+  el.innerHTML='<h2>'+opts.title+'</h2><p class="sub">'+opts.sub+'</p><div class="chips" id="'+root+'-chips"></div><div class="meta"><span id="'+root+'-count"></span><span><span class="kbd">Space</span> reveal · <span class="kbd">←</span><span class="kbd">→</span> move · <span class="kbd">K</span> got it · <span class="kbd">A</span> again</span></div><div class="stage" id="'+root+'-stage"></div>';
+  function build(){
+    order=[]; data.forEach(function(d,i){ if((cat==='All'||d.c===cat) && (!onlyOpen || S[store][i]!=='k')) order.push(i); });
+    pos=Math.min(pos,Math.max(order.length-1,0)); shown=false; draw();
+  }
+  function chips(){
+    var h=cats.map(function(c){return '<button class="chip" data-c="'+esc(c)+'" aria-pressed="'+(c===cat)+'">'+esc(c)+'</button>'}).join('');
+    h+='<button class="chip" data-open="1" aria-pressed="'+onlyOpen+'">Hide the ones I know</button><button class="chip" data-shuffle="1" aria-pressed="false">Shuffle</button>';
+    $(root+'-chips').innerHTML=h;
+  }
+  function draw(){
+    chips();
+    var known=Object.keys(S[store]).filter(function(k){return S[store][k]==='k'}).length;
+    $(root+'-count').textContent = order.length ? ('Card '+(pos+1)+' of '+order.length+' · '+known+' of '+data.length+' marked known') : (known+' of '+data.length+' marked known');
+    var st=$(root+'-stage');
+    if(!order.length){ st.innerHTML='<div class="q">Nothing left here. Everything in this set is marked known.</div><div class="actions"><button class="btn" id="'+root+'-reset">Reset this set</button></div>'; $(root+'-reset').onclick=function(){S[store]={};save();build()}; return; }
+    var d=data[order[pos]], mark=S[store][order[pos]];
+    st.innerHTML='<div class="cat"><span>'+esc(d.c)+'</span><span>'+(mark==='k'?'known':mark==='a'?'review again':'')+'</span></div><div class="q">'+esc(d.q)+'</div>'
+      +(shown?'<div class="a">'+(opts.html?d.a:esc(d.a))+'</div>'+(d.s?'<div class="src">Source: '+esc(d.s)+'</div>':''):'')
+      +'<div class="actions">'+(shown
+        ?'<button class="btn bad" data-m="a">Again</button><button class="btn ok" data-m="k">Got it</button>'
+        :'<button class="btn primary" data-reveal="1">'+opts.reveal+'</button>')
+      +'<span class="spacer"></span><button class="btn" data-nav="-1" aria-label="Previous card">←</button><button class="btn" data-nav="1" aria-label="Next card">→</button></div>';
+  }
+  function go(n){ if(!order.length) return; pos=(pos+n+order.length)%order.length; shown=false; draw(); }
+  function rate(m){ if(!order.length) return; S[store][order[pos]]=m; save(); if(onlyOpen && m==='k'){ build(); } else { go(1); } }
+  el.addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.c){cat=t.dataset.c;pos=0;build()}
+    else if(t.dataset.open){onlyOpen=!onlyOpen;pos=0;build()}
+    else if(t.dataset.shuffle){ for(var i=order.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),x=order[i];order[i]=order[j];order[j]=x} pos=0;shown=false;draw() }
+    else if(t.dataset.reveal){shown=true;draw()}
+    else if(t.dataset.nav){go(+t.dataset.nav)}
+    else if(t.dataset.m){rate(t.dataset.m)}
+  });
+  document.addEventListener('keydown',function(e){
+    if(el.hidden||e.target.closest('input,textarea,select')||e.metaKey||e.ctrlKey||e.altKey) return;
+    if(e.key===' '||e.key==='Enter'){ if(e.target.closest('button')&&e.key==='Enter') return; e.preventDefault(); if(!shown){shown=true;draw()} }
+    else if(e.key==='ArrowRight') go(1); else if(e.key==='ArrowLeft') go(-1);
+    else if(shown&&(e.key==='k'||e.key==='K')) rate('k'); else if(shown&&(e.key==='a'||e.key==='A')) rate('a');
+  });
+  build();
+  return {rebuild:build};
+}
+makeDeck('p-facts',FACTS,'facts',{title:'Numbers &amp; names',sub:'Read the question, say the answer out loud, then reveal. Mark what you knew.',reveal:'Show answer',html:true});
+makeDeck('p-qa',QA,'qa',{title:'Judge Q&amp;A',sub:'Likely questions from your Q&amp;A sheet. Answer out loud in 20 to 30 seconds first. Then compare with the model answer.',reveal:'Show model answer',html:false});
+
+/* ============================== QUIZ ============================== */
+(function(){
+  var el=$('p-quiz'), list=[], i=0, score=0, missed=[], answered=false;
+  function start(from){ list=(from||QUIZ.map(function(_,k){return k})).slice(); for(var a=list.length-1;a>0;a--){var b=Math.floor(Math.random()*(a+1)),t=list[a];list[a]=list[b];list[b]=t} i=0;score=0;missed=[];answered=false;draw(); }
+  function draw(){
+    var head='<h2>Quiz</h2><p class="sub">'+QUIZ.length+' questions on the numbers and ideas judges ask about. Best score so far: <b>'+S.quizBest+'</b> of '+QUIZ.length+'.</p>';
+    if(i>=list.length){
+      if(list.length===QUIZ.length && score>S.quizBest){S.quizBest=score;save()}
+      el.innerHTML=head+'<div class="stage"><div class="cat"><span>Finished</span></div><div class="q">You got '+score+' of '+list.length+'.</div><div class="a">'+(missed.length?'Missed: '+missed.map(function(k){return '<br>• '+esc(QUIZ[k].q)}).join(''):'Clean run. Now try the Judge Q&amp;A out loud.')+'</div><div class="actions">'+(missed.length?'<button class="btn primary" data-retry="1">Retry the '+missed.length+' I missed</button>':'')+'<button class="btn" data-all="1">New full quiz</button></div></div>';
+      return;
+    }
+    var k=list[i], q=QUIZ[k];
+    el.innerHTML=head+'<div class="meta"><span>Question '+(i+1)+' of '+list.length+'</span><span>Score '+score+'</span></div><div class="stage"><div class="q">'+esc(q.q)+'</div><div id="opts">'+q.o.map(function(o,j){return '<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'}).join('')+'</div><div id="fb"></div><div class="actions"><button class="btn primary" id="next" hidden>'+(i===list.length-1?'See score':'Next question')+'</button></div></div>';
+    answered=false;
+  }
+  el.addEventListener('click',function(e){
+    var t=e.target.closest('button'); if(!t) return;
+    if(t.dataset.j!==undefined && !answered){
+      answered=true; var k=list[i], q=QUIZ[k], j=+t.dataset.j;
+      el.querySelectorAll('.opt').forEach(function(b,n){ b.disabled=true; if(n===q.a) b.classList.add('right'); else if(n===j) b.classList.add('wrong'); });
+      if(j===q.a) score++; else missed.push(k);
+      $('fb').innerHTML='<p class="explain"><b>'+(j===q.a?'Right. ':'Not quite. ')+'</b>'+esc(q.e)+'</p>'; $('next').hidden=false; $('next').focus();
+    } else if(t.id==='next'){ i++; draw(); }
+    else if(t.dataset.retry){ start(missed); }
+    else if(t.dataset.all){ start(); }
+  });
+  start();
+})();
+
+/* ============================== STATIC TABS ============================== */
+$('plain').innerHTML=PLAIN.map(function(p){return '<div class="card"><span class="label">'+esc(p.t)+'</span><p>'+esc(p.b)+'</p></div>'}).join('');
+$('timing').innerHTML=TIMING.map(function(r){return '<tr><td class="n">'+esc(r[0])+'</td><td>'+esc(r[1])+'</td><td class="n">'+esc(r[2])+'</td></tr>'}).join('');
+$('rubric').innerHTML=RUBRIC.map(function(r){return '<tr><td><b>'+esc(r[0])+'</b></td><td class="n">'+esc(r[1])+'</td><td>'+esc(r[2])+'</td></tr>'}).join('');
+function drawChecks(){
+  $('checklist').innerHTML=CHECKS.map(function(c,i){var d=!!S.checks[i];return '<label class="check'+(d?' done':'')+'"><input type="checkbox" data-i="'+i+'"'+(d?' checked':'')+'><span>'+esc(c)+'</span></label>'}).join('');
+}
+$('checklist').addEventListener('change',function(e){var i=e.target.dataset.i; if(i===undefined) return; S.checks[i]=e.target.checked; save(); drawChecks();});
+drawChecks();
+
+function renderProgress(){
+  function pct(store,n){var k=Object.keys(S[store]).filter(function(x){return S[store][x]==='k'}).length; return [k,Math.round(100*k/n)]}
+  var f=pct('facts',FACTS.length), q=pct('qa',QA.length), c=Object.keys(S.checks).filter(function(x){return S.checks[x]}).length;
+  function tile(label,txt,p,tab){return '<div class="card"><span class="label">'+label+'</span><div class="big">'+txt+'</div><div class="bar"><b style="width:'+p+'%"></b></div><button class="btn" data-go="'+tab+'">Open</button></div>'}
+  $('progress').innerHTML=tile('Numbers &amp; names',f[0]+' / '+FACTS.length,f[1],'facts')+tile('Judge Q&amp;A',q[0]+' / '+QA.length,q[1],'qa')+tile('Quiz best',S.quizBest+' / '+QUIZ.length,Math.round(100*S.quizBest/QUIZ.length),'quiz')+tile('Before competition',c+' / '+CHECKS.length,Math.round(100*c/CHECKS.length),'show');
+}
+$('progress').addEventListener('click',function(e){var b=e.target.closest('button[data-go]'); if(b) showTab(b.dataset.go)});
+
+var start=(location.hash||'').slice(1);
+showTab(TABS.some(function(t){return t[0]===start})?start:'start');
+</script>

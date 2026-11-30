@@ -3,6 +3,8 @@
 
     python video/record_video.py [out.mp4]
 
+This writes the RAW screen render (video/raw.mp4, not committed). Then run video/polish_video.py to add the cards,
+captions and progress bar and produce OrbitalCurbside_demo.mp4 and the deck cut.
 Silent on purpose: narrate it live, or record a voice-over (see 05_recording_plan.md).
 Takes about an hour with software WebGL.
 """
@@ -23,7 +25,7 @@ from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "video" / "OrbitalCurbside_demo.mp4"
+OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "video" / "raw.mp4"
 W, H = 1280, 720
 FPS = int(os.environ.get("VIDEO_FPS", 24))   # set VIDEO_FPS=2 for a quick test run
 WAIT_RENDER = "() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))"

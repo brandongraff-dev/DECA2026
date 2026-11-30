@@ -3,7 +3,8 @@
 DECA Innovation Plan 2026-27 project by Brandon Graff. **Live demo:** https://claude.ai/artifact/RxGuDPANAdifw94SYwp76U
 
 **Start here for competition:**
-- Pitch deck (20 slides): `deck/OrbitalCurbside_deck.pdf`. Script: `deck/speaker_notes.md`
+- Pitch deck (20 slides, demo video on slide 15): `deck/OrbitalCurbside_deck.pdf`. Script: `deck/speaker_notes.md`
+- Study trainer (flashcards, Q&A drill, quiz): `study/OrbitalCurbside_trainer.html`
 - Hook, timing and Q&A prep: `06_qa_prep_and_hook.md`
 - Rubric audit and the placeholder checklist (fill these in!): `07_audit_and_placeholders.md`
 - Paper (11 pages): `paper/OrbitalCurbside_paper.pdf`. One-page summary: `onepager/OrbitalCurbside_OnePager.pdf`
@@ -29,7 +30,8 @@ Credits and licenses: `ATTRIBUTION.md`.
 | `deck/` | Snapshot of the Slides-artifact deck: slide HTML, images, PDF, speaker notes (`build_deck.py` rebuilds). The editable deck is the Slides artifact; re-export if you edit it there |
 | `research/` | Sourced inputs, verified expert and industry contacts, outreach tracker |
 | `model/` | 3D concept truck + journey (three.js, offline). Sized from `model/data/truck.json` (`engine/scripts/export_model.py`). Earth from NASA imagery (`model/earth.js`) |
-| `video/` | `OrbitalCurbside_demo.mp4`, the 2½-minute backup video of the demo, and `record_video.py`, which renders it frame by frame from the offline demo (about 80 min) |
+| `video/` | `OrbitalCurbside_demo.mp4` (2:35 backup video of the demo, with chapter cards, captions and a progress bar), `OrbitalCurbside_demo_slide.mp4` (the 70 s cut that plays on slide 15), `record_video.py` (renders the raw screen capture from the offline demo, about 80 min) and `polish_video.py` (adds cards, captions and crossfades with ffmpeg, about 3 min) |
+| `study/` | `OrbitalCurbside_trainer.html`: flashcards, judge Q&A drill, quiz and run-of-show for studying the pitch (published as an Artifact; progress saves in the browser) |
 | `model/backgrounds.html` | Renders the deck's Earth background plates (horizon, night, globe, debris swarm, orbit rings); `python model/capture_backgrounds.py` writes them to `figures/backgrounds/`. `python model/capture_clean.py` writes clean model renders to `figures/model_clean/` |
 
 ## Re-run everything

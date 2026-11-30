@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Video caption</title>
+<link rel="stylesheet" href="../model/fonts/fonts.css">
+<style>
+  /* Transparent 1280x720 overlay with one glass caption, top centre. ffmpeg fades it in and out. */
+  html,body{margin:0;width:1280px;height:720px;overflow:hidden;background:transparent;font-family:'Instrument Sans',Arial,sans-serif}
+  .cap{position:absolute;left:655px;top:18px;transform:translateX(-50%);width:536px;box-sizing:border-box;background:rgba(6,10,18,.8);border:1px solid rgba(120,190,255,.32);border-radius:16px;padding:11px 20px 13px;box-shadow:0 8px 28px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);text-align:center}
+  .eye{font-family:'IBM Plex Mono',monospace;font-size:14px;letter-spacing:3px;text-transform:uppercase;color:#5fd4ff}
+  .eye b{display:inline-block;width:8px;height:8px;background:#ff7a2e;margin-right:10px}
+  .t{font-size:25px;line-height:1.24;color:#f4f7fb;margin-top:5px;font-weight:500}
+  .t span{color:#ff7a2e}
+</style></head>
+<body>
+<div class="cap"><div class="eye" id="eye"></div><div class="t" id="t"></div></div>
+<script>
+  // usage: caption.html#{"eye":"...","t":"... <span>...</span>"}  (URL-encoded JSON)
+  const c = JSON.parse(decodeURIComponent(location.hash.slice(1) || '{}'));
+  document.getElementById('eye').innerHTML = c.eye ? '<b></b>' + c.eye : '';
+  document.getElementById('t').innerHTML = c.t || '';
+  document.fonts.ready.then(() => { window.__ready = true; });
+</script>
+</body></html>

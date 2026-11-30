@@ -154,7 +154,7 @@ Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our mode
 
 ## Slide 15: demo
 
-[LIVE DEMO CUE: on the laptop, open Start Demo.bat (offline). It opens on our first route. Click Scene 3 "The garbage truck" and press play. Then click "See the truck in 3D", choose "The journey" and tap "Tag it". If anything fails, stay on this slide; the image is the same scene.]
+[DEMO CUE: the video on this slide is a 70-second cut of the demo; it plays by itself when you present and loops. Talk over it. If you would rather go live, open Start Demo.bat (offline) on the laptop: it opens on our first route. Click Scene 3 "The garbage truck" and press play, then "See the truck in 3D", "The journey", "Tag it". If anything fails, stay on this slide: the video is the same scene. The full 2:35 video is video/OrbitalCurbside_demo.mp4.]
 
 "Let me show you one trip. These are the real orbits of these rocket stages as of October sixteenth. The orange line is our truck. Watch: it doesn't chase each stage. It parks, lets the orbits swing into line, then hops over.
 
@@ -162,7 +162,7 @@ And here's a pickup up close: the arm holds the old stage, a kit latches on, the
 
 Ten stages. Sixteen months. About two hundred kilograms of fuel for the whole trip."
 
-[Demo: 60 seconds max. Then return to slides.]
+[Demo: 60 seconds max, then press space to move on.]
 
 Q&A backup: The route comes from our Python planner; the browser propagates every object with SGP4. The truck is a concept sized from our mass budget, not a flight design.
 
