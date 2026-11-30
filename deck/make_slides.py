@@ -398,7 +398,7 @@ _ledger = (
     + f'<div style="border-top:3px solid {D["fg"]}"></div>'
     + _line("Whole trip", "$122.2M", True).replace("border-top:1px solid", "border-top:0px solid")
     + _line("Pieces removed", "10")
-    + f'<div style="border-top:3px solid {D["fg"]};padding-top:26px">'
+    + f'<div style="border-top:3px solid {D["fg"]};padding-top:44px">'
     + num("$12.2M", 200, D["fg"]) + p("per piece. Today: $40–93M.", 27, D["mut"], "margin-top:12px")
     + "</div></div>")
 
