@@ -154,21 +154,17 @@ Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our mode
 
 ## Slide 15: demo
 
-[VIDEO CUE: press Next once and the one-minute video plays inside this slide. No internet needed. It is silent, so talk over it. P pauses, Next again moves on. If it won't play, stay on this slide and describe it. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
+[CLIP CUE: in the presenting copy this slide is a 16-second clip that plays by itself on a loop. No click, no internet. It is silent, so talk over it and let it go round once or twice. P pauses; V shows the still slide instead. In the PDF this slide is a still picture. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
 
-"Here's one trip. The truck rides a shared rocket to orbit and unfolds its solar wings. For eighty days its electric engines push it up to its first stop.
+"Here's one pickup. The truck meets an old rocket stage: nine hundred kilograms, slowly tumbling. The arm grabs on and steadies it.
 
-[0:18] There it is: an old rocket stage, nine hundred kilograms, slowly tumbling. The truck turns with it, and the arm grabs on and steadies it.
+Then it clips on a small rocket kit, backs away, and the kit fires. Weeks later the stage burns up over the ocean.
 
-[0:34] Then it clips on kit number one, backs away, and the kit fires.
+And the truck drives on to the next one. Ten stops in one trip, sixteen months, about two hundred kilograms of fuel."
 
-[0:48] Weeks later the stage burns up over the ocean.
+[About 20 seconds. Then Next.]
 
-[0:53] And the truck drives on. It parks, lets Earth line up the next orbit, and hops over. Ten stops, sixteen months, about two hundred kilograms of fuel."
-
-[Video: 64 seconds. Then Next.]
-
-Q&A backup: The route comes from our Python planner, on real orbits from the 16 October catalogue. The truck is a concept sized from our mass budget, not a flight design. The video is rendered from our own 3D model.
+Q&A backup: The route comes from our Python planner, on real orbits from the 16 October catalogue. The truck is a concept sized from our mass budget, not a flight design. The clip is rendered from our own 3D model.
 
 ## Slide 16: economics
 

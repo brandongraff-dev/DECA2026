@@ -2,9 +2,10 @@
 
     python deck/build_present.py
 
-Writes deck/OrbitalCurbside_present.html with every slide, image and font inside the file, and the
-one-minute pitch video (video/OrbitalCurbside_pitch.mp4) inside the demo slide. Open it in Chrome
-or Edge, press F for full screen, and use the arrow keys or a clicker.
+Writes deck/OrbitalCurbside_present.html with every slide, image and font inside the file. The
+short pitch clip (video/OrbitalCurbside_pitch.mp4) is inside too: it fills the demo slide and plays
+on a loop, by itself, for as long as that slide is up. Open the file in Chrome or Edge, press F for
+full screen, and use the arrow keys or a clicker.
 
 The PDF from build_deck.py is still the copy to upload: a PDF cannot play video.
 """
@@ -46,55 +47,48 @@ html, body { height: 100%; overflow: hidden; background: #000; }
 #stage { position: fixed; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
 section { position: absolute; left: 0; top: 0; visibility: hidden; }
 section.on { visibility: visible; }
-#film { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; background: #000; z-index: 5; display: none; }
+#film { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; object-fit: cover; background: #000;
+  z-index: 5; display: none; }
 #film.on { display: block; }
-#hint { position: absolute; right: 112px; top: 64px; z-index: 4; font: 600 24px 'Barlow', Arial, sans-serif;
-  letter-spacing: 1px; color: #FFD21F; display: none; }
-#hint.on { display: block; }
 body.idle { cursor: none; }
 """
 
 PLAYER_JS = """
 const slides = [...document.querySelectorAll('section')], stage = document.getElementById('stage');
-const film = document.getElementById('film'), hint = document.getElementById('hint');
+const film = document.getElementById('film');
 const VIDEO_AT = slides.findIndex((s) => s.id === '%s');
-let at = 0, played = false;
+let at = 0, filmOk = false;
 function fit() {
   const k = Math.min(innerWidth / 1920, innerHeight / 1080);
   stage.style.transform = `scale(${k}) translate(-50%%, -50%%)`;
 }
-function stopFilm() { film.pause(); film.classList.remove('on'); }
 function show(n) {
-  stopFilm();
   at = Math.max(0, Math.min(slides.length - 1, n));
   slides.forEach((s, k) => s.classList.toggle('on', k === at));
-  played = false;
-  hint.classList.toggle('on', at === VIDEO_AT && !!film.src);
+  const on = at === VIDEO_AT && filmOk;          // the clip covers the demo slide and loops while it is up
+  film.classList.toggle('on', on);
+  if (on) { film.currentTime = 0; film.play().catch(() => film.classList.remove('on')); } else film.pause();
   history.replaceState(null, '', '#' + (at + 1));
 }
-function playFilm() { played = true; hint.classList.remove('on'); film.currentTime = 0; film.classList.add('on'); film.play(); }
-function next() {                       // on the demo slide the first press plays the video, the next one moves on
-  if (at === VIDEO_AT && film.src && !played) playFilm(); else show(at + 1);
-}
-film.addEventListener('ended', () => { film.classList.remove('on'); });
 addEventListener('keydown', (e) => {
-  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); next(); }
-  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); film.classList.contains('on') ? stopFilm() : show(at - 1); }
+  if (['ArrowRight', 'ArrowDown', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); show(at + 1); }
+  else if (['ArrowLeft', 'ArrowUp', 'PageUp', 'Backspace'].includes(e.key)) { e.preventDefault(); show(at - 1); }
   else if (e.key === 'Home') show(0);
   else if (e.key === 'End') show(slides.length - 1);
-  else if (e.key === 'Escape') stopFilm();
-  else if (e.key === 'v' || e.key === 'V') { if (at === VIDEO_AT && film.src) film.classList.contains('on') ? stopFilm() : playFilm(); }
   else if (e.key === 'p' || e.key === 'P') { if (film.classList.contains('on')) film.paused ? film.play() : film.pause(); }
+  else if (e.key === 'v' || e.key === 'V') { if (at === VIDEO_AT && filmOk) film.classList.toggle('on'); }   // show the still slide instead
   else if (e.key === 'f' || e.key === 'F') { document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); }
 });
-addEventListener('click', next);
+addEventListener('click', () => show(at + 1));
 addEventListener('resize', fit);
 let idle; addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2000); });
+film.addEventListener('error', () => { filmOk = false; film.classList.remove('on'); });   // then the still slide shows
 const b64 = document.getElementById('filmData');
-if (b64) {                              // the video travels inside this file; hand it to the player as a blob
+if (b64) {                              // the clip travels inside this file; hand it to the player as a blob
   const bin = atob(b64.textContent.trim()), buf = new Uint8Array(bin.length);
   for (let k = 0; k < bin.length; k++) buf[k] = bin.charCodeAt(k);
   film.src = URL.createObjectURL(new Blob([buf], { type: 'video/mp4' }));
+  filmOk = true;
 }
 fit(); show((parseInt(location.hash.slice(1), 10) || 1) - 1);
 """ % VIDEO_SLIDE
@@ -119,8 +113,7 @@ def main():
     out.write_text(
         f"<!doctype html><html lang='en'><head><meta charset='utf-8'><title>{deck['title']}</title>"
         f"<style>{fonts_css(deck)}{css}{PLAYER_CSS}</style></head><body><div id='stage'>{''.join(sections)}"
-        f"<video id='film' muted playsinline preload='auto'></video>"
-        f"<p id='hint'>NEXT = PLAY VIDEO</p></div>{film}<script>{PLAYER_JS}</script></body></html>")
+        f"<video id='film' muted loop playsinline preload='auto'></video></div>{film}<script>{PLAYER_JS}</script></body></html>")
     print(f"built {out.name}: {len(sections)} slides, video {'inside' if has_video else 'MISSING'}, "
           f"{out.stat().st_size / 1e6:.1f} MB")
 
