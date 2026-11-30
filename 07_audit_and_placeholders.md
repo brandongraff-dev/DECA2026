@@ -56,7 +56,7 @@ These are my estimates of where the **materials** sit today, not a prediction of
 | 5 | **Solution** (15): key features → problem/UVP, feasibility | 12 (four steps with renders), 13 (the truck and its mass), 14 (JPL & SGP4 checks), 15 (live demo), 16 (the money), 17 (risks + roadmap) | Exemplary on technical feasibility; business feasibility depends on unvalidated costs | Get even one expert reaction on truck or kit cost |
 | 6 | **Organization** (5) | Official I–VIII order, TOC with page numbers, section eyebrows | 4–5 | – |
 | 7 | **Persuasion** (5) | Plain-language story: problem → why it matters → price gap → our idea → proof → money → ask | 4 | A real customer signal would make it 5 |
-| 8 | **Delivery** (5): interactive techniques (e.g. visual storytelling) | Live 3D demo, story arc "garbage truck", QR to try it | 4–5 if rehearsed | Rehearse the demo hand-off; keep it ≤ 60 s |
+| 8 | **Delivery** (5): interactive techniques (e.g. visual storytelling) | Step-by-step trip clip and timeline on slide 15, live 3D demo, story arc "garbage truck" | 4–5 if rehearsed | Rehearse the demo hand-off; keep it ≤ 60 s |
 | 9 | **Presentation Design** (5) | Dark orbital theme: Earth backgrounds rendered from NASA imagery, glass panels, big type, one idea per slide | 4–5 | Fill title-slide placeholders and headshot |
 | 10 | **Overall Impression** (5): professionalism, poise | – | depends on you | Business attire, eye contact, timed practice ×3 |
 
@@ -75,7 +75,6 @@ These are my estimates of where the **materials** sit today, not a prediction of
 | `[Presentation date]` | 2 Title | competition date (TBD) |
 | `[headshot]` | 2 Title | upload a photo, or delete the circle |
 | `[$__]` pre-seed ask | 18 Conclusion (slide text **and** script) | decide with your advisor; see Q&A Q20 |
-| QR code on slide 18 | 18 | points to the sim artifact, already shared as “anyone with the link”. Re-check it opens on a phone |
 
 ### Paper and one-pager
 | Placeholder | File |
@@ -140,7 +139,6 @@ These were correct on 16 Oct 2026 but can change:
 - [ ] Copy `deck/OrbitalCurbside_present.html` (present from this) and `deck/OrbitalCurbside_deck.pdf` (upload this) to the laptop and a USB stick. Open the HTML in Chrome or Edge with Wi-Fi **off**, press F, and step through the clip on slide 15 once.
 - [ ] Test `offline/OrbitalCurbside-Demo/Start Demo.bat` on the competition laptop with Wi-Fi **off**.
 - [ ] Copy `video/OrbitalCurbside_pitch.mp4` and `.gif` to the desktop and a USB stick as well, in case the browser copy misbehaves.
-- [ ] Scan the slide-18 QR with a phone to confirm the demo link opens (it is shared as “anyone with the link”).
 - [ ] Rehearse three times with a timer: hook ≤ 35 s, pitch ≈ 11 min.
 - [ ] Print 2–3 copies of the one-page summary to leave with judges.
 - [ ] Consider making the GitHub repo **private** until after competition if you don't want others to see it early. It's public now, and the paper's byline links to it.

@@ -154,7 +154,7 @@ Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our mode
 
 ## Slide 15: demo
 
-[CLIP CUE: in the presenting copy, each press of Next plays one step of the trip and then freezes on its last frame until you press again. Ten steps, about 40 seconds of motion. Talk while it is frozen. Back goes one step back. A plays it straight through, S skips to the next slide. No internet needed. In the PDF this slide is a still picture. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
+[CLIP CUE: in the presenting copy, each press of Next plays one step of the trip and then freezes on its last frame until you press again. Ten steps, about 40 seconds of motion. Talk while it is frozen. Back goes one step back. A plays it straight through, S skips to the next slide. No internet needed. In the PDF, and before you press Next, this slide is the day-by-day timeline of the route: point along it if you skip the clip. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
 
 "Let me show you one trip."
 
@@ -218,7 +218,7 @@ Our ask: [$__] in pre-seed funding for twelve months, to finish customer intervi
 
 We don't chase the junk. We let Earth bring it to us. Thank you; I'm happy to take your questions."
 
-Q&A backup: The QR opens the online 3D demo (shared by link); the offline copy is on the laptop. Why about 50 pickups per reused truck? The thrusters are rated for about 13 MN·s of total impulse, enough for about 5.7 ten-stop routes; we count 5.
+Q&A backup: The live 3D demo is on the laptop, offline, if a judge asks to see it. Why about 50 pickups per reused truck? The thrusters are rated for about 13 MN·s of total impulse, enough for about 5.7 ten-stop routes; we count 5.
 
 ## Slide 19: bibliography
 

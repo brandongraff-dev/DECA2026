@@ -30,8 +30,9 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
     "truck_hero.jpg": "0c6f103207ed312c367bd755e27c96ff",
     "journey_grip.jpg": "7db19cceb6252ff6e5fc7df2b49e1f03",
     "benchmark_jpl.png": "22f05438ce0cbbffd3c66adfeab7de52",
-    "qr_demo.png": "a34e7e3c9f8ae33ba2a3e85e2965371d",
     "model_truck.png": "0017842c48f57393f1ecf898d7173776",
+    "journey_closing.jpg": "local-journey-closing",
+    "journey_reentry.jpg": "local-journey-reentry",
 }
 
 SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
@@ -564,7 +565,54 @@ S["proof"] = section("proof", D, row(
            "Petropoulos et al. (2018), GTOC9 JPL results · Vallado et al. (2006), SGP4 · 0.30° on our first route"),
     extra="justify-content:center")
 
-# 15 ─ demo ───────────────────────────────────────────────────────────────────
+# 15 ─ one trip, day by day ───────────────────────────────────────────────────
+ROCKETS = {"IRS-P2 R/B": "PSLV", "PSLV R/B": "PSLV", "THOR AGENA D R/B": "Thor Agena", "DELTA 1 R/B": "Delta",
+           "ARIANE 5 R/B": "Ariane 5", "ARIANE 40 R/B": "Ariane 4", "ARIANE 1 R/B": "Ariane 1"}
+OWNERS = {"IND": "India", "US": "USA", "FR": "France"}
+
+
+def _trip():
+    """The first route from the planner's results: (day of pickup, rocket, owner) for each stop."""
+    res = HERE.parent / "results"
+    r = json.loads((res / "truck_routes_2026.json").read_text())["B0_SSO_partner/electric"]
+    climb = json.loads((res / "economics_summary.json").read_text())["base_route"]["insertion_days"]
+    days = [climb] + [climb + g["depart_jd"] + g["T_days"] - r["start_jd"] for g in r["legs"]]
+    stops = [(d, ROCKETS[t["name"]], OWNERS[t["owner"]]) for d, t in zip(days, r["targets"])]
+    return climb, climb + r["duration_days"], stops
+
+
+def _timeline():
+    climb, total, stops = _trip()
+    W = 1696
+    x = lambda day: W * day / total
+    o = [f'<div style="position:relative;width:{W}px;height:290px">'
+         f'<div style="{ABS};left:0;top:142px;width:{x(climb):.0f}px;height:6px;background:repeating-linear-gradient('
+         f'90deg, {D["mut"]} 0 10px, rgba(0,0,0,0) 10px 18px)"></div>'
+         f'<div style="{ABS};left:{x(climb):.0f}px;top:142px;width:{W - x(climb):.0f}px;height:6px;background:{D["fg"]}">'
+         f'</div>'
+         f'<div style="{ABS};left:0;top:130px;width:4px;height:30px;background:{D["fg"]}"></div>'
+         f'<p style="{ABS};left:0;top:172px;width:240px;font-size:24px;font-weight:600">Launch</p>'
+         f'<p style="{ABS};left:0;top:203px;width:240px;font-size:21px;color:{D["mut"]}">day 0</p>'
+         f'<p style="{ABS};left:0;top:92px;width:{x(climb) - 40:.0f}px;text-align:center;font-size:21px;'
+         f'color:{D["mut"]}">{climb:.0f}-day climb</p>']
+    for k, (day, rocket, owner) in enumerate(stops):
+        cx, up = x(day), k % 2 == 0
+        o.append(
+            f'<div style="{ABS};left:{cx - 24:.0f}px;top:121px;width:48px;height:48px;border-radius:24px;'
+            f'background:{D["acc"]};display:flex;align-items:center;justify-content:center">'
+            f'<p style="font-family:{NUM};font-size:32px;font-weight:800;line-height:1;color:#000">{k + 1}</p></div>'
+            f'<p style="{ABS};left:{min(cx - 90, W - 146):.0f}px;top:{38 if up else 182}px;width:180px;text-align:center;'
+            f'font-size:24px;font-weight:600;line-height:1.2">{rocket}</p>'
+            f'<p style="{ABS};left:{min(cx - 90, W - 146):.0f}px;top:{69 if up else 213}px;width:180px;text-align:center;'
+            f'font-size:21px;color:{D["mut"]}">{owner} · day {day:.0f}</p>')
+    return "".join(o) + "</div>"
+
+
+def _frame(name, alt, cap):
+    return col(f'<div style="height:290px;overflow:hidden">' + img(name, alt, "width:100%;height:290px;object-fit:cover")
+               + "</div>" + p(cap, 23, D["mut"], "margin-top:10px"), "flex:1")
+
+
 def _demo(n, cap, first=False):
     edge = "" if first else f'padding-left:26px;border-left:1px solid {D["rule"]};'
     return col(num(n, 92, D["fg"], "white-space:nowrap") + p(cap, 24, D["mut"], "margin-top:8px"),
@@ -572,20 +620,24 @@ def _demo(n, cap, first=False):
 
 
 S["demo"] = section("demo", D,
-    img("journey_grip.jpg", "The truck holding an old rocket stage with its robot arm, solar wings spread",
-        f"{ABS};left:0;top:0;width:1130px;height:1080px;object-fit:cover;object-position:42% 50%")
-    + f'<div style="{ABS};left:830px;top:0;width:300px;height:1080px;'
-      f'background:linear-gradient(90deg, rgba(0,0,0,0) 0%, {D["bg"]} 100%)"></div>'
-    + col(
-        p("One trip, step by step", 26, D["acc"], "font-weight:600")
-        + h("Watch one trip: 10 pickups, 16 months.", 76, extra="margin-top:10px")
-        + row(_demo("10", "old stages removed", True) + _demo("490", "days, launch to last stop")
-              + _demo("198 kg", "of xenon fuel"),
-              f'margin-top:44px;padding-top:32px;border-top:1px solid {D["rule"]}')
-        + p("Our first route, on real orbits from the 16 Oct 2026 catalogue.", 27, extra="margin-top:34px"),
-        "width:640px;margin-left:1056px")
-    + foot(D, 15, "V · Solution", "Route: our planner on the CelesTrak catalogue · 3D truck: our concept model, not a flight design"),
-    extra="justify-content:center")
+    row(
+        col(h("One trip: 10 pickups in 16 months.", 76)
+            + row(_demo("10", "old stages removed", True) + _demo("490", "days, launch to last stop")
+                  + _demo("198 kg", "of xenon fuel"),
+                  f'margin-top:34px;padding-top:28px;border-top:1px solid {D["rule"]}'),
+            "width:700px;flex:none")
+        + row(_frame("journey_closing.jpg", "The truck closing in on an old rocket stage", "Meet it and match its spin")
+              + _frame("journey_grip.jpg", "The truck holding an old rocket stage with its robot arm",
+                       "Grab it, clip on a kit")
+              + _frame("journey_reentry.jpg", "An old rocket stage glowing as it re-enters the atmosphere",
+                       "The kit sends it down to burn up"), "gap:8px;flex:1"),
+        "gap:70px;align-items:flex-start")
+    + col(p("Our first route, day by day", 28, extra="font-weight:700;letter-spacing:-0.4px") + _timeline(),
+          f'margin-top:40px;padding-top:26px;border-top:1px solid {D["rule"]}')
+    + foot(D, 15, "V · Solution",
+           "Route: our planner on the CelesTrak catalogue, 16 Oct 2026; about 10 days at each stop · "
+           "Renders: our 3D concept model, not a flight design"),
+    pad="84px 112px 120px")
 
 # 16 ─ economics ──────────────────────────────────────────────────────────────
 PX = 9.6  # px per $1M: the bars are drawn to scale
@@ -679,11 +731,8 @@ S["conclusion"] = section("conclusion", D, full(
                   + p("<b>[$__] in pre-seed funding for 12 months:</b> finish customer interviews, design the "
                       "rocket kit, and sign a test-trip partner.", 36, extra="line-height:1.28;margin-top:6px"),
                   f'margin-top:10px;padding-top:24px;border-top:3px solid {D["fg"]}'),
-            "width:1240px;flex:none")
-        + col(img("qr_demo.png", "QR code that opens the live route demo",
-                  "width:270px;height:270px;border:14px solid #FFFFFF"), "flex:none;padding-top:20px"),
-        "gap:110px;margin-top:44px;align-items:flex-start")
-    + note("scan to fly<br>the route", 1500, 596, -4, 50, width=300, align="center")
+            "width:1400px;flex:none")
+        , "gap:110px;margin-top:44px;align-items:flex-start")
     + foot(D, 18, "VI · Conclusion"),
     pad="84px 112px 120px")
 
