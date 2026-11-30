@@ -1,4 +1,10 @@
-# Backup demo video (if the live demo glitches)
+# Videos
+
+**In the deck:** `video/OrbitalCurbside_pitch.mp4` (64 s, silent) plays inside slide 15 of `deck/OrbitalCurbside_present.html`. Its narration is in the slide-15 speaker notes. Re-make it with `python video/record_pitch.py`, then `python deck/build_present.py`.
+
+The rest of this page is about the older, longer walk-through video.
+
+## Backup demo video (if the live demo glitches)
 
 **The video is already made:** `video/OrbitalCurbside_demo.mp4` (2 min 35 s, 1280×720, silent). It is also inside the offline demo folder and the Windows zip. It plays in any video player with no internet.
 

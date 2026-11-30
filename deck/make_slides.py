@@ -8,7 +8,7 @@ Design rules (so the deck reads as hand-made, not templated):
   - black, white and grey with one yellow accent; uppercase DIN-style headlines
   - no boxes around text: hairline rules, real tables, bars drawn to scale
   - Earth renders only where the picture is the point
-  - a few handwritten notes (Caveat) where a presenter would point
+  - a few short typed notes with arrows where a presenter would point
 
 Run: .venv/bin/python deck/make_slides.py
 """
@@ -37,7 +37,6 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
 SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
 YELLOW = "#FFD21F"
 NUM = "'Big Shoulders Display', 'Arial Narrow', sans-serif"
-HAND = "'Caveat', 'Comic Sans MS', cursive"
 MONO = "'IBM Plex Mono', 'Courier New', monospace"
 
 DARK = dict(bg="#000000", fg="#FFFFFF", mut="#9A9DA2", acc=YELLOW, rule="rgba(255,255,255,0.28)")
@@ -76,9 +75,10 @@ def num(text, size, color, extra=""):
 
 
 def note(text, left, top, rot=-3, size=46, color=DARK["acc"], width=420, align="left"):
-    """A handwritten margin note."""
-    return (f'<p style="{ABS};left:{left}px;top:{top}px;width:{width}px;text-align:{align};font-family:{HAND};'
-            f'font-size:{size}px;font-weight:700;line-height:1.0;color:{color};transform:rotate({rot}deg)">{text}</p>')
+    """A short typed margin note. Typed on purpose: DECA's penalty checklist docks handwritten notes."""
+    return (f'<p style="{ABS};left:{left}px;top:{top + 6}px;width:{width}px;text-align:{align};'
+            f'font-size:{round(size * 0.62)}px;font-weight:600;font-style:italic;line-height:1.15;color:{color}">'
+            f'{text}</p>')
 
 
 def arrow(p0, ctrl, p2, color=DARK["acc"], sw=4):
@@ -97,7 +97,7 @@ def foot(t, page, label="", source=""):
     if source:
         out += (f'<p style="{ABS};left:112px;bottom:50px;width:1340px;font-size:18px;line-height:1.3;'
                 f'color:{t["mut"]}">{source}</p>')
-    out += (f'<p style="{ABS};right:112px;bottom:46px;width:420px;text-align:right;font-size:20px;'
+    out += (f'<p style="{ABS};right:112px;bottom:46px;width:520px;text-align:right;font-size:22px;'
             f'color:{t["mut"]}">{label}<span style="display:inline-block;width:18px"></span>'
             f'<span style="font-size:26px;font-weight:700;color:{t["fg"]}">{page}</span></p>')
     return out
@@ -202,7 +202,7 @@ S["overview"] = section("overview", D, row(
             "gap:34px;align-items:flex-end")),
         "flex:1"),
     "gap:110px;align-items:center")
-    + foot(D, 4, "Overview", "Price is our model's estimate (base assumptions, appendix)"),
+    + foot(D, 4, "I · Overview", "Price is our model's estimate (base assumptions, appendix)"),
     extra="justify-content:center")
 
 # 5 ─ junk ────────────────────────────────────────────────────────────────────
@@ -228,7 +228,7 @@ S["junk"] = section("junk", D, full(
     + f'<p style="{ABS};right:112px;bottom:96px;width:520px;text-align:right;font-size:22px;color:{D["fg"]};'
       f'text-shadow:0 1px 8px #000">'
       f'<span style="color:#7FC4FF">blue: working</span> · <span style="color:#FF8A3D">orange: junk</span></p>'
-    + foot(D, 5, "Business opportunity",
+    + foot(D, 5, "II · Business Opportunity",
            "ESA DISCOSweb statistics (Oct 2026) · CelesTrak catalogue, 16 Oct 2026 · "
            "speed = orbital speed at 400–1,000 km"),
     pad="84px 112px 120px")
@@ -268,7 +268,7 @@ S["crashes"] = section("crashes", D,
                 extra="margin-top:16px"),
             f'flex:1;padding:34px 0 0 56px;border-left:1px solid {D["rule"]}'),
         "gap:56px;margin-top:40px")
-    + foot(D, 6, "Business opportunity",
+    + foot(D, 6, "II · Business Opportunity",
            "ESA Space Environment Report (2022; 2026) · McKnight, IAA memo; Top 50 update, IAC 2025 · "
            "CelesTrak 2009 collision · Liou &amp; Johnson, NASA (2009)"),
     pad="84px 112px 120px")
@@ -311,7 +311,7 @@ S["cost-today"] = section("cost-today", L,
         "gap:110px;margin-top:54px;align-items:flex-start")
     + note("one or two pieces each!", 290, 900, -3, 46, L["acc"], 420, "right")
     + arrow((722, 926), (768, 926), (770, 886), L["acc"])
-    + foot(L, 7, "Business opportunity",
+    + foot(L, 7, "II · Business Opportunity",
            "ESA; Astroscale; UK Government; Starfish Space · FCC 22-74 (2022), FCC 26-47 (2026) · "
            "Mordor Intelligence, ResearchAndMarkets"),
     pad="84px 112px 120px")
@@ -351,7 +351,7 @@ S["who-pays"] = section("who-pays", L,
         f'gap:24px;margin-top:46px;padding-top:34px;border-top:2px solid {L["fg"]};align-items:flex-start')
     + note("pays first", 300, 190, -6, 48, L["acc"], 240)
     + arrow((292, 222), (220, 216), (178, 262), L["acc"])
-    + foot(L, 8, "Customer segments", "Numbered by who pays first · Quote: C. Henry, SpaceNews, 30 Dec 2019"),
+    + foot(L, 8, "III · Customer Segments", "Numbered by who pays first · Quote: C. Henry, SpaceNews, 30 Dec 2019"),
     pad="84px 112px 120px")
 
 # 9 ─ first route ─────────────────────────────────────────────────────────────
@@ -380,7 +380,7 @@ S["first-route"] = section("first-route", D, row(
                "dangerous objects. Russia must agree, and getting there takes a year: about $13M each."),
         "flex:1"),
     "gap:120px;align-items:center")
-    + foot(D, 9, "Customer segments",
+    + foot(D, 9, "III · Customer Segments",
            "Our analysis of the CelesTrak catalogue, 16 Oct 2026 · Outer Space Treaty (1967), Art. VIII"),
     extra="justify-content:center")
 
@@ -428,7 +428,7 @@ S["one-trip"] = section("one-trip", D,
             "paid when it's confirmed coming down.", 30, extra="margin-top:30px"),
         "width:960px;margin-top:60px")
     + _ledger
-    + foot(D, 10, "Unique value proposition",
+    + foot(D, 10, "IV · Unique Value Proposition",
            "Our figure: model estimate with launch included, base assumptions (appendix) · Today's prices: slide 7"),
     pad="92px 112px 120px")
 
@@ -455,7 +455,7 @@ S["secret"] = section("secret", D, full(
         "width:730px")
     + note("about 58× less fuel", 300, 880, -3, 50, width=420)
     + arrow((292, 912), (210, 930), (146, 908))
-    + foot(D, 11, "Unique value proposition",
+    + foot(D, 11, "IV · Unique Value Proposition",
            "Fuel to close a 19° gap between two orbits, our model · J2 nodal precession (Vallado, 2013)"),
     pad="84px 112px 120px")
 
@@ -483,7 +483,7 @@ S["how-it-works"] = section("how-it-works", D,
         "gap:6px;margin-top:50px")
     + note("then back to step 2, ten times", 980, 886, -2, 46, width=560)
     + arrow((970, 920), (800, 960), (690, 900))
-    + foot(D, 12, "Solution", "Renders from our 3D concept model, sized by our math. Not a flight design."),
+    + foot(D, 12, "V · Solution", "Renders from our 3D concept model, sized by our math. Not a flight design."),
     pad="84px 112px 120px")
 
 # 13 ─ truck ──────────────────────────────────────────────────────────────────
@@ -512,7 +512,7 @@ S["truck"] = section("truck", D, full(
         + row(_seg_bar(51.6, D["acc"], "Kits ×10 · 852 kg") + _seg_bar(36.4, "#8D9095", "Truck · 600 kg")
               + _seg_bar(12, "#4A4C50", "Xenon · 198 kg"), "gap:4px;margin-top:14px;width:780px"),
         "width:640px")
-    + foot(D, 13, "Solution",
+    + foot(D, 13, "V · Solution",
            "Concept sized from our model (first route). Not a flight design. Thruster class: Busek BHT-1500."),
     pad="76px 112px 120px")
 
@@ -560,7 +560,7 @@ S["proof"] = section("proof", D, row(
     "gap:86px;align-items:center")
     + note("on the line =<br>perfect match", 1500, 590, -5, 44, width=300)
     + arrow((1520, 586), (1470, 540), (1478, 480))
-    + foot(D, 14, "Solution",
+    + foot(D, 14, "V · Solution",
            "Petropoulos et al. (2018), GTOC9 JPL results · Vallado et al. (2006), SGP4 · 0.30° on our first route"),
     extra="justify-content:center")
 
@@ -577,14 +577,14 @@ S["demo"] = section("demo", D,
     + f'<div style="{ABS};left:830px;top:0;width:300px;height:1080px;'
       f'background:linear-gradient(90deg, rgba(0,0,0,0) 0%, {D["bg"]} 100%)"></div>'
     + col(
-        p("Live demo", 26, D["acc"], "font-weight:600")
+        p("One-minute video", 26, D["acc"], "font-weight:600")
         + h("Watch one trip: 10 pickups, 16 months.", 76, extra="margin-top:10px")
         + row(_demo("10", "old stages removed", True) + _demo("490", "days, launch to last stop")
               + _demo("198 kg", "of xenon fuel"),
               f'margin-top:44px;padding-top:32px;border-top:1px solid {D["rule"]}')
-        + p("Real orbits from the 16 Oct 2026 catalogue. Runs offline in a browser.", 27, extra="margin-top:34px"),
+        + p("Our first route, on real orbits from the 16 Oct 2026 catalogue.", 27, extra="margin-top:34px"),
         "width:640px;margin-left:1056px")
-    + foot(D, 15, "Solution", "Simulation: our route planner + SGP4 (satellite.js) · 3D truck: concept model"),
+    + foot(D, 15, "V · Solution", "Route: our planner on the CelesTrak catalogue · 3D truck: our concept model, not a flight design"),
     extra="justify-content:center")
 
 # 16 ─ economics ──────────────────────────────────────────────────────────────
@@ -619,7 +619,7 @@ S["economics"] = section("economics", D,
         "<b>Biggest unknown:</b> what the truck itself costs ($50–115M).", 27, extra="margin-top:28px;width:1500px")
     + note("same truck, 8× cheaper per piece", 1010, 566, -3, 48, width=600)
     + arrow((1000, 600), (900, 610), (850, 590))
-    + foot(D, 16, "Solution",
+    + foot(D, 16, "V · Solution",
            "Our model; inputs from NASA OTPS (2023), SpaceX rideshare prices, Busek · assumptions in appendix"),
     pad="84px 112px 120px")
 
@@ -655,7 +655,7 @@ S["risks-roadmap"] = section("risks-roadmap", L,
           f'margin-top:96px;border-top:3px solid {L["fg"]}')
     + note("we are here", 196, 636, -5, 46, L["acc"], 260)
     + arrow((190, 668), (146, 668), (130, 702), L["acc"])
-    + foot(L, 17, "Solution",
+    + foot(L, 17, "V · Solution",
            "Outer Space Treaty (1967), Art. VIII · Astroscale ADRAS-J2 · dates after 2027 are targets"),
     pad="80px 112px 120px")
 
@@ -684,7 +684,7 @@ S["conclusion"] = section("conclusion", D, full(
                   "width:270px;height:270px;border:14px solid #FFFFFF"), "flex:none;padding-top:20px"),
         "gap:110px;margin-top:44px;align-items:flex-start")
     + note("scan to fly<br>the route", 1500, 596, -4, 50, width=300, align="center")
-    + foot(D, 18, "Conclusion"),
+    + foot(D, 18, "VI · Conclusion"),
     pad="84px 112px 120px")
 
 # 19 ─ bibliography ───────────────────────────────────────────────────────────
@@ -736,7 +736,7 @@ def _bib(items):
 S["bibliography"] = section("bibliography", L,
     h("Bibliography", 64)
     + row(_bib(_bib_l) + _bib(_bib_r), f'gap:70px;margin-top:30px;padding-top:28px;border-top:2px solid {L["fg"]}')
-    + foot(L, 19, "Bibliography", "Full list with links: written paper, references [1]–[28]"),
+    + foot(L, 19, "VII · Bibliography", "Full list with links: written paper, references [1]–[28]"),
     pad="70px 112px 110px")
 
 # 20 ─ appendix ───────────────────────────────────────────────────────────────
@@ -792,7 +792,7 @@ S["appendix"] = section("appendix", L,
                   extra=f'margin-top:20px;padding-top:18px;border-top:1px solid {L["rule"]}'),
               "flex:1"),
         f'gap:60px;margin-top:30px;padding-top:28px;border-top:2px solid {L["fg"]};align-items:flex-start')
-    + foot(L, 20, "Appendix",
+    + foot(L, 20, "VIII · Appendix",
            "Base case: first route, 10 pickups, 490 days from launch, launch included. Sources in paper."),
     pad="70px 112px 110px")
 

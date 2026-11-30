@@ -154,17 +154,21 @@ Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our mode
 
 ## Slide 15: demo
 
-[LIVE DEMO CUE: on the laptop, open Start Demo.bat (offline). It opens on our first route. Click Scene 3 "The garbage truck" and press play. Then click "See the truck in 3D", choose "The journey" and tap "Tag it". If anything fails, stay on this slide; the image is the same scene.]
+[VIDEO CUE: press Next once and the one-minute video plays inside this slide. No internet needed. It is silent, so talk over it. P pauses, Next again moves on. If it won't play, stay on this slide and describe it. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
 
-"Let me show you one trip. These are the real orbits of these rocket stages as of October sixteenth. The orange line is our truck. Watch: it doesn't chase each stage. It parks, lets the orbits swing into line, then hops over.
+"Here's one trip. The truck rides a shared rocket to orbit and unfolds its solar wings. For eighty days its electric engines push it up to its first stop.
 
-And here's a pickup up close: the arm holds the old stage, a kit latches on, the truck backs away, and the kit sends the stage down to burn up.
+[0:18] There it is: an old rocket stage, nine hundred kilograms, slowly tumbling. The truck turns with it, and the arm grabs on and steadies it.
 
-Ten stages. Sixteen months. About two hundred kilograms of fuel for the whole trip."
+[0:34] Then it clips on kit number one, backs away, and the kit fires.
 
-[Demo: 60 seconds max. Then return to slides.]
+[0:48] Weeks later the stage burns up over the ocean.
 
-Q&A backup: The route comes from our Python planner; the browser propagates every object with SGP4. The truck is a concept sized from our mass budget, not a flight design.
+[0:53] And the truck drives on. It parks, lets Earth line up the next orbit, and hops over. Ten stops, sixteen months, about two hundred kilograms of fuel."
+
+[Video: 64 seconds. Then Next.]
+
+Q&A backup: The route comes from our Python planner, on real orbits from the 16 October catalogue. The truck is a concept sized from our mass budget, not a flight design. The video is rendered from our own 3D model.
 
 ## Slide 16: economics
 
