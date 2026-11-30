@@ -5,7 +5,7 @@ written back unchanged. After running this, run deck/build_deck.py for the PDF.
 
 Design rules (so the deck reads as hand-made, not templated):
   - flat black backgrounds with film grain; white slides for tables and lists
-  - black, white and grey only (the renders carry the colour); sentence-case headlines
+  - black, white and grey with one yellow accent; uppercase DIN-style headlines
   - no boxes around text: hairline rules, real tables, bars drawn to scale
   - Earth renders only where the picture is the point
   - a few handwritten notes (Caveat) where a presenter would point
@@ -34,12 +34,13 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
     "model_truck.png": "0017842c48f57393f1ecf898d7173776",
 }
 
-SANS = "'Hanken Grotesk', Arial, sans-serif"
+SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
+YELLOW = "#FFD21F"
 NUM = "'Big Shoulders Display', 'Arial Narrow', sans-serif"
 HAND = "'Caveat', 'Comic Sans MS', cursive"
 MONO = "'IBM Plex Mono', 'Courier New', monospace"
 
-DARK = dict(bg="#000000", fg="#FFFFFF", mut="#9A9DA2", acc="#FFFFFF", rule="rgba(255,255,255,0.28)")
+DARK = dict(bg="#000000", fg="#FFFFFF", mut="#9A9DA2", acc=YELLOW, rule="rgba(255,255,255,0.28)")
 LIGHT = dict(bg="#F1F1EF", fg="#0B0B0C", mut="#5F6166", acc="#0B0B0C", rule="rgba(11,11,12,0.30)")
 
 ABS = "position:absolute"  # build_deck's CSS keys on this exact spelling
@@ -59,8 +60,9 @@ def full(name, alt, scrim=None):
 def h(text, size=80, color=None, width=None, extra=""):
     w = f"width:{width}px;" if width else ""
     c = f"color:{color};" if color else ""
-    return (f'<h2 style="font-family:{SANS};font-size:{size}px;font-weight:700;line-height:1.04;'
-            f'letter-spacing:-{size * 0.028:.1f}px;{w}{c}{extra}">{text}</h2>')
+    size = round(size * 0.8)  # uppercase runs wider than sentence case
+    return (f'<h2 style="font-family:{SANS};font-size:{size}px;font-weight:600;line-height:1.1;'
+            f'letter-spacing:{size * 0.03:.1f}px;text-transform:uppercase;{w}{c}{extra}">{text}</h2>')
 
 
 def p(text, size=28, color=None, extra=""):
@@ -289,7 +291,8 @@ def _rule_item(n, text):
 
 
 S["cost-today"] = section("cost-today", L,
-    h("Cleaning up costs<br>$40–93 million per piece.", 88)
+    h('Cleaning up costs<br><span style="background:linear-gradient(0deg, ' + YELLOW + ' 0 46%, rgba(0,0,0,0) 46%)">'
+      "$40–93 million</span> per piece.", 88)
     + p("Every cleanup today is a custom mission for one or two objects. "
         "That's like hiring a whole garbage truck for every trash bag.", 32, L["mut"], "width:1240px;margin-top:22px")
     + row(
@@ -399,7 +402,7 @@ _ledger = (
     + _line("Whole trip", "$122.2M", True).replace("border-top:1px solid", "border-top:0px solid")
     + _line("Pieces removed", "10")
     + f'<div style="border-top:3px solid {D["fg"]};padding-top:44px">'
-    + num("$12.2M", 200, D["fg"]) + p("per piece. Today: $40–93M.", 27, D["mut"], "margin-top:12px")
+    + num("$12.2M", 200, D["acc"]) + p("per piece. Today: $40–93M.", 27, D["mut"], "margin-top:12px")
     + "</div></div>")
 
 
@@ -411,12 +414,13 @@ def _stops(n, color):
 
 
 S["one-trip"] = section("one-trip", D,
-    f'<h2 style="font-family:{SANS};font-size:168px;font-weight:700;line-height:0.96;letter-spacing:-6px;color:{D["mut"]}">'
+    f'<h2 style="font-family:{SANS};font-size:136px;font-weight:600;line-height:1.02;letter-spacing:4px;'
+    f'text-transform:uppercase">'
     f'One trip.<br><span style="color:{D["acc"]}">Ten pickups.</span></h2>'
     + col(
         row(col(p("Today", 24, D["mut"]) + p("One custom mission per piece", 30), "width:470px;flex:none")
             + _stops(1, D["mut"]), f'align-items:center;padding:26px 0;border-top:1px solid {D["rule"]}')
-        + row(col(p("Orbital Curbside", 24, D["acc"]) + p("One truck, one route, ten stops", 30),
+        + row(col(p("Orbital Curbside", 24, D["acc"], "font-weight:600") + p("One truck, one route, ten stops", 30),
                   "width:470px;flex:none") + _stops(10, D["acc"]),
               f'align-items:center;padding:26px 0;border-top:1px solid {D["rule"]};'
               f'border-bottom:1px solid {D["rule"]}')
@@ -505,7 +509,7 @@ S["truck"] = section("truck", D, full(
               + _part("Solar wings", "Turn sunlight into power for the engines."), "margin-top:30px")
         + row(num("1,650 kg", 96, D["fg"]) + p("at launch", 28, D["mut"]),
               f'gap:16px;align-items:baseline;margin-top:8px;padding-top:22px;border-top:1px solid {D["rule"]}')
-        + row(_seg_bar(51.6, D["fg"], "Kits ×10 · 852 kg") + _seg_bar(36.4, "#8D9095", "Truck · 600 kg")
+        + row(_seg_bar(51.6, D["acc"], "Kits ×10 · 852 kg") + _seg_bar(36.4, "#8D9095", "Truck · 600 kg")
               + _seg_bar(12, "#4A4C50", "Xenon · 198 kg"), "gap:4px;margin-top:14px;width:780px"),
         "width:640px")
     + foot(D, 13, "Solution",
@@ -600,15 +604,16 @@ def _bar(label, sub, value, start, end, style, vcolor):
 _hatch = (f'background:repeating-linear-gradient(135deg, {D["mut"]} 0 5px, rgba(154,157,162,0.15) 5px 14px);'
           f'border:2px solid {D["mut"]}')
 S["economics"] = section("economics", D,
-    f'<h2 style="font-family:{SANS};font-size:88px;font-weight:700;line-height:1.04;letter-spacing:-2.5px;color:{D["mut"]}">'
-    f'More pickups per trip, <span style="color:{D["acc"]}">lower price per piece.</span></h2>'
+    f'<h2 style="font-family:{SANS};font-size:70px;font-weight:600;line-height:1.1;letter-spacing:2.1px;'
+    f'text-transform:uppercase">'
+    f'More pickups per trip,<br><span style="color:{D["acc"]}">lower price per piece.</span></h2>'
     + col(
         _bar("Today's missions", "public contracts, 1–2 pieces each", "$40–93M", 40, 93, _hatch, D["mut"])
         + _bar("Our truck, 1 pickup", "sanity check: matches today", "$97M", 0, 97,
                "background:#55575C", D["mut"])
         + _bar("Our truck, 10 pickups", "our first route", "$12.2M", 0, 12.2, f'background:{D["acc"]}', D["acc"])
         + _bar("Reused truck", "new kits sent up; ~50 pickups over ~6 years", "$5.2M", 0, 5.2,
-               f'background:{D["fg"]}', D["fg"]),
+               f'background:{D["acc"]}', D["acc"]),
         f'margin-top:44px;border-bottom:1px solid {D["rule"]}')
     + p("Cost per piece removed, launch included. 80% of 20,000 simulated cases land between $11.2M and $15.4M. "
         "<b>Biggest unknown:</b> what the truck itself costs ($50–115M).", 27, extra="margin-top:28px;width:1500px")
@@ -625,7 +630,7 @@ def _risk(name, text):
 
 
 def _when(year, text, now=False):
-    dot = L["acc"] if now else L["bg"]
+    dot = YELLOW if now else L["bg"]
     return col(
         f'<div style="width:22px;height:22px;border-radius:11px;background:{dot};border:3px solid {L["fg"]};'
         f'margin-top:-13px"></div>'
@@ -662,7 +667,8 @@ def _take(n, text):
 
 S["conclusion"] = section("conclusion", D, full(
     "bg_horizon.jpg", "Earth's curved horizon seen from low orbit, with the thin blue atmosphere and stars above")
-    + f'<h2 style="font-family:{SANS};font-size:118px;font-weight:700;line-height:1;letter-spacing:-4px;color:{D["mut"]}">'
+    + f'<h2 style="font-family:{SANS};font-size:88px;font-weight:600;line-height:1.1;letter-spacing:2.6px;'
+      f'text-transform:uppercase">'
       f'Let\'s take out <span style="color:{D["acc"]}">the space trash.</span></h2>'
     + row(
         col(_take("1", "We don't need to remove all the junk: taking out the worst 50 cuts the danger "
