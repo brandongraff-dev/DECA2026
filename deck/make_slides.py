@@ -4,8 +4,8 @@ Speaker notes are kept: each slide's <aside> is read from the existing file and
 written back unchanged. After running this, run deck/build_deck.py for the PDF.
 
 Design rules (so the deck reads as hand-made, not templated):
-  - flat backgrounds with film grain; cream "paper" slides for tables and lists
-  - sentence-case headlines in one colour; orange only on the four key slides
+  - flat black backgrounds with film grain; white slides for tables and lists
+  - black, white and grey only (the renders carry the colour); sentence-case headlines
   - no boxes around text: hairline rules, real tables, bars drawn to scale
   - Earth renders only where the picture is the point
   - a few handwritten notes (Caveat) where a presenter would point
@@ -39,8 +39,8 @@ NUM = "'Big Shoulders Display', 'Arial Narrow', sans-serif"
 HAND = "'Caveat', 'Comic Sans MS', cursive"
 MONO = "'IBM Plex Mono', 'Courier New', monospace"
 
-DARK = dict(bg="#05070A", fg="#F3EFE7", mut="#A3A7AF", acc="#FF6A1F", rule="rgba(243,239,231,0.26)")
-LIGHT = dict(bg="#EFEBE2", fg="#15171B", mut="#5B5E66", acc="#C8440A", rule="rgba(21,23,27,0.30)")
+DARK = dict(bg="#000000", fg="#FFFFFF", mut="#9A9DA2", acc="#FFFFFF", rule="rgba(255,255,255,0.28)")
+LIGHT = dict(bg="#F1F1EF", fg="#0B0B0C", mut="#5F6166", acc="#0B0B0C", rule="rgba(11,11,12,0.30)")
 
 ABS = "position:absolute"  # build_deck's CSS keys on this exact spelling
 
@@ -140,7 +140,7 @@ S["title"] = section("title", D,
     img("model_truck.png", "3D concept model of the Orbital Curbside truck",
         f"{ABS};left:900px;top:0;width:1020px;height:1080px;object-fit:cover")
     + f'<div style="{ABS};left:900px;top:0;width:420px;height:1080px;'
-      f'background:linear-gradient(90deg, {D["bg"]} 0%, rgba(5,7,10,0) 100%)"></div>'
+      f'background:linear-gradient(90deg, {D["bg"]} 0%, rgba(0,0,0,0) 100%)"></div>'
     + col(
         p("Innovation Plan", 26, D["mut"])
         + f'<h1 style="font-family:{NUM};font-size:136px;font-weight:800;line-height:0.88;text-transform:uppercase;'
@@ -211,7 +211,7 @@ def _stat(n, cap, t=D, size=104, color=None):
 
 S["junk"] = section("junk", D, full(
     "bg_debris.jpg", "Earth from space surrounded by a dense swarm of dots, one for every tracked object in orbit",
-    "linear-gradient(90deg, rgba(5,7,10,0.94) 0%, rgba(5,7,10,0.78) 34%, rgba(5,7,10,0) 58%)")
+    "linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.78) 34%, rgba(0,0,0,0) 58%)")
     + col(
         h("Earth is wrapped<br>in junk.", 90, width=760)
         + col(_stat("47,000", "objects big enough to track are circling Earth")
@@ -225,7 +225,7 @@ S["junk"] = section("junk", D, full(
     + arrow((960, 172), (1010, 230), (1000, 300))
     + f'<p style="{ABS};right:112px;bottom:96px;width:520px;text-align:right;font-size:22px;color:{D["fg"]};'
       f'text-shadow:0 1px 8px #000">'
-      f'<span style="color:#7FC4FF">blue: working</span> · <span style="color:{D["acc"]}">orange: junk</span></p>'
+      f'<span style="color:#7FC4FF">blue: working</span> · <span style="color:#FF8A3D">orange: junk</span></p>'
     + foot(D, 5, "Business opportunity",
            "ESA DISCOSweb statistics (Oct 2026) · CelesTrak catalogue, 16 Oct 2026 · "
            "speed = orbital speed at 400–1,000 km"),
@@ -367,7 +367,7 @@ def _why(title, text):
 S["first-route"] = section("first-route", D, row(
     col(h("First route: 10 old rocket stages from the US, India and France.", 76)
         + row(_flag(4, "India", D["fg"], D["fg"]) + _flag(4, "France", "transparent", D["fg"])
-              + _flag(2, "USA", D["acc"], D["acc"]), "gap:50px;margin-top:70px"),
+              + _flag(2, "USA", "#6E7176", "#6E7176"), "gap:50px;margin-top:70px"),
         "width:820px;flex:none")
     + col(
         _why("Where the cheap rockets go", "Shared SpaceX launches drop satellites right in their orbit band, "
@@ -382,43 +382,36 @@ S["first-route"] = section("first-route", D, row(
     extra="justify-content:center")
 
 # 10 ─ one trip ───────────────────────────────────────────────────────────────
-def _line(a, b, bold=False, size=25):
-    w = "font-weight:600;" if bold else ""
-    return row(f'<p style="flex:none">{a}</p><div style="flex:1;border-bottom:2px dotted rgba(21,23,27,0.45);'
-               f'margin:0 8px 7px"></div><p style="flex:none">{b}</p>',
-               f'font-family:{MONO};font-size:{size}px;{w}line-height:1.2;padding:5px 0;align-items:baseline')
+def _line(a, b, bold=False):
+    w = "font-weight:700;" if bold else ""
+    c = D["fg"] if bold else D["mut"]
+    return row(f'<p style="flex:1;color:{c}">{a}</p><p style="flex:none;color:{D["fg"]}">{b}</p>',
+               f'font-size:27px;{w}line-height:1.2;padding:13px 0;border-top:1px solid {D["rule"]}')
 
 
-_dash = '<div style="border-top:2px dashed rgba(21,23,27,0.55);margin:16px 0"></div>'
-_zig = ", ".join(f"{100 - i * 100 / 30:.2f}% {'100%' if i % 2 == 0 else 'calc(100% - 16px)'}" for i in range(31))
-_receipt = (
-    f'<div style="{ABS};left:1196px;top:76px;width:590px;transform:rotate(2.4deg);background:#F1ECDF;'
-    f'color:#15171B;padding:40px 42px 56px;clip-path:polygon(0 0, 100% 0, {_zig});'
-    f'display:flex;flex-direction:column">'
-    f'<p style="font-family:{MONO};font-size:31px;font-weight:600;text-align:center;letter-spacing:3px">'
-    f'ORBITAL CURBSIDE</p>'
-    f'<p style="font-family:{MONO};font-size:21px;text-align:center;margin-top:6px">'
-    f'Route 01 · 10 pickups · 490 days</p>' + _dash
-    + _line("Truck hardware", "$80.0M") + _line("Rocket kits x10", "$15.0M")
+_ledger = (
+    f'<div style="{ABS};left:1240px;top:104px;width:568px;display:flex;flex-direction:column">'
+    + p("Where the price comes from", 30, extra="font-weight:700;padding-bottom:14px")
+    + _line("Truck hardware", "$80.0M") + _line("Rocket kits, 10", "$15.0M")
     + _line("Launch, 1,650 kg", "$12.5M") + _line("Xenon fuel, 198 kg", "$0.6M")
-    + _line("Operations", "$6.7M") + _line("Insurance", "$7.4M") + _dash
-    + _line("WHOLE TRIP", "$122.2M", True, 27) + _line("divided by", "10 pieces") + _dash
-    + f'<p style="font-family:{MONO};font-size:22px;font-weight:600;letter-spacing:2px">PER PIECE</p>'
-    + f'<p style="font-family:{NUM};font-size:168px;font-weight:800;line-height:0.86;margin-top:28px;color:{L["acc"]}">$12.2M</p>'
-    + _dash
-    + f'<p style="font-family:{MONO};font-size:21px;line-height:1.35">Today, per piece: $40–93M<br>'
-      f'Model estimate, not a quote.</p></div>')
+    + _line("Operations, 490 days", "$6.7M") + _line("Insurance", "$7.4M")
+    + f'<div style="border-top:3px solid {D["fg"]}"></div>'
+    + _line("Whole trip", "$122.2M", True).replace("border-top:1px solid", "border-top:0px solid")
+    + _line("Pieces removed", "10")
+    + f'<div style="border-top:3px solid {D["fg"]};padding-top:26px">'
+    + num("$12.2M", 200, D["fg"]) + p("per piece. Today: $40–93M.", 27, D["mut"], "margin-top:12px")
+    + "</div></div>")
 
 
 def _stops(n, color):
     dots = "".join(f'<div style="width:26px;height:26px;border-radius:13px;background:{color};flex:none"></div>'
-                   + ("" if i == n - 1 else f'<div style="width:32px;height:4px;background:{color}"></div>')
+                   + ("" if i == n - 1 else f'<div style="width:24px;height:4px;background:{color}"></div>')
                    for i in range(n))
     return row(dots, "align-items:center")
 
 
 S["one-trip"] = section("one-trip", D,
-    f'<h2 style="font-family:{SANS};font-size:168px;font-weight:700;line-height:0.96;letter-spacing:-6px">'
+    f'<h2 style="font-family:{SANS};font-size:168px;font-weight:700;line-height:0.96;letter-spacing:-6px;color:{D["mut"]}">'
     f'One trip.<br><span style="color:{D["acc"]}">Ten pickups.</span></h2>'
     + col(
         row(col(p("Today", 24, D["mut"]) + p("One custom mission per piece", 30), "width:470px;flex:none")
@@ -430,7 +423,7 @@ S["one-trip"] = section("one-trip", D,
         + p("<b>Our promise:</b> space cleanup priced like a garbage route. A fixed fee per piece, "
             "paid when it's confirmed coming down.", 30, extra="margin-top:30px"),
         "width:960px;margin-top:60px")
-    + _receipt
+    + _ledger
     + foot(D, 10, "Unique value proposition",
            "Our figure: model estimate with launch included, base assumptions (appendix) · Today's prices: slide 7"),
     pad="92px 112px 120px")
@@ -446,7 +439,7 @@ def _fuel(label, kg, width, color):
 
 S["secret"] = section("secret", D, full(
     "bg_lanes.jpg", "Earth from space with several tilted orbit rings around it",
-    "linear-gradient(90deg, rgba(5,7,10,0.96) 0%, rgba(5,7,10,0.9) 40%, rgba(5,7,10,0) 62%)")
+    "linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.9) 40%, rgba(0,0,0,0) 62%)")
     + col(
         h("We don't chase the junk. We let Earth bring it to us.", 76)
         + p("<b>Every orbit slowly swings around Earth</b>, like the hand of a clock. Lower orbits swing faster, "
@@ -502,8 +495,8 @@ def _seg_bar(pct, color, label):
 
 S["truck"] = section("truck", D, full(
     "truck_hero.jpg", "The Orbital Curbside truck above Earth: solar wings, a robot arm and a ring of rocket kits",
-    "linear-gradient(90deg, rgba(5,7,10,0.96) 0%, rgba(5,7,10,0.9) 30%, rgba(5,7,10,0) 50%), "
-    "linear-gradient(0deg, rgba(5,7,10,0.8) 0%, rgba(5,7,10,0) 30%)")
+    "linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0) 50%), "
+    "linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 30%)")
     + col(
         h("About as heavy as a car.", 96)
         + col(_part("Electric engines", "Run on xenon gas; about 5× more fuel-efficient than chemical rockets.")
@@ -512,8 +505,8 @@ S["truck"] = section("truck", D, full(
               + _part("Solar wings", "Turn sunlight into power for the engines."), "margin-top:30px")
         + row(num("1,650 kg", 96, D["fg"]) + p("at launch", 28, D["mut"]),
               f'gap:16px;align-items:baseline;margin-top:8px;padding-top:22px;border-top:1px solid {D["rule"]}')
-        + row(_seg_bar(51.6, D["acc"], "Kits ×10 · 852 kg") + _seg_bar(36.4, D["fg"], "Truck · 600 kg")
-              + _seg_bar(12, "#7FC4FF", "Xenon · 198 kg"), "gap:4px;margin-top:14px;width:780px"),
+        + row(_seg_bar(51.6, D["fg"], "Kits ×10 · 852 kg") + _seg_bar(36.4, "#8D9095", "Truck · 600 kg")
+              + _seg_bar(12, "#4A4C50", "Xenon · 198 kg"), "gap:4px;margin-top:14px;width:780px"),
         "width:640px")
     + foot(D, 13, "Solution",
            "Concept sized from our model (first route). Not a flight design. Thruster class: Busek BHT-1500."),
@@ -551,7 +544,7 @@ S["proof"] = section("proof", D, row(
         + row(col(num("2.2%", 170, D["acc"])
                   + p("Our fuel totals vs JPL across all 113 of their moves", 26, extra="margin-top:12px"),
                   "flex:1")
-              + col(num("0.06°", 170, D["fg"])
+              + col(num("0.06°", 170, D["mut"])
                     + p("Our orbit predictions vs the model used to track real satellites (SGP4)", 26,
                         extra="margin-top:12px"), f'flex:1;padding-left:40px;border-left:1px solid {D["rule"]}'),
               f'gap:40px;margin-top:50px;padding-top:40px;border-top:1px solid {D["rule"]}'),
@@ -578,7 +571,7 @@ S["demo"] = section("demo", D,
     img("journey_grip.jpg", "The truck holding an old rocket stage with its robot arm, solar wings spread",
         f"{ABS};left:0;top:0;width:1130px;height:1080px;object-fit:cover;object-position:42% 50%")
     + f'<div style="{ABS};left:830px;top:0;width:300px;height:1080px;'
-      f'background:linear-gradient(90deg, rgba(5,7,10,0) 0%, {D["bg"]} 100%)"></div>'
+      f'background:linear-gradient(90deg, rgba(0,0,0,0) 0%, {D["bg"]} 100%)"></div>'
     + col(
         p("Live demo", 26, D["acc"], "font-weight:600")
         + h("Watch one trip: 10 pickups, 16 months.", 76, extra="margin-top:10px")
@@ -604,18 +597,18 @@ def _bar(label, sub, value, start, end, style, vcolor):
         f'align-items:center;padding:19px 0;border-top:1px solid {D["rule"]}')
 
 
-_hatch = (f'background:repeating-linear-gradient(135deg, {D["mut"]} 0 5px, rgba(163,167,175,0.18) 5px 14px);'
+_hatch = (f'background:repeating-linear-gradient(135deg, {D["mut"]} 0 5px, rgba(154,157,162,0.15) 5px 14px);'
           f'border:2px solid {D["mut"]}')
 S["economics"] = section("economics", D,
-    f'<h2 style="font-family:{SANS};font-size:88px;font-weight:700;line-height:1.04;letter-spacing:-2.5px">'
+    f'<h2 style="font-family:{SANS};font-size:88px;font-weight:700;line-height:1.04;letter-spacing:-2.5px;color:{D["mut"]}">'
     f'More pickups per trip, <span style="color:{D["acc"]}">lower price per piece.</span></h2>'
     + col(
         _bar("Today's missions", "public contracts, 1–2 pieces each", "$40–93M", 40, 93, _hatch, D["mut"])
         + _bar("Our truck, 1 pickup", "sanity check: matches today", "$97M", 0, 97,
-               f'background:{D["mut"]}', D["mut"])
+               "background:#55575C", D["mut"])
         + _bar("Our truck, 10 pickups", "our first route", "$12.2M", 0, 12.2, f'background:{D["acc"]}', D["acc"])
         + _bar("Reused truck", "new kits sent up; ~50 pickups over ~6 years", "$5.2M", 0, 5.2,
-               "background:#7FC4FF", "#7FC4FF"),
+               f'background:{D["fg"]}', D["fg"]),
         f'margin-top:44px;border-bottom:1px solid {D["rule"]}')
     + p("Cost per piece removed, launch included. 80% of 20,000 simulated cases land between $11.2M and $15.4M. "
         "<b>Biggest unknown:</b> what the truck itself costs ($50–115M).", 27, extra="margin-top:28px;width:1500px")
@@ -669,7 +662,7 @@ def _take(n, text):
 
 S["conclusion"] = section("conclusion", D, full(
     "bg_horizon.jpg", "Earth's curved horizon seen from low orbit, with the thin blue atmosphere and stars above")
-    + f'<h2 style="font-family:{SANS};font-size:118px;font-weight:700;line-height:1;letter-spacing:-4px">'
+    + f'<h2 style="font-family:{SANS};font-size:118px;font-weight:700;line-height:1;letter-spacing:-4px;color:{D["mut"]}">'
       f'Let\'s take out <span style="color:{D["acc"]}">the space trash.</span></h2>'
     + row(
         col(_take("1", "We don't need to remove all the junk: taking out the worst 50 cuts the danger "

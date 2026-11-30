@@ -49,7 +49,7 @@ BLOBS = {
 CSS = """
 @page { size: 1920px 1080px; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: #04060A; }
+html, body { background: #000000; }
 section { position: relative; width: 1920px; height: 1080px; overflow: hidden; page-break-after: always; break-after: page; }
 section aside { display: none; }
 section > :not([style*="position:absolute"]) { position: relative; }
