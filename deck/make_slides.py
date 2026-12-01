@@ -5,7 +5,7 @@ written back unchanged. After running this, run deck/build_deck.py for the PDF.
 
 Design rules (so the deck reads as hand-made, not templated):
   - flat black backgrounds with film grain; white slides for tables and lists
-  - black, white and grey with one yellow accent; uppercase DIN-style headlines
+  - black, white and grey; yellow for us, a little pink for the problem; uppercase DIN-style headlines
   - no boxes around text: hairline rules, real tables, bars drawn to scale
   - Earth renders only where the picture is the point
   - a few short typed notes with arrows where a presenter would point
@@ -37,6 +37,7 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
 
 SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
 YELLOW = "#FFD21F"
+PINK = "#FF5FA2"    # used sparingly: the problem and today's prices. Yellow is us.
 NUM = "'Big Shoulders Display', 'Arial Narrow', sans-serif"
 MONO = "'IBM Plex Mono', 'Courier New', monospace"
 
@@ -131,7 +132,7 @@ S["cover"] = section("cover", D, full(
     f'<h1 style="font-family:{NUM};font-size:250px;font-weight:800;line-height:0.84;letter-spacing:1px;'
     f'text-transform:uppercase">Orbital <span style="color:{D["acc"]}">Curbside</span></h1>'
     + p("The garbage truck for space.", 64, extra="font-weight:500;letter-spacing:-1px;margin-top:34px")
-    + p("One spacecraft. Ten pickups per trip. Earth does the steering.", 32, D["mut"], "margin-top:14px")
+    + p("One spacecraft that removes dead satellites and old rockets from orbit, ten per trip.", 32, D["mut"], "margin-top:14px")
     + f'<p style="{ABS};left:112px;top:84px;width:900px;font-size:24px;color:{D["mut"]}">'
       f'DECA Innovation Plan, 2026–27</p>'
     + f'<p style="{ABS};right:112px;top:84px;width:700px;text-align:right;font-size:24px;color:{D["mut"]}">'
@@ -148,7 +149,7 @@ S["title"] = section("title", D,
         p("Innovation Plan", 26, D["mut"])
         + f'<h1 style="font-family:{NUM};font-size:136px;font-weight:800;line-height:0.88;text-transform:uppercase;'
           f'margin-top:10px">Orbital <span style="color:{D["acc"]}">Curbside</span></h1>'
-        + p("Cleaning up space junk ten pieces at a time, priced like a garbage route.", 34, extra="margin-top:26px")
+        + p("We remove space junk (dead satellites and old rockets) from orbit, ten pieces per trip.", 34, extra="margin-top:26px")
         + row(
             f'<div style="width:170px;height:200px;border:2px dashed {D["mut"]};display:flex;align-items:center;'
             f'justify-content:center;flex:none"><p style="font-size:22px;color:{D["mut"]}">[headshot]</p></div>'
@@ -164,7 +165,7 @@ S["title"] = section("title", D,
 
 # 3 ─ contents ────────────────────────────────────────────────────────────────
 _toc = [("I", "Overview", "The idea on one page", "4"),
-        ("II", "Business Opportunity", "Space has a trash problem", "5"),
+        ("II", "Business Opportunity", "Space is filling up with junk", "5"),
         ("III", "Customer Segments", "Who pays to clean it up", "8"),
         ("IV", "Unique Value Proposition", "One trip, ten pickups", "10"),
         ("V", "Solution", "How it works, proof and the money", "12"),
@@ -192,14 +193,14 @@ def _ov(label, text, last=False):
 S["overview"] = section("overview", D, row(
     col(h("Space has a trash problem. We're building the garbage truck.", 92), "width:740px;flex:none")
     + col(
-        _ov("The problem", p("Dead satellites and old rocket parts are piling up around Earth, "
-                             "and every crash makes more junk.", 32))
+        _ov("The problem", p("<b>Space junk</b> is dead satellites and old rocket parts. It is piling up "
+                             "around Earth, and every crash makes more.", 32))
         + _ov("Our fix", p("One spacecraft picks up <b>10 pieces per trip</b>, like a garbage truck on its route.", 32))
         + _ov("Who pays", p("Space agencies first, then satellite companies and insurers. "
                             "A fixed fee per piece removed.", 32))
         + _ov("The price", row(
             num("$12.2M", 150, D["acc"], "flex:none")
-            + p("per piece in our model, launch included.<br>Today: <b>$40–93M</b>.", 30),
+            + p(f'per piece removed, by our estimate.<br>Today it costs <b style="color:{PINK}">$40–93M</b>.', 30),
             "gap:34px;align-items:flex-end")),
         "flex:1"),
     "gap:110px;align-items:center")
@@ -217,9 +218,9 @@ S["junk"] = section("junk", D, full(
     "linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.78) 34%, rgba(0,0,0,0) 58%)")
     + col(
         h("Earth is wrapped<br>in junk.", 90, width=760)
-        + col(_stat("47,000", "objects big enough to track are circling Earth")
-              + _stat("16,000", "of them still work. The rest is junk.")
-              + _stat("27,000 km/h", "how fast they travel (about 17,000 mph)"), "margin-top:34px")
+        + col(_stat("47,000", "objects are circling Earth (counting only those big enough to track)")
+              + _stat("16,000", "of them still work. The rest is junk: dead satellites, old rocket parts and broken pieces.")
+              + _stat("27,000 km/h", "is how fast they travel (about 17,000 mph)"), "margin-top:34px")
         + p("Picture a highway where two of every three cars are abandoned wrecks, still moving at full speed.",
             27, extra=f'font-style:italic;padding-top:20px;border-top:1px solid {D["rule"]}'),
         "width:640px")
@@ -251,21 +252,21 @@ S["crashes"] = section("crashes", D,
     h("Not all junk is equal.<br>The big ones are the bombs.", 84)
     + row(
         col(
-            _funnel("47,000", "tracked objects. More than half are small pieces from 500+ past breakups: "
-                    "far too many, and too small, to grab one by one.",
+            _funnel("47,000", "objects in orbit. Most of the junk is small broken pieces: too many, and too small, "
+                    "to pick up one by one.",
                     f'font-size:132px;color:transparent;-webkit-text-stroke:2px {D["mut"]}')
-            + _funnel("~500", "big dead rocket stages and satellites, mostly 1 to 9 tonnes. These are the bombs: "
-                      "one crash in 2009 made about 2,200 new pieces.", f'font-size:132px;color:{D["fg"]}')
-            + _funnel("50", "the worst of them. Removing just these would cut the risk of junk-making crashes "
+            + _funnel("~500", "big dead satellites and old rockets, each as heavy as a car or a bus. When one is hit, "
+                      "it shatters: a single crash in 2009 made about 2,200 new pieces.", f'font-size:132px;color:{PINK}')
+            + _funnel("50", "are the most dangerous. Removing just these 50 would cut the risk of new crashes "
                       "<b>about in half</b>.", f'font-size:190px;color:{D["acc"]}'),
             "width:1030px;flex:none")
         + col(
             p("How many is enough?", 36, extra="font-weight:700;letter-spacing:-0.6px")
             + _stages(5, "transparent", D["fg"]).replace('style="display:flex;', 'style="display:flex;margin-top:30px;')
-            + p("<b>About 5 a year.</b> NASA's models: removing about 5 big objects a year could keep low orbit "
-                "from getting worse.", 26, extra="margin-top:16px")
+            + p("<b>About 5 a year.</b> NASA's studies: removing about 5 big pieces a year could stop the junk "
+                "problem from getting worse.", 26, extra="margin-top:16px")
             + _stages(8, D["acc"], D["acc"]).replace('style="display:flex;', 'style="display:flex;margin-top:44px;')
-            + p("<b>About 8 a year.</b> One reusable Orbital Curbside truck (our model).", 26,
+            + p("<b>About 8 a year.</b> What one of our reusable trucks could remove, by our estimate.", 26,
                 extra="margin-top:16px"),
             f'flex:1;padding:34px 0 0 56px;border-left:1px solid {D["rule"]}'),
         "gap:56px;margin-top:40px")
@@ -292,9 +293,9 @@ def _rule_item(n, text):
 
 
 S["cost-today"] = section("cost-today", L,
-    h('Cleaning up costs<br><span style="background:linear-gradient(0deg, ' + YELLOW + ' 0 46%, rgba(0,0,0,0) 46%)">'
+    h('Cleaning up costs<br><span style="background:linear-gradient(0deg, #FF9CC4 0 46%, rgba(0,0,0,0) 46%)">'
       "$40–93 million</span> per piece.", 88)
-    + p("Every cleanup today is a custom mission for one or two objects. "
+    + p("Today every cleanup is a one-off mission that removes just one or two pieces. "
         "That's like hiring a whole garbage truck for every trash bag.", 32, L["mut"], "width:1240px;margin-top:22px")
     + row(
         col(f'<table style="width:100%;border-collapse:collapse"><tr><th style="{_TH}">Who paid</th>'
@@ -306,8 +307,8 @@ S["cost-today"] = section("cost-today", L,
             + "</table>", "width:900px;flex:none")
         + col(p("And the rules just got stricter", 30, extra="font-weight:700;padding-bottom:16px")
               + _rule_item("5 years", "New US rule: dead satellites must come down within 5 years.")
-              + _rule_item("1 in 10", "Satellites allowed to fail at disposal. Some will always need a pickup.")
-              + _rule_item("$1.1–1.6B", "Analysts' estimate of the debris market in 2025."),
+              + _rule_item("1 in 10", "The rule accepts that up to 1 in 10 satellites will fail to come down. Those need a pickup.")
+              + _rule_item("$1.1–1.6B", "What analysts say the space-cleanup market was worth in 2025."),
               "flex:1"),
         "gap:110px;margin-top:54px;align-items:flex-start")
     + note("one or two pieces each!", 290, 900, -3, 46, L["acc"], 420, "right")
@@ -341,7 +342,7 @@ S["who-pays"] = section("who-pays", L,
                "A fixed fee per satellite removed.")
         + _seg("3", "Insurers", "Space underwriters",
                "They pay out when satellites are lost or hit.",
-               "Removal bundled with policies, once it's proven."),
+               "Removal included in insurance policies, once it's proven to work."),
         "margin-top:64px")
     + row(
         f'<p style="font-family:Georgia, serif;font-size:150px;line-height:0.8;color:{L["acc"]};flex:none">“</p>'
@@ -369,16 +370,19 @@ def _why(title, text):
 
 
 S["first-route"] = section("first-route", D, row(
-    col(h("First route: 10 old rocket stages from the US, India and France.", 76)
+    col(h("Our first route: 10 old rockets left in orbit by India, France and the US.", 70)
+        + p("Each one is the top part of a rocket, left circling Earth after it delivered its satellite.", 28,
+            D["mut"], "margin-top:22px")
         + row(_flag(4, "India", D["fg"], D["fg"]) + _flag(4, "France", "transparent", D["fg"])
-              + _flag(2, "USA", "#6E7176", "#6E7176"), "gap:50px;margin-top:70px"),
+              + _flag(2, "USA", "#6E7176", "#6E7176"), "gap:50px;margin-top:50px"),
         "width:820px;flex:none")
     + col(
-        _why("Where the cheap rockets go", "Shared SpaceX launches drop satellites right in their orbit band, "
+        _why("Cheap to reach", "They orbit where low-cost shared SpaceX launches already go, "
              "so our first pickup is 80 days after launch.")
-        + _why("No permission problem", "Their owners' own space agencies already pay for cleanup.")
-        + _why("The bigger prize, later", "142 Soviet-era SL-8 stages, a type on experts' list of the 50 most "
-               "dangerous objects. Russia must agree, and getting there takes a year: about $13M each."),
+        + _why("Easier permission", "Every object in space still belongs to its country. These three countries' "
+               "space agencies already pay for cleanup.")
+        + _why("The bigger prize, later", "142 old Soviet rockets of one type, which is on experts' list of the 50 "
+               "most dangerous objects. Russia must agree first, and they take a year to reach: about $13M each."),
         "flex:1"),
     "gap:120px;align-items:center")
     + foot(D, 9, "III · Customer Segments",
@@ -396,14 +400,14 @@ def _line(a, b, bold=False):
 _ledger = (
     f'<div style="{ABS};left:1240px;top:104px;width:568px;display:flex;flex-direction:column">'
     + p("Where the price comes from", 30, extra="font-weight:700;padding-bottom:14px")
-    + _line("Truck hardware", "$80.0M") + _line("Rocket kits, 10", "$15.0M")
-    + _line("Launch, 1,650 kg", "$12.5M") + _line("Xenon fuel, 198 kg", "$0.6M")
+    + _line("Truck hardware", "$80.0M") + _line("10 rocket kits", "$15.0M")
+    + _line("Launch, 1,650 kg", "$12.5M") + _line("Fuel, 198 kg of xenon gas", "$0.6M")
     + _line("Operations, 490 days", "$6.7M") + _line("Insurance", "$7.4M")
     + f'<div style="border-top:3px solid {D["fg"]}"></div>'
     + _line("Whole trip", "$122.2M", True).replace("border-top:1px solid", "border-top:0px solid")
     + _line("Pieces removed", "10")
     + f'<div style="border-top:3px solid {D["fg"]};padding-top:44px">'
-    + num("$12.2M", 200, D["acc"]) + p("per piece. Today: $40–93M.", 27, D["mut"], "margin-top:12px")
+    + num("$12.2M", 200, D["acc"]) + p(f'per piece. Today: <span style="color:{PINK}">$40–93M</span>.', 27, D["mut"], "margin-top:12px")
     + "</div></div>")
 
 
@@ -419,14 +423,14 @@ S["one-trip"] = section("one-trip", D,
     f'text-transform:uppercase">'
     f'One trip.<br><span style="color:{D["acc"]}">Ten pickups.</span></h2>'
     + col(
-        row(col(p("Today", 24, D["mut"]) + p("One custom mission per piece", 30), "width:470px;flex:none")
-            + _stops(1, D["mut"]), f'align-items:center;padding:26px 0;border-top:1px solid {D["rule"]}')
+        row(col(p("Today", 24, PINK, "font-weight:600") + p("One whole mission for each piece", 30), "width:470px;flex:none")
+            + _stops(1, PINK), f'align-items:center;padding:26px 0;border-top:1px solid {D["rule"]}')
         + row(col(p("Orbital Curbside", 24, D["acc"], "font-weight:600") + p("One truck, one route, ten stops", 30),
                   "width:470px;flex:none") + _stops(10, D["acc"]),
               f'align-items:center;padding:26px 0;border-top:1px solid {D["rule"]};'
               f'border-bottom:1px solid {D["rule"]}')
         + p("<b>Our promise:</b> space cleanup priced like a garbage route. A fixed fee per piece, "
-            "paid when it's confirmed coming down.", 30, extra="margin-top:30px"),
+            "paid once that piece is confirmed on its way down.", 30, extra="margin-top:30px"),
         "width:960px;margin-top:60px")
     + _ledger
     + foot(D, 10, "IV · Unique Value Proposition",
@@ -438,7 +442,7 @@ def _fuel(label, kg, width, color):
     return col(
         row(p(label, 26, D["mut"], "width:230px;flex:none")
             + f'<p style="font-family:{NUM};font-size:64px;font-weight:800;line-height:1;color:{color}">{kg}</p>'
-            + p("of propellant", 24, D["mut"]), "gap:16px;align-items:baseline")
+            + p("of fuel", 24, D["mut"]), "gap:16px;align-items:baseline")
         + f'<div style="width:{width}px;height:30px;background:{color};margin-top:8px"></div>', "padding:14px 0")
 
 
@@ -447,17 +451,17 @@ S["secret"] = section("secret", D, full(
     "linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.9) 40%, rgba(0,0,0,0) 62%)")
     + col(
         h("We don't chase the junk. We let Earth bring it to us.", 76)
-        + p("<b>Every orbit slowly swings around Earth</b>, like the hand of a clock. Lower orbits swing faster, "
-            "because Earth bulges at the equator.", 28, extra="margin-top:34px")
-        + p("<b>So the truck parks a little higher or lower</b> than its next target and waits until the two "
-            "line up, like clock hands meeting.", 28, extra="margin-top:18px")
-        + col(_fuel("Turn with fuel", "1,094 kg", 720, D["fg"]) + _fuel("Wait a year", "19 kg", 13, D["acc"]),
+        + p("<b>Every orbit slowly turns around Earth</b>, like the hand of a clock, and lower orbits turn "
+            "faster. (Earth's bulge at the equator causes this.)", 28, extra="margin-top:34px")
+        + p("<b>So the truck parks a little higher or lower</b> than the next piece of junk and waits until "
+            "their orbits line up, like clock hands meeting. Then it hops across.", 28, extra="margin-top:18px")
+        + col(_fuel("Using the engines", "1,094 kg", 720, D["fg"]) + _fuel("Waiting a year", "19 kg", 13, D["acc"]),
               f'margin-top:34px;padding-top:14px;border-top:1px solid {D["rule"]}'),
         "width:730px")
     + note("about 58× less fuel", 300, 880, -3, 50, width=420)
     + arrow((292, 912), (210, 930), (146, 908))
     + foot(D, 11, "IV · Unique Value Proposition",
-           "Fuel to close a 19° gap between two orbits, our model · J2 nodal precession (Vallado, 2013)"),
+           "Fuel to move between two orbits that are 19° apart, our estimate · The effect: J2 nodal precession (Vallado, 2013)"),
     pad="84px 112px 120px")
 
 # 12 ─ how it works ───────────────────────────────────────────────────────────
@@ -476,11 +480,11 @@ S["how-it-works"] = section("how-it-works", D,
         _step("1", "journey_deploy.jpg", "The truck separating from a rocket's upper stage above Earth",
               "Ride along", "The truck rides a shared SpaceX rocket, the cheapest seat to space.")
         + _step("2", "journey_climb.jpg", "The truck firing its electric engines above Earth",
-                "Drift into line", "It climbs to the junk's height and waits for Earth to line up the next target.")
+                "Line up", "It climbs to the junk's height and waits until its orbit lines up with the next piece.")
         + _step("3", "journey_latched.jpg", "The truck's robot arm holding an old rocket stage",
-                "Grab and tag", "A robot arm holds the old rocket. The truck latches on a small rocket kit.")
+                "Grab and attach", "A robot arm holds the old rocket. The truck attaches a small rocket motor, called a kit.")
         + _step("4", "journey_smoke.jpg", "An old rocket stage firing its attached kit and falling toward Earth",
-                "Send it down", "The kit fires. The old rocket falls and burns up. The truck drives to the next stop."),
+                "Send it down", "The kit fires. The old rocket falls and burns up in the air. The truck drives on."),
         "gap:6px;margin-top:50px")
     + note("then back to step 2, ten times", 980, 886, -2, 46, width=560)
     + arrow((970, 920), (800, 960), (690, 900))
@@ -504,14 +508,14 @@ S["truck"] = section("truck", D, full(
     "linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 30%)")
     + col(
         h("About as heavy as a car.", 96)
-        + col(_part("Electric engines", "Run on xenon gas; about 5× more fuel-efficient than chemical rockets.")
+        + col(_part("Electric engines", "Run on xenon gas and use about 5× less fuel than ordinary rocket engines.")
               + _part("Robot arm", "Holds each old rocket steady while a kit is attached.")
               + _part("10 rocket kits", "One per pickup. Each sends one piece down to burn up.")
               + _part("Solar wings", "Turn sunlight into power for the engines."), "margin-top:30px")
         + row(num("1,650 kg", 96, D["fg"]) + p("at launch", 28, D["mut"]),
               f'gap:16px;align-items:baseline;margin-top:8px;padding-top:22px;border-top:1px solid {D["rule"]}')
         + row(_seg_bar(51.6, D["acc"], "Kits ×10 · 852 kg") + _seg_bar(36.4, "#8D9095", "Truck · 600 kg")
-              + _seg_bar(12, "#4A4C50", "Xenon · 198 kg"), "gap:4px;margin-top:14px;width:780px"),
+              + _seg_bar(12, "#4A4C50", "Fuel · 198 kg"), "gap:4px;margin-top:14px;width:780px"),
         "width:640px")
     + foot(D, 13, "V · Solution",
            "Concept sized from our model (first route). Not a flight design. Thruster class: Busek BHT-1500."),
@@ -547,10 +551,10 @@ S["proof"] = section("proof", D, row(
         + p("In 2017, the European Space Agency held a contest to plan routes like ours. NASA's Jet Propulsion "
             "Laboratory (JPL) won and published every move.", 30, D["mut"], "margin-top:28px")
         + row(col(num("2.2%", 170, D["acc"])
-                  + p("Our fuel totals vs JPL across all 113 of their moves", 26, extra="margin-top:12px"),
+                  + p("is how far our fuel totals are from NASA JPL's, across all 113 of their moves", 26, extra="margin-top:12px"),
                   "flex:1")
               + col(num("0.06°", 170, D["mut"])
-                    + p("Our orbit predictions vs the model used to track real satellites (SGP4)", 26,
+                    + p("is how far our orbit predictions are from the standard tool that tracks real satellites", 26,
                         extra="margin-top:12px"), f'flex:1;padding-left:40px;border-left:1px solid {D["rule"]}'),
               f'gap:40px;margin-top:50px;padding-top:40px;border-top:1px solid {D["rule"]}'),
         "width:880px;flex:none")
@@ -622,13 +626,13 @@ def _demo(n, cap, first=False):
 S["demo"] = section("demo", D,
     row(
         col(h("One trip: 10 pickups in 16 months.", 76)
-            + row(_demo("10", "old stages removed", True) + _demo("490", "days, launch to last stop")
-                  + _demo("198 kg", "of xenon fuel"),
+            + row(_demo("10", "old rockets removed", True) + _demo("490", "days, launch to last stop")
+                  + _demo("198 kg", "of fuel"),
                   f'margin-top:34px;padding-top:28px;border-top:1px solid {D["rule"]}'),
             "width:700px;flex:none")
-        + row(_frame("journey_closing.jpg", "The truck closing in on an old rocket stage", "Meet it and match its spin")
+        + row(_frame("journey_closing.jpg", "The truck closing in on an old rocket", "Meet the old rocket and match its spin")
               + _frame("journey_grip.jpg", "The truck holding an old rocket stage with its robot arm",
-                       "Grab it, clip on a kit")
+                       "Grab it and attach a rocket kit")
               + _frame("journey_reentry.jpg", "An old rocket stage glowing as it re-enters the atmosphere",
                        "The kit sends it down to burn up"), "gap:8px;flex:1"),
         "gap:70px;align-items:flex-start")
@@ -653,22 +657,23 @@ def _bar(label, sub, value, start, end, style, vcolor):
         f'align-items:center;padding:19px 0;border-top:1px solid {D["rule"]}')
 
 
-_hatch = (f'background:repeating-linear-gradient(135deg, {D["mut"]} 0 5px, rgba(154,157,162,0.15) 5px 14px);'
-          f'border:2px solid {D["mut"]}')
+_hatch = (f'background:repeating-linear-gradient(135deg, {PINK} 0 5px, rgba(255,95,162,0.14) 5px 14px);'
+          f'border:2px solid {PINK}')
 S["economics"] = section("economics", D,
     f'<h2 style="font-family:{SANS};font-size:70px;font-weight:600;line-height:1.1;letter-spacing:2.1px;'
     f'text-transform:uppercase">'
     f'More pickups per trip,<br><span style="color:{D["acc"]}">lower price per piece.</span></h2>'
     + col(
-        _bar("Today's missions", "public contracts, 1–2 pieces each", "$40–93M", 40, 93, _hatch, D["mut"])
-        + _bar("Our truck, 1 pickup", "sanity check: matches today", "$97M", 0, 97,
+        _bar("Today's missions", "real contracts, 1–2 pieces each", "$40–93M", 40, 93, _hatch, PINK)
+        + _bar("Our truck, 1 pickup", "a check on our math: it matches today's prices", "$97M", 0, 97,
                "background:#55575C", D["mut"])
         + _bar("Our truck, 10 pickups", "our first route", "$12.2M", 0, 12.2, f'background:{D["acc"]}', D["acc"])
-        + _bar("Reused truck", "new kits sent up; ~50 pickups over ~6 years", "$5.2M", 0, 5.2,
+        + _bar("Reused truck", "refilled with new kits: about 50 pickups in 6 years", "$5.2M", 0, 5.2,
                f'background:{D["acc"]}', D["acc"]),
         f'margin-top:44px;border-bottom:1px solid {D["rule"]}')
-    + p("Cost per piece removed, launch included. 80% of 20,000 simulated cases land between $11.2M and $15.4M. "
-        "<b>Biggest unknown:</b> what the truck itself costs ($50–115M).", 27, extra="margin-top:28px;width:1500px")
+    + p("Cost per piece removed, launch included. We ran 20,000 what-if cases, and 8 in 10 came out between "
+        "$11.2M and $15.4M. <b>Biggest unknown:</b> what the truck itself costs ($50–115M).", 27,
+        extra="margin-top:28px;width:1500px")
     + note("same truck, 8× cheaper per piece", 1010, 566, -3, 48, width=600)
     + arrow((1000, 600), (900, 610), (850, 590))
     + foot(D, 16, "V · Solution",
@@ -697,10 +702,10 @@ S["risks-roadmap"] = section("risks-roadmap", L,
               "we'll partner with whoever proves it.")
         + _risk("Cost", "Truck and kit prices are estimates. I'm testing them with experts.")
         + _risk("Permission", "Every object belongs to its country. Our first route uses US, Indian and "
-                "French stages.")
-        + _risk("Falling pieces", "Heavy objects are steered to burn up over the open ocean."),
+                "French rockets.")
+        + _risk("Falling pieces", "Big pieces are steered to come down over the open ocean, away from people."),
         "margin-top:36px")
-    + row(_when("2026–27", "Talk to customers and experts; sharpen the model", True)
+    + row(_when("2026–27", "Talk to customers and experts; improve our estimates", True)
           + _when("2027–28", "Sign a partner for the arm and spacecraft")
           + _when("2028–29", "Small test trip: 2–3 pickups")
           + _when("2029+", "First 10-pickup truck"),
@@ -723,10 +728,10 @@ S["conclusion"] = section("conclusion", D, full(
       f'text-transform:uppercase">'
       f'Let\'s take out <span style="color:{D["acc"]}">the space trash.</span></h2>'
     + row(
-        col(_take("1", "We don't need to remove all the junk: taking out the worst 50 cuts the danger "
-                  "about in half.")
+        col(_take("1", "Space junk is dead satellites and old rockets. Removing just the worst 50 cuts the "
+                  "danger about in half.")
             + _take("2", "Cleanup costs $40–93M per piece today. Our route: about $12M, launch included.")
-            + _take("3", "Earth does the steering, and the math is checked against NASA JPL.")
+            + _take("3", "Earth lines up the orbits for free, and our math is checked against NASA JPL's.")
             + col(p("The ask", 26, D["acc"], "font-weight:700")
                   + p("<b>[$__] in pre-seed funding for 12 months:</b> finish customer interviews, design the "
                       "rocket kit, and sign a test-trip partner.", 36, extra="line-height:1.28;margin-top:6px"),

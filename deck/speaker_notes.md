@@ -42,7 +42,7 @@ Q&A backup: Why "our model"? Nobody has flown this yet. Every number comes from 
 
 ## Slide 5: junk
 
-"This is every object in low orbit from this October's real catalogue. About forty-seven thousand objects are big enough to track. Only about sixteen thousand still work. The rest is junk: dead satellites, used rocket stages and broken pieces.
+"This is every object in low orbit from this October's real catalogue. About forty-seven thousand objects are big enough to track. Only about sixteen thousand still work. The rest is junk: dead satellites, old rockets and broken pieces.
 
 And they all move at about twenty-seven thousand kilometres an hour. Picture a highway where two of every three cars are abandoned wrecks, still moving at full speed."
 
@@ -54,7 +54,7 @@ Q&A backup: The speed is basic orbital physics: 7.4 to 7.7 km/s between 400 and 
 
 More than half of them are small pieces from past crashes, far too many and too small to grab one by one.
 
-The real danger is about five hundred big dead rocket stages and satellites, mostly one to nine tonnes each. They're the bombs. When two of them collide, one crash can make thousands of new pieces, like the two thousand two hundred from 2009.
+The real danger is about five hundred big old rockets and satellites, mostly one to nine tonnes each. They're the bombs. When two of them collide, one crash can make thousands of new pieces, like the two thousand two hundred from 2009.
 
 Experts have ranked the fifty worst. Removing just those would cut the risk of junk-making crashes about in half.
 
@@ -86,13 +86,13 @@ Q&A backup: Why agencies first? They have budgets now. Companies own their satel
 
 ## Slide 9: first-route
 
-"So where do we start? With ten old rocket stages from the US, India and France.
+"So where do we start? With ten old rockets from the US, India and France.
 
 We picked them for two reasons. First, they sit in the orbit band where cheap, shared SpaceX launches already go, so our truck makes its first pickup just eighty days after launch.
 
 Second, no permission problem. Under space law, every object still belongs to the country that launched it. These belong to countries whose space agencies already pay for cleanup.
 
-The bigger prize comes later: a hundred forty-two Soviet-era rocket stages, the same type that shows up on experts' list of the fifty most dangerous objects. But Russia must agree, and getting there takes a year of thrusting, so those cost about thirteen million each."
+The bigger prize comes later: a hundred forty-two Soviet-era rockets, the same type that shows up on experts' list of the fifty most dangerous objects. But Russia must agree, and getting there takes a year of thrusting, so those cost about thirteen million each."
 
 Q&A backup: The stages: 4 Indian PSLV, 4 French Ariane and 2 US (Agena, Delta) upper stages, 600–1,900 kg each, in the sun-synchronous band at 650–850 km. Legal basis: Outer Space Treaty, Article VIII (state of registry keeps jurisdiction and control). Are these the most dangerous objects? No, and say so: the first route is chosen for consent and cheap access, to prove the truck works. The most-dangerous list is mostly Russian/Soviet (34 of 50) and Chinese (10); 11 SL-8 stages were on the 2021 list (McKnight et al. 2021).
 
@@ -164,7 +164,7 @@ Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our mode
 
 [Next: 3 Climb] "For eighty days its electric engines push it up to its first stop."
 
-[Next: 4 Meet stop 1] "There it is: an old rocket stage, nine hundred kilograms, slowly tumbling. The truck turns with it."
+[Next: 4 Meet stop 1] "There it is: an old rocket, nine hundred kilograms, slowly tumbling. The truck turns with it."
 
 [Next: 5 Grab it] "The arm grabs on, and small thrusters stop the spin."
 
@@ -172,7 +172,7 @@ Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our mode
 
 [Next: 7 Fire the kit] "The truck backs off and the kit fires."
 
-[Next: 8 It burns up] "Weeks later the stage burns up over the ocean."
+[Next: 8 It burns up] "Weeks later the old rocket burns up over the ocean."
 
 [Next: 9 Drive on] "And the truck drives on: it parks, lets Earth line up the next orbit, and hops over."
 
@@ -202,7 +202,7 @@ Grabbing it: nobody has grabbed a tumbling old rocket yet. Japan plans to try in
 
 Cost: our prices are estimates, so I'm testing them with experts.
 
-Permission: every object belongs to its country, so our first route uses American, Indian and French stages.
+Permission: every object belongs to its country, so our first route uses American, Indian and French rockets.
 
 Falling pieces: heavy objects are steered to burn up over the open ocean.
 

@@ -20,7 +20,7 @@ const pulse = (dt, len) => (dt < 0 || dt > len ? 0 : Math.sin(Math.PI * dt / len
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-const COL = { truck: 0xffd21f, xenon: 0x7d8cff, kit: 0xf2b33d };   // truck = road-marking yellow, as in the deck
+const COL = { truck: 0xffd21f, xenon: 0xe07ad8, kit: 0xf2b33d };   // truck = road-marking yellow, as in the deck
 const SUN_DIR = new THREE.Vector3(0.55, 0.62, 0.56).normalize();
 
 // ------------------------------------------------------------------ renderer + post-processing
