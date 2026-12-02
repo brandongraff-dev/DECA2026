@@ -370,23 +370,25 @@ def _why(title, text):
 
 
 S["first-route"] = section("first-route", D, row(
-    col(h("Our first route: 10 old rockets left in orbit by India, France and the US.", 70)
-        + p("Each one is the top part of a rocket, left circling Earth after it delivered its satellite.", 28,
-            D["mut"], "margin-top:22px")
-        + row(_flag(4, "India", D["fg"], D["fg"]) + _flag(4, "France", "transparent", D["fg"])
-              + _flag(2, "USA", "#6E7176", "#6E7176"), "gap:50px;margin-top:50px"),
+    col(h("Our first customers: India, France and the US.", 78)
+        + p("Our first trip removes 10 old rockets that these three countries left in orbit.", 32,
+            extra="margin-top:24px")
+        + row(_flag(4, "from India", D["fg"], D["fg"]) + _flag(4, "from France", "transparent", D["fg"])
+              + _flag(2, "from the US", "#6E7176", "#6E7176"), "gap:50px;margin-top:50px"),
         "width:820px;flex:none")
     + col(
-        _why("Cheap to reach", "They orbit where low-cost shared SpaceX launches already go, "
-             "so our first pickup is 80 days after launch.")
-        + _why("Easier permission", "Every object in space still belongs to its country. These three countries' "
-               "space agencies already pay for cleanup.")
-        + _why("The bigger prize, later", "142 old Soviet rockets of one type, which is on experts' list of the 50 "
-               "most dangerous objects. Russia must agree first, and they take a year to reach: about $13M each."),
+        p("Why start with these 10?", 38, extra="font-weight:700;letter-spacing:-0.6px;padding-bottom:22px")
+        + _why("1. They are easy to reach", "They circle Earth right where low-cost shared rocket launches "
+               "already go. Our first pickup is 80 days after launch.")
+        + _why("2. Their owners want them gone", "We need the owner's permission to touch its junk. "
+               "These three countries already pay for cleanup.")
+        + _why("3. They lead to a bigger job", "Next: 142 old Soviet rockets, some of the most dangerous junk "
+               "in orbit. That needs Russia's permission and costs about $13M each."),
         "flex:1"),
     "gap:120px;align-items:center")
     + foot(D, 9, "III · Customer Segments",
-           "Our analysis of the CelesTrak catalogue, 16 Oct 2026 · Outer Space Treaty (1967), Art. VIII"),
+           "Our analysis of the CelesTrak catalogue, 16 Oct 2026 · Ownership: Outer Space Treaty (1967), Art. VIII · "
+           "Soviet type: SL-8"),
     extra="justify-content:center")
 
 # 10 ─ one trip ───────────────────────────────────────────────────────────────
@@ -540,33 +542,37 @@ def _scatter():
         o.append(f'<circle cx="{x0 + g["jpl_dv_ms"] * k:.1f}" cy="{y0 - g["our_dv_ms"] * k:.1f}" r="6" '
                  f'fill="{D["acc"]}" fill-opacity="0.85"/>')
     o.append(f'<text x="{x0 + side / 2}" y="{y0 + 70}" text-anchor="middle" font-size="22" fill="{D["fg"]}">'
-             f'What JPL flew (fuel cost of each move, m/s)</text>'
+             f'NASA\'s answer for each move</text>'
              f'<text transform="translate(24,{y0 - side / 2}) rotate(-90)" text-anchor="middle" font-size="22" '
-             f'fill="{D["fg"]}">Our model, m/s</text></svg>')
+             f'fill="{D["fg"]}">Our answer for the same move</text></svg>')
     return f'<div style="font-family:{SANS}">' + "".join(o) + "</div>"
 
 
+def _check(n, text):
+    return row(num(n, 60, D["mut"], "width:56px;flex:none") + p(text, 30, extra="flex:1"),
+               f'align-items:baseline;padding:18px 0;border-top:1px solid {D["rule"]}')
+
+
 S["proof"] = section("proof", D, row(
-    col(h("Is the math right? We checked it against NASA.", 84)
-        + p("In 2017, the European Space Agency held a contest to plan routes like ours. NASA's Jet Propulsion "
-            "Laboratory (JPL) won and published every move.", 30, D["mut"], "margin-top:28px")
-        + row(col(num("2.2%", 170, D["acc"])
-                  + p("is how far our fuel totals are from NASA JPL's, across all 113 of their moves", 26, extra="margin-top:12px"),
-                  "flex:1")
-              + col(num("0.06°", 170, D["mut"])
-                    + p("is how far our orbit predictions are from the standard tool that tracks real satellites", 26,
-                        extra="margin-top:12px"), f'flex:1;padding-left:40px;border-left:1px solid {D["rule"]}'),
-              f'gap:40px;margin-top:50px;padding-top:40px;border-top:1px solid {D["rule"]}'),
-        "width:880px;flex:none")
+    col(h("We checked our math against NASA.", 84)
+        + col(_check("1", "A NASA lab planned a junk-cleanup trip like ours and published how much effort "
+                     "each of its 113 moves took.")
+              + _check("2", "We worked out the same 113 moves with our own math."), "margin-top:34px")
+        + row(num("2.2%", 190, D["acc"], "flex:none")
+              + p("<b>Our total came within 2.2% of NASA's.</b><br>That is why we trust the fuel numbers "
+                  "in this deck.", 30),
+              f'gap:36px;align-items:center;padding-top:30px;border-top:3px solid {D["fg"]}'),
+        "width:900px;flex:none")
     + col(_scatter()
-          + p("Each dot is one move from JPL's winning solution, recomputed by our model. "
-              "113 moves; totals: ours 24.6 km/s, JPL 25.1 km/s.", 22, D["mut"], "margin-top:14px;width:720px"),
+          + p("Each dot is one of the 113 moves. A dot on the line means our answer matched NASA's.", 24,
+              D["mut"], "margin-top:14px;width:720px"),
           "flex:none"),
-    "gap:86px;align-items:center")
-    + note("on the line =<br>perfect match", 1500, 590, -5, 44, width=300)
+    "gap:76px;align-items:center")
+    + note("on the line =<br>same answer", 1500, 590, -5, 44, width=300)
     + arrow((1520, 586), (1470, 540), (1478, 480))
     + foot(D, 14, "V · Solution",
-           "Petropoulos et al. (2018), GTOC9 JPL results · Vallado et al. (2006), SGP4 · 0.30° on our first route"),
+           "NASA lab: Jet Propulsion Laboratory, winner of ESA's 2017 GTOC9 contest (Petropoulos et al., 2018) · "
+           "Totals: ours 24.6 km/s, JPL 25.1 km/s"),
     extra="justify-content:center")
 
 # 15 ─ one trip, day by day ───────────────────────────────────────────────────

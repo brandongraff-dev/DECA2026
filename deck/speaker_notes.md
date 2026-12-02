@@ -86,13 +86,13 @@ Q&A backup: Why agencies first? They have budgets now. Companies own their satel
 
 ## Slide 9: first-route
 
-"So where do we start? With ten old rockets from the US, India and France.
+"So who are our first customers? India, France and the US. Our first trip removes ten old rockets they left in orbit.
 
-We picked them for two reasons. First, they sit in the orbit band where cheap, shared SpaceX launches already go, so our truck makes its first pickup just eighty days after launch.
+Why these ten? First, they are easy to reach. They circle Earth right where cheap, shared SpaceX launches already go, so our truck makes its first pickup just eighty days after launch.
 
-Second, no permission problem. Under space law, every object still belongs to the country that launched it. These belong to countries whose space agencies already pay for cleanup.
+Second, their owners want them gone. Under space law, every object still belongs to the country that launched it. These belong to countries whose space agencies already pay for cleanup.
 
-The bigger prize comes later: a hundred forty-two Soviet-era rockets, the same type that shows up on experts' list of the fifty most dangerous objects. But Russia must agree, and getting there takes a year of thrusting, so those cost about thirteen million each."
+Third, they lead to a bigger job: a hundred forty-two Soviet-era rockets, the same type that shows up on experts' list of the fifty most dangerous objects. But Russia must agree, and getting there takes a year of thrusting, so those cost about thirteen million each."
 
 Q&A backup: The stages: 4 Indian PSLV, 4 French Ariane and 2 US (Agena, Delta) upper stages, 600–1,900 kg each, in the sun-synchronous band at 650–850 km. Legal basis: Outer Space Treaty, Article VIII (state of registry keeps jurisdiction and control). Are these the most dangerous objects? No, and say so: the first route is chosen for consent and cheap access, to prove the truck works. The most-dangerous list is mostly Russian/Soviet (34 of 50) and Chinese (10); 11 SL-8 stages were on the 2021 list (McKnight et al. 2021).
 
