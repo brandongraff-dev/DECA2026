@@ -33,6 +33,7 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
     "model_truck.png": "0017842c48f57393f1ecf898d7173776",
     "journey_closing.jpg": "local-journey-closing",
     "journey_reentry.jpg": "local-journey-reentry",
+    "founder.jpg": "local-founder",
 }
 
 SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
@@ -151,13 +152,12 @@ S["title"] = section("title", D,
           f'margin-top:10px">Orbital <span style="color:{D["acc"]}">Curbside</span></h1>'
         + p("We remove space junk (dead satellites and old rockets) from orbit, ten pieces per trip.", 34, extra="margin-top:26px")
         + row(
-            f'<div style="width:170px;height:200px;border:2px dashed {D["mut"]};display:flex;align-items:center;'
-            f'justify-content:center;flex:none"><p style="font-size:22px;color:{D["mut"]}">[headshot]</p></div>'
+            img("founder.jpg", "Brandon Graff", "width:190px;height:190px;object-fit:cover;flex:none")
             + col(p("Brandon Graff", 46, extra="font-weight:700;letter-spacing:-1px")
                   + p("Founder &amp; Chief Executive Officer", 28, D["mut"])
                   + rule(D, "margin:22px 0 18px;width:520px")
-                  + p("[School name]", 30)
-                  + p("[Street address] · [City, State ZIP]", 24, D["mut"])
+                  + p("Winter Park High School", 30)
+                  + p("2100 Summerfield Road · Winter Park, FL 32792", 24, D["mut"])
                   + p("[Presentation date]", 24, D["mut"])),
             "gap:36px;align-items:flex-start;margin-top:64px"),
         "width:800px")
@@ -615,9 +615,9 @@ def _timeline():
             f'background:{D["acc"]};display:flex;align-items:center;justify-content:center">'
             f'<p style="font-family:{NUM};font-size:32px;font-weight:800;line-height:1;color:#000">{k + 1}</p></div>'
             f'<p style="{ABS};left:{min(cx - 90, W - 146):.0f}px;top:{38 if up else 182}px;width:180px;text-align:center;'
-            f'font-size:24px;font-weight:600;line-height:1.2">{rocket}</p>'
+            f'font-size:24px;font-weight:600;line-height:1.2">{owner}</p>'
             f'<p style="{ABS};left:{min(cx - 90, W - 146):.0f}px;top:{69 if up else 213}px;width:180px;text-align:center;'
-            f'font-size:21px;color:{D["mut"]}">{owner} · day {day:.0f}</p>')
+            f'font-size:21px;color:{D["mut"]}">day {day:.0f}</p>')
     return "".join(o) + "</div>"
 
 
@@ -645,7 +645,7 @@ S["demo"] = section("demo", D,
               + _frame("journey_reentry.jpg", "An old rocket stage glowing as it re-enters the atmosphere",
                        "The kit sends it down to burn up"), "gap:8px;flex:1"),
         "gap:70px;align-items:flex-start")
-    + col(p("Our first route, day by day", 28, extra="font-weight:700;letter-spacing:-0.4px") + _timeline(),
+    + col(p("Our first route, day by day: whose old rocket we pick up, and when", 28, extra="font-weight:700;letter-spacing:-0.4px") + _timeline(),
           f'margin-top:40px;padding-top:26px;border-top:1px solid {D["rule"]}')
     + foot(D, 15, "V · Solution",
            "Route: our planner on the CelesTrak catalogue, 16 Oct 2026; about 10 days at each stop · "
@@ -710,11 +710,12 @@ def _when(year, text, now=False):
 S["risks-roadmap"] = section("risks-roadmap", L,
     h("What could stop us, and what we do about it.", 80)
     + col(
-        _risk("Grabbing it", "Nobody has grabbed a tumbling old rocket yet. Japan plans to try in 2027–28; "
-              "we'll partner with whoever proves it.")
-        + _risk("Cost", "Truck and kit prices are estimates. I'm testing them with experts.")
-        + _risk("Permission", "Every object belongs to its country. Our first route uses US, Indian and "
-                "French rockets.")
+        _risk("Grabbing it", "Catching a slowly spinning old rocket is the hardest part. We team up with a "
+              "company that builds robot arms, and practise on a small test trip first.")
+        + _risk("Cost", "Our truck and kit prices are estimates. I am checking them with people who build "
+                "spacecraft.")
+        + _risk("Permission", "Every piece of junk still belongs to a country. We start with countries that "
+                "already pay for cleanup.")
         + _risk("Falling pieces", "Big pieces are steered to come down over the open ocean, away from people."),
         "margin-top:36px")
     + row(_when("2026–27", "Talk to customers and experts; improve our estimates", True)
@@ -725,7 +726,7 @@ S["risks-roadmap"] = section("risks-roadmap", L,
     + note("we are here", 196, 636, -5, 46, L["acc"], 260)
     + arrow((190, 668), (146, 668), (130, 702), L["acc"])
     + foot(L, 17, "V · Solution",
-           "Outer Space Treaty (1967), Art. VIII · Astroscale ADRAS-J2 · dates after 2027 are targets"),
+           "Ownership: Outer Space Treaty (1967), Art. VIII · Dates after 2027 are targets"),
     pad="80px 112px 120px")
 
 # 18 ─ conclusion ─────────────────────────────────────────────────────────────
@@ -734,25 +735,34 @@ def _take(n, text):
                f'align-items:baseline;padding:16px 0;border-top:1px solid {D["rule"]}')
 
 
+def _use(amount, text):
+    return row(num(amount, 54, D["fg"], "width:150px;flex:none") + p(text, 28, extra="flex:1"),
+               f'align-items:baseline;padding:13px 0;border-top:1px solid {D["rule"]}')
+
+
 S["conclusion"] = section("conclusion", D, full(
     "bg_horizon.jpg", "Earth's curved horizon seen from low orbit, with the thin blue atmosphere and stars above")
     + f'<h2 style="font-family:{SANS};font-size:88px;font-weight:600;line-height:1.1;letter-spacing:2.6px;'
       f'text-transform:uppercase">'
       f'Let\'s take out <span style="color:{D["acc"]}">the space trash.</span></h2>'
     + row(
-        col(_take("1", "Space junk is dead satellites and old rockets. Removing just the worst 50 cuts the "
-                  "danger about in half.")
-            + _take("2", "Cleanup costs $40–93M per piece today. Our route: about $12M, launch included.")
-            + _take("3", "We wait for orbits to line up instead of burning fuel, and our math is checked "
-                    "against NASA's.")
-            + col(p("The ask", 26, D["acc"], "font-weight:700")
-                  + p("<b>[$__] in early funding for 12 months:</b> finish customer interviews, design the "
-                      "rocket kit, and sign a test-trip partner.", 36, extra="line-height:1.28;margin-top:6px"),
-                  f'margin-top:10px;padding-top:24px;border-top:3px solid {D["fg"]}'),
-            "width:1400px;flex:none")
-        , "gap:110px;margin-top:44px;align-items:flex-start")
+        col(p("Three things to remember", 28, D["mut"], "padding-bottom:12px")
+            + _take("1", "Space junk is dead satellites and old rockets. Removing just the worst 50 cuts the "
+                    "danger about in half.")
+            + _take("2", "Cleanup costs $40–93M per piece today. Our truck does it for about $12M.")
+            + _take("3", "One truck makes ten pickups per trip, and our math is checked against NASA's."),
+            "width:800px;flex:none")
+        + col(p("Our ask", 28, D["acc"], "font-weight:700")
+              + num("$750,000", 170, D["acc"], "margin-top:8px")
+              + p("in pre-seed funding (a startup's first money) for the next 12 months", 27,
+                  extra="margin:12px 0 20px")
+              + _use("$400K", "Design and test the rocket kit")
+              + _use("$200K", "Plan a small test trip with a spacecraft partner")
+              + _use("$150K", "Sign our first customers and get permissions"),
+              f'flex:1;padding-left:60px;border-left:1px solid {D["rule"]}'),
+        "gap:60px;margin-top:40px;align-items:flex-start")
     + foot(D, 18, "VI · Conclusion"),
-    pad="84px 112px 120px")
+    pad="70px 112px 120px")
 
 # 19 ─ bibliography ───────────────────────────────────────────────────────────
 _bib_l = [

@@ -69,12 +69,12 @@ These are my estimates of where the **materials** sit today, not a prediction of
 ### Deck (Slides artifact; source in `deck/project/slides/`)
 | Placeholder | Slide | Notes |
 |---|---|---|
-| `[School name]` | 2 Title | |
-| `[Street address]` | 2 Title | school address |
+| School name | 2 Title | filled: Winter Park High School |
+| School address | 2 Title | filled: 2100 Summerfield Road, Winter Park, FL 32792. **Check it** |
 | `[City, State ZIP]` | 2 Title | |
 | `[Presentation date]` | 2 Title | competition date (TBD) |
-| `[headshot]` | 2 Title | upload a photo, or delete the circle |
-| `[$__]` pre-seed ask | 18 Conclusion (slide text **and** script) | decide with your advisor; see Q&A Q20 |
+| Headshot | 2 Title | filled from zevron.ai (`deck/assets/founder.jpg`, 360 px; swap in a larger photo if you have one) |
+| Pre-seed ask | 18 Conclusion (slide text **and** script) | set to a draft $750,000 ($400K kit, $200K test-trip plan, $150K customers and permissions); confirm with your advisor |
 
 ### Paper and one-pager
 | Placeholder | File |

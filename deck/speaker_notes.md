@@ -18,7 +18,7 @@ Today, cleaning up just one piece of junk costs forty to ninety million dollars.
 
 [About 10 seconds. Don't read the address aloud.]
 
-Fill before competition: school name, street address, city/state/ZIP, presentation date, headshot.
+Fill before competition: presentation date. Check the school address is right.
 
 ## Slide 3: contents
 
@@ -198,25 +198,25 @@ Q&A backup: Where the money goes on one route: truck $80M, kits $15M (10 × assu
 
 "What could stop us? Four things, and here's what we do about each.
 
-Grabbing it: nobody has grabbed a tumbling old rocket yet. Japan plans to try in 2027 or 2028, and we'll partner with whoever proves it rather than invent our own arm.
+Grabbing it: catching a slowly spinning old rocket is the hardest part. So we team up with a company that already builds robot arms, and we practise on a small test trip first.
 
-Cost: our prices are estimates, so I'm testing them with experts.
+Cost: our prices are estimates, so I'm checking them with people who build spacecraft.
 
-Permission: every object belongs to its country, so our first route uses American, Indian and French rockets.
+Permission: every piece of junk still belongs to a country, so we start with countries that already pay for cleanup: India, France and the US.
 
-Falling pieces: heavy objects are steered to burn up over the open ocean.
+Falling pieces: big pieces are steered to come down over the open ocean, away from people.
 
 The plan: talk to customers and experts this year, sign a partner, fly a small test trip, then our first ten-pickup truck from 2029."
 
-Q&A backup: Why not build the arm ourselves? It's the hardest, least-proven part, and funded companies (Astroscale, ClearSpace) are already on it. Our edge is the route and the pricing. A rideshare as heavy as our truck needs a custom quote above the 831 kg standard port limit.
+Q&A backup: Has anyone grabbed one yet? Not yet. Only bring this up if asked: a Japanese mission (ADRAS-J2) plans to try around 2027–28, which would prove the method we rely on. Why not build the arm ourselves? It's the hardest, least-proven part, and funded companies (Astroscale, ClearSpace) are already on it. Our edge is the route and the pricing. A rideshare as heavy as our truck needs a custom quote above the 831 kg standard port limit.
 
 ## Slide 18: conclusion
 
-"Three things to remember. One: we don't need to remove all the junk; taking out the worst fifty would cut the danger about in half. Two: cleaning up costs forty to ninety-three million dollars per piece today; our route brings it to about twelve, including the launch. Three: Earth does the steering, and the math is checked against NASA.
+"Three things to remember. One: we don't need to remove all the junk; taking out the worst fifty would cut the danger about in half. Two: cleaning up costs forty to ninety-three million dollars per piece today; our route brings it to about twelve, including the launch. Three: one truck makes ten pickups per trip, and the math is checked against NASA.
 
-Our ask: [$__] in pre-seed funding for twelve months, to finish customer interviews, design the rocket kit, and sign a partner for a test trip.
+Our ask: seven hundred fifty thousand dollars in pre-seed funding for the next twelve months. Four hundred thousand designs and tests the rocket kit. Two hundred thousand plans a small test trip with a spacecraft partner. And one hundred fifty thousand signs our first customers and gets permissions.
 
-We don't chase the junk. We let Earth bring it to us. Thank you; I'm happy to take your questions."
+We don't chase the junk. We wait for it to line up. Thank you; I'm happy to take your questions."
 
 Q&A backup: The live 3D demo is on the laptop, offline, if a judge asks to see it. Why about 50 pickups per reused truck? The thrusters are rated for about 13 MN·s of total impulse, enough for about 5.7 ten-stop routes; we count 5.
 

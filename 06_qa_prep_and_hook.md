@@ -141,7 +141,9 @@ Sources: ESA Space Environment Report (more than half of tracked objects are fra
 > "A fixed fee per object, paid on confirmed deorbit. At a 20 percent margin that's about $15.3 million per object on a single route, falling with reuse. The final price depends on what interviews show customers will pay."
 
 **Q20. What exactly is the ask for?**
-> "[$__] for twelve months: complete customer and expert interviews, a design study for the deorbit kit, and a signed pathfinder or capture partner."
+> "Seven hundred fifty thousand dollars for twelve months: four hundred thousand to design and test the rocket kit, two hundred thousand to plan a small test trip with a spacecraft partner, and one hundred fifty thousand to sign our first customers and get permissions."
+>
+> (The amount and the split are a draft: confirm them with your advisor.)
 >
 > Fill in the amount with your advisor; don't invent one in the room.
 
