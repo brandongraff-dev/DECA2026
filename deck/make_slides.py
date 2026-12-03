@@ -34,6 +34,10 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
     "journey_closing.jpg": "local-journey-closing",
     "journey_reentry.jpg": "local-journey-reentry",
     "founder.jpg": "local-founder",
+    "journey_launch.jpg": "local-journey_launch",
+    "journey_driveon.jpg": "local-journey_driveon",
+    "journey_deploy_big.jpg": "local-journey_deploy_big",
+    "journey_climb_big.jpg": "local-journey_climb_big",
     "journey_burn.jpg": "local-journey-burn",
     "journey_latched_big.jpg": "local-journey-latched-big",
     "bg_cover.jpg": "local-bg-cover",
@@ -523,32 +527,32 @@ S["secret"] = section("secret", D, full(
 
 # 12 ─ how it works ───────────────────────────────────────────────────────────
 def _how(n, name, alt, title, text, tags):
-    return row(pic(name, alt, 600, tags)
+    return row(pic(name, alt, 520, tags)
                + col(num(n, 96, D["acc"]) + p(title, 36, extra="font-weight:700;line-height:1.15;margin-top:6px")
                      + p(text, 26, D["mut"], "margin-top:10px"), "flex:1"),
                "gap:28px;align-items:center;flex:1")
 
 
 S["how-it-works"] = section("how-it-works", D,
-    h("How one pickup works.", 84)
-    + p("The truck does this ten times in one trip.", 32, D["mut"], "margin-top:10px")
+    h("How a whole trip works.", 84)
+    + p("Getting to space, and getting from one piece of trash to the next.", 32, D["mut"], "margin-top:10px")
     + row(
-        _how("1", "journey_closing.jpg", "Our truck approaching an old rocket above Earth", "Fly up to the trash",
-             "The truck moves next to an old rocket or dead satellite.",
-             tag(24, 68, "our truck") + tag(70, 20, "old rocket (the trash)", True))
-        + _how("2", "journey_grip.jpg", "Our truck holding the old rocket with its robot arm", "Grab it",
-               "A robot arm grabs it and holds it steady.",
-               tag(59, 38, "robot arm") + tag(80, 14, "old rocket", True)),
+        _how("1", "journey_launch.jpg", "Earth with a line showing the rocket's path up from California",
+             "Ride a shared rocket", "A SpaceX rocket shared with other satellites: the cheapest way up.",
+             tag(57, 30, "launch: California"))
+        + _how("2", "journey_deploy_big.jpg", "Our truck leaving the rocket and opening its solar wings",
+               "Open the solar wings", "The truck leaves the rocket and unfolds its wings for power.",
+               tag(50, 30, "our truck") + tag(30, 78, "the rocket it rode on")),
         "gap:36px;margin-top:26px")
     + row(
-        _how("3", "journey_latched_big.jpg", "A small rocket kit attached to the old rocket", "Attach a small rocket",
-             "The truck clips a small rocket, called a kit, onto the trash. Then it lets go.",
-             tag(66, 31, "the kit", True))
-        + _how("4", "journey_burn.jpg", "The kit firing on the old rocket while the truck backs away", "Send it down",
-               "The kit fires and pushes the trash down. It burns up in the air.",
-               tag(46, 40, "kit firing", True) + tag(76, 70, "truck backs away", True)),
+        _how("3", "journey_climb_big.jpg", "Earth with a spiral line showing the truck climbing higher",
+             "Climb to the trash", "Electric engines push it higher for 80 days, up to the first old rocket.",
+             tag(30, 22, "the truck's path"))
+        + _how("4", "journey_driveon.jpg", "Earth with rings showing the paths of the ten old rockets",
+               "Pick up, then move on", "After each pickup it waits for the next piece to line up, then hops over.",
+               tag(28, 20, "paths of the 10 old rockets")),
         "gap:36px;margin-top:26px")
-    + foot(D, 12, "V · Solution", "Pictures from our own 3D model. A concept, not a final design."),
+    + foot(D, 12, "V · Solution", "Pictures from our own 3D model. The pickup itself is shown on slide 4."),
     pad="76px 112px 120px")
 
 # 13 ─ truck ──────────────────────────────────────────────────────────────────

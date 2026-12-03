@@ -47,6 +47,10 @@ BLOBS = {
     "local-journey-closing": "journey_closing.jpg",     # added locally (never uploaded to the old Slides artifact)
     "local-journey-reentry": "journey_reentry.jpg",
     "local-founder": "founder.jpg",
+    "local-journey_launch": "journey_launch.jpg",
+    "local-journey_driveon": "journey_driveon.jpg",
+    "local-journey_deploy_big": "journey_deploy_big.jpg",
+    "local-journey_climb_big": "journey_climb_big.jpg",
     "local-journey-burn": "journey_burn.jpg",
     "local-journey-latched-big": "journey_latched_big.jpg",
     "local-bg-cover": "bg_cover.jpg",
