@@ -1,0 +1,45 @@
+{
+ "fps": 24,
+ "steps": [
+  {
+   "name": "Launch",
+   "end": 4.0
+  },
+  {
+   "name": "Unfold",
+   "end": 8.583333333333334
+  },
+  {
+   "name": "Climb",
+   "end": 12.791666666666666
+  },
+  {
+   "name": "Meet stop 1",
+   "end": 18.416666666666668
+  },
+  {
+   "name": "Grab it",
+   "end": 22.208333333333332
+  },
+  {
+   "name": "Clip on a kit",
+   "end": 26.791666666666668
+  },
+  {
+   "name": "Fire the kit",
+   "end": 30.791666666666668
+  },
+  {
+   "name": "It burns up",
+   "end": 34.208333333333336
+  },
+  {
+   "name": "Drive on",
+   "end": 38.625
+  },
+  {
+   "name": "Ten pickups",
+   "end": 40.416666666666664
+  }
+ ]
+}

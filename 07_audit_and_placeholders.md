@@ -7,7 +7,17 @@ Audited 16 Oct 2026 against the official **DECA Guide 2026–27, Innovation Plan
 
 Source PDF: https://cdn.prod.website-files.com/635c470cc81318fc3e9c1e0e/6a3c727b824720be717aa59f_HS_EIP_Guidelines.pdf
 
-> **Not audited:** the **Penalty Point Checklist** (DECA Guide p. 60) was not in that PDF. Get it from your advisor and check the deck against it before submitting.
+> **Penalty Point Checklist** (DECA Guide 2026–27, p. 60), checked 30 Nov 2026: https://cdn.prod.website-files.com/635c470cc81318fc3e9c1e0e/6a3c6ee3d2b16972cb29b095_HS_PenaltyPointChecklist.pdf
+> Pitch-deck items: signed Statement of Assurances (15 points), 20 slides at most (5 per extra slide), slides numbered in sequence (5), follows the outline (5), typed and 16:9 with no handwritten notes, charts or graphs (5). The deck's margin notes are typed for that reason.
+
+## Video and file-size rules (checked 30 Nov 2026)
+
+- **Video in the presentation:** the EIP Presentation Guidelines neither mention nor ban video. They say: "Participants must furnish their own materials and equipment. No electrical power or internet connection will be supplied. ... Sound may be used, as long as the volume is kept at a conversational level." So a video is fine as long as it runs from your own charged laptop with no internet. Ask your advisor to confirm for Florida; DECA has no explicit sentence either way.
+- **The uploaded deck is a PDF, and video does not survive in it.** DECA's pitch deck FAQ: "links, graphics, photos and videos may be embedded, but keep in mind that they will be converted to a PDF when uploaded." It also says members may present with any visual aids that meet the Presentation Guidelines, so the presenting copy can differ from the upload.
+- **File size:** the ICDC 2026 upload instructions say "Two separate files should be uploaded as PDF files. Files cannot exceed 50 MB." (2027 instructions are not out yet.) `deck/OrbitalCurbside_deck.pdf` is about 3 MB.
+- **Florida:** no state-level technology or file-size rules found on fldeca.org. District 6 judged 2026–27 pitch-deck events from the deck plus a one-take video on YouTube (due 30 Oct 2026), with no live round. Check your own district's packet.
+
+So there are two copies of the deck: `deck/OrbitalCurbside_deck.pdf` to upload, and `deck/OrbitalCurbside_present.html` to present from (same 20 slides; on slide 15 each press of Next plays one step of a 40-second clip and then holds, fully offline). A GIF would not move in a PDF either, so the PDF keeps a still picture on slide 15.
 
 Deck: Slides artifact https://claude.ai/artifact/6f8NpoMRLD1zp9vsZ6h4Kf. It is private until you share it from the Share menu. A copy of the source is in `deck/` in the repo.
 
@@ -22,12 +32,12 @@ Deck: Slides artifact https://claude.ai/artifact/6f8NpoMRLD1zp9vsZ6h4Kf. It is p
 | Title slide numbered "2": "Innovation Plan", school name, school address, city/state/ZIP, participant names, date | ⚠️ "Innovation Plan" ✅, participant name ✅; **school name, address, city/state/ZIP, date are placeholders** | slide 2 |
 | Table of contents follows, one slide, numbered "3" | ✅ | slide 3 |
 | Body starts with I. Overview, numbered "4", in order I–VIII | ✅ I (4), II (5–7), III (8–9), IV (10–11), V (12–17), VI (18), VII (19), VIII (20) | deck |
-| Every section titled, incl. bibliography and appendix | ✅ each slide has a section eyebrow ("III · Customer Segments") | all |
+| Every section titled, incl. bibliography and appendix | ✅ each slide names its section beside the page number ("III · Customer Segments") | all |
 | Bibliography required | ✅ 24 entries (incl. CelesTrak collision page, NASA debris newsletter, NASA imagery credit); full list with links in paper | slide 19 |
 | Numbering continues through bibliography and appendix | ✅ 19, 20 | – |
 | Statement of Assurances and Academic Integrity: signed, submitted **separately**, not numbered | ❌ **you must sign and submit it** | separate |
 | Presentation ≤ 15 min **including** judge questions | ⚠️ script ≈ 10½ min + ~1 min demo, leaving ~3½ min for questions. Tight: time your rehearsals | `06_qa_prep_and_hook.md` |
-| No power or internet supplied | ✅ demo runs fully offline; **charge the laptop**, bring the deck as a PDF on USB too | `offline/` |
+| No power or internet supplied | ✅ the presenting copy, its video and the demo all run offline; **charge the laptop**, bring the PDF on USB too | `deck/`, `offline/` |
 | Visuals hand-carried, set up by you, set-up time counts | ⚠️ practise opening laptop, deck and demo in under 60 s | – |
 | Items left with judges: flyers and brochures OK | ✅ the one-page summary is a good leave-behind | `onepager/` |
 
@@ -46,7 +56,7 @@ These are my estimates of where the **materials** sit today, not a prediction of
 | 5 | **Solution** (15): key features → problem/UVP, feasibility | 12 (four steps with renders), 13 (the truck and its mass), 14 (JPL & SGP4 checks), 15 (live demo), 16 (the money), 17 (risks + roadmap) | Exemplary on technical feasibility; business feasibility depends on unvalidated costs | Get even one expert reaction on truck or kit cost |
 | 6 | **Organization** (5) | Official I–VIII order, TOC with page numbers, section eyebrows | 4–5 | – |
 | 7 | **Persuasion** (5) | Plain-language story: problem → why it matters → price gap → our idea → proof → money → ask | 4 | A real customer signal would make it 5 |
-| 8 | **Delivery** (5): interactive techniques (e.g. visual storytelling) | Live 3D demo, story arc "garbage truck", QR to try it | 4–5 if rehearsed | Rehearse the demo hand-off; keep it ≤ 60 s |
+| 8 | **Delivery** (5): interactive techniques (e.g. visual storytelling) | Step-by-step trip clip and timeline on slide 15, live 3D demo, story arc "garbage truck" | 4–5 if rehearsed | Rehearse the demo hand-off; keep it ≤ 60 s |
 | 9 | **Presentation Design** (5) | Dark orbital theme: Earth backgrounds rendered from NASA imagery, glass panels, big type, one idea per slide | 4–5 | Fill title-slide placeholders and headshot |
 | 10 | **Overall Impression** (5): professionalism, poise | – | depends on you | Business attire, eye contact, timed practice ×3 |
 
@@ -59,13 +69,12 @@ These are my estimates of where the **materials** sit today, not a prediction of
 ### Deck (Slides artifact; source in `deck/project/slides/`)
 | Placeholder | Slide | Notes |
 |---|---|---|
-| `[School name]` | 2 Title | |
-| `[Street address]` | 2 Title | school address |
+| School name | 2 Title | filled: Winter Park High School |
+| School address | 2 Title | filled: 2100 Summerfield Road, Winter Park, FL 32792. **Check it** |
 | `[City, State ZIP]` | 2 Title | |
 | `[Presentation date]` | 2 Title | competition date (TBD) |
-| `[headshot]` | 2 Title | upload a photo, or delete the circle |
-| `[$__]` pre-seed ask | 18 Conclusion (slide text **and** script) | decide with your advisor; see Q&A Q20 |
-| QR code on slide 18 | 18 | points to the sim artifact, already shared as “anyone with the link”. Re-check it opens on a phone |
+| Headshot | 2 Title | filled with the photo you supplied (`deck/assets/founder.jpg`) |
+| Pre-seed ask | 18 Conclusion (slide text **and** script) | set to a draft $750,000 ($400K kit, $200K test-trip plan, $150K customers and permissions); confirm with your advisor |
 
 ### Paper and one-pager
 | Placeholder | File |
@@ -126,11 +135,10 @@ These were correct on 16 Oct 2026 but can change:
 
 - [ ] Fill every placeholder in section C. Run `grep -rn "\[__\|\[\$__" .` to find leftovers.
 - [ ] Sign the Statement of Assurances and Academic Integrity (separate document).
-- [ ] Check the deck against the Penalty Point Checklist (DECA Guide p. 60; get it from your advisor).
-- [ ] Export the deck to PDF and keep a copy on a USB stick (download from the Slides artifact).
+- [ ] Ask your advisor to confirm that Florida allows a video in the presentation, and how and when the deck PDF is submitted.
+- [ ] Copy `deck/OrbitalCurbside_present.html` (present from this) and `deck/OrbitalCurbside_deck.pdf` (upload this) to the laptop and a USB stick. Open the HTML in Chrome or Edge with Wi-Fi **off**, press F, and step through the clip on slide 15 once.
 - [ ] Test `offline/OrbitalCurbside-Demo/Start Demo.bat` on the competition laptop with Wi-Fi **off**.
-- [ ] Copy the backup video `OrbitalCurbside_demo.mp4` (in the demo folder) to the desktop and a USB stick, and play it once on that laptop.
-- [ ] Scan the slide-18 QR with a phone to confirm the demo link opens (it is shared as “anyone with the link”).
+- [ ] Copy `video/OrbitalCurbside_pitch.mp4` and `.gif` to the desktop and a USB stick as well, in case the browser copy misbehaves.
 - [ ] Rehearse three times with a timer: hook ≤ 35 s, pitch ≈ 11 min.
 - [ ] Print 2–3 copies of the one-page summary to leave with judges.
 - [ ] Consider making the GitHub repo **private** until after competition if you don't want others to see it early. It's public now, and the paper's byline links to it.

@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Cover illustration</title>
+<style>html,body{margin:0;background:#000}canvas{display:block;width:1920px;height:1080px}</style></head>
+<body><canvas id="c" width="2880" height="1620"></canvas>
+<script>
+// The cover illustration, painted in code: Earth glowing over a dark jungle at night. The planet is the garden; the junk is the litter.
+// model/capture_cover.py renders this to figures/backgrounds/bg_cover_art.jpg.
+const W = 2880, H = 1620, cv = document.getElementById('c'), X = cv.getContext('2d');
+function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+const R = mulberry(20261), rr = (a, b) => a + (b - a) * R(), pick = (a) => a[Math.floor(R() * a.length)];
+const EC = { x: W / 2, y: H * 0.46, r: H * 0.4 };                       // Earth
+const layer = () => { const c = document.createElement('canvas'); c.width = W; c.height = H; return c.getContext('2d'); };
+const hsl = (h, s, l, a = 1) => `hsla(${h},${s}%,${l}%,${a})`;
+
+function leaf(c, x, y, len, wid, ang, c1, c2, veins = 0, belly = 0.28) {
+  c.save(); c.translate(x, y); c.rotate(ang);
+  const p = new Path2D();
+  p.moveTo(0, 0); p.bezierCurveTo(len * belly, -wid, len * 0.72, -wid * 0.85, len, 0);
+  p.bezierCurveTo(len * 0.72, wid * 0.85, len * belly, wid, 0, 0);
+  const g = c.createLinearGradient(0, 0, len, 0); g.addColorStop(0, c1); g.addColorStop(1, c2);
+  c.fillStyle = g; c.fill(p);
+  c.save(); c.clip(p);
+  c.fillStyle = 'rgba(4,8,32,0.26)'; c.fillRect(0, 0, len, wid * 1.3);     // one half in shade
+  if (veins) {
+    c.strokeStyle = 'rgba(255,236,214,0.16)'; c.lineWidth = Math.max(1, wid * 0.018);
+    for (let k = 1; k < veins; k++) for (const s of [-1, 1]) {
+      const px = len * k / veins * 0.92;
+      c.beginPath(); c.moveTo(px, 0); c.quadraticCurveTo(px + len * 0.07, s * wid * 0.55, px + len * 0.2, s * wid * 1.15); c.stroke();
+    }
+  }
+  c.restore();
+  c.strokeStyle = 'rgba(255,236,214,0.3)'; c.lineWidth = Math.max(1.2, wid * 0.03);
+  c.beginPath(); c.moveTo(0, 0); c.lineTo(len * 0.97, 0); c.stroke();
+  c.restore();
+}
+// a palm frond: curved stem with leaflets down both sides
+function frond(c, x, y, len, ang, bend, c1, c2, n = 44, fat = 0.05) {
+  const ca = Math.cos(ang), sa = Math.sin(ang);
+  const P = (t) => { const lx = len * t, ly = bend * len * t * t; return [x + lx * ca - ly * sa, y + lx * sa + ly * ca, ang + Math.atan2(2 * bend * t, 1)]; };
+  c.strokeStyle = c1; c.lineWidth = Math.max(2, len * 0.012); c.lineCap = 'round';
+  c.beginPath(); c.moveTo(x, y); for (let t = 0.04; t <= 1.001; t += 0.04) { const q = P(t); c.lineTo(q[0], q[1]); } c.stroke();
+  for (let i = n; i >= 0; i--) {
+    const t = 0.1 + 0.9 * i / n, q = P(t), L = len * 0.46 * Math.pow(Math.sin(Math.PI * (0.12 + 0.86 * t)), 0.7);
+    for (const s of [-1, 1]) leaf(c, q[0], q[1], L * rr(0.8, 1.05), L * fat, q[2] + s * (1.2 - 0.65 * t) + rr(-0.08, 0.08), c1, c2, 0, 0.3);
+  }
+}
+// a split, heart-shaped tropical leaf
+function monstera(c, x, y, len, ang, c1, c2) {
+  const wid = len * 0.42, o = document.createElement('canvas'); o.width = len + 40; o.height = wid * 2.8 + 40;
+  const k = o.getContext('2d'); k.translate(20, o.height / 2);
+  const p = new Path2D();
+  p.moveTo(0, 0); p.bezierCurveTo(-len * 0.08, -wid * 1.5, len * 0.7, -wid * 1.25, len, 0);
+  p.bezierCurveTo(len * 0.7, wid * 1.25, -len * 0.08, wid * 1.5, 0, 0);
+  const g = k.createLinearGradient(0, 0, len, 0); g.addColorStop(0, c1); g.addColorStop(1, c2); k.fillStyle = g; k.fill(p);
+  k.save(); k.clip(p); k.fillStyle = 'rgba(4,8,32,0.24)'; k.fillRect(-len, 0, len * 3, wid * 2);
+  k.strokeStyle = 'rgba(255,236,214,0.2)'; k.lineWidth = len * 0.006;
+  for (let j = 1; j < 7; j++) for (const s of [-1, 1]) { const px = len * (0.06 + 0.13 * j); k.beginPath(); k.moveTo(px - len * 0.08, 0); k.quadraticCurveTo(px, s * wid * 0.6, px + len * 0.1, s * wid * 1.3); k.stroke(); }
+  k.restore();
+  k.strokeStyle = 'rgba(255,236,214,0.34)'; k.lineWidth = len * 0.012; k.beginPath(); k.moveTo(0, 0); k.lineTo(len * 0.96, 0); k.stroke();
+  k.globalCompositeOperation = 'destination-out';
+  for (let j = 0; j < 5; j++) for (const s of [-1, 1]) {
+    const px = len * (0.2 + 0.14 * j), wy = wid * (1.05 - 0.09 * j);
+    k.beginPath(); k.ellipse(px + len * 0.05, s * wy, len * 0.028, wid * 0.52, s * -0.55, 0, 7); k.fill();
+    if (j < 3) { k.beginPath(); k.ellipse(px, s * wid * 0.33, len * 0.03, wid * 0.085, s * 0.5, 0, 7); k.fill(); }
+  }
+  c.save(); c.translate(x, y); c.rotate(ang); c.drawImage(o, -20, -o.height / 2); c.restore();
+}
+// light a finished layer: warm glow near the planet, deep blue shade toward the frame edge
+function relight(c, warm, dark) {
+  c.globalCompositeOperation = 'source-atop';
+  let g = c.createRadialGradient(EC.x, EC.y + EC.r * 0.5, EC.r * 0.5, EC.x, EC.y + EC.r * 0.5, W * 0.62);
+  g.addColorStop(0, `rgba(255,176,96,${warm})`); g.addColorStop(0.45, `rgba(120,190,200,${warm * 0.25})`); g.addColorStop(1, 'rgba(120,190,200,0)');
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  g = c.createRadialGradient(EC.x, EC.y, W * 0.3, EC.x, EC.y, W * 0.66);
+  g.addColorStop(0, 'rgba(1,4,8,0)'); g.addColorStop(1, `rgba(1,4,8,${dark})`);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.globalCompositeOperation = 'source-over';
+}
+function put(c, blur) { X.save(); if (blur) X.filter = `blur(${blur}px)`; X.drawImage(c.canvas, 0, 0); X.restore(); }
+
+const globe = new Image();
+globe.onload = paint; globe.src = '../figures/backgrounds/bg_disc.jpg';
+
+function paint() {
+  // ---- dusk sky
+  let g = X.createLinearGradient(0, 0, 0, H);
+  [[0, '#010306'], [0.35, '#03101a'], [0.62, '#06222b'], [0.82, '#0c3a3d'], [0.94, '#4a4a30'], [1, '#a8742e']].forEach(([t, c]) => g.addColorStop(t, c));
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  for (let k = 0; k < 900; k++) { const y = H * Math.pow(R(), 1.8) * 0.6, a = (1 - y / (H * 0.6)) * rr(0.2, 1); X.fillStyle = `rgba(255,244,230,${a})`; const s = rr(0.8, 2.6); X.fillRect(R() * W, y, s, s); }
+  // ---- glow, then the planet
+  g = X.createRadialGradient(EC.x, EC.y, EC.r * 0.9, EC.x, EC.y, EC.r * 1.9);
+  g.addColorStop(0, 'rgba(150,205,255,0.5)'); g.addColorStop(0.25, 'rgba(60,140,190,0.2)'); g.addColorStop(1, 'rgba(60,140,190,0)');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  X.save(); X.beginPath(); X.arc(EC.x, EC.y, EC.r, 0, 7); X.clip();
+  const k = EC.r / 490; X.drawImage(globe, EC.x - 960 * k, EC.y - 540 * k, 1920 * k, 1080 * k);
+  g = X.createLinearGradient(0, EC.y - EC.r, 0, EC.y + EC.r);                 // dusk light spilling up the planet
+  g.addColorStop(0.5, 'rgba(255,170,80,0)'); g.addColorStop(1, 'rgba(255,170,80,0.38)');
+  X.globalCompositeOperation = 'soft-light'; X.fillStyle = g; X.fillRect(0, 0, W, H);
+  X.globalCompositeOperation = 'source-over';
+  g = X.createRadialGradient(EC.x, EC.y, EC.r * 0.86, EC.x, EC.y, EC.r);
+  g.addColorStop(0, 'rgba(150,200,255,0)'); g.addColorStop(1, 'rgba(170,210,255,0.5)'); X.fillStyle = g; X.fillRect(0, 0, W, H);
+  X.restore();
+  X.strokeStyle = 'rgba(205,228,255,0.75)'; X.lineWidth = 5; X.beginPath(); X.arc(EC.x, EC.y, EC.r + 1, 0, 7); X.stroke();
+  // ---- the ring of junk: fine gold orbits and glinting specks
+  const rings = [];                                   // no rings: the cover keeps to the planet and the jungle
+  rings.forEach(([a, e, rot], j) => {
+    X.save(); X.translate(EC.x, EC.y); X.rotate(rot);
+    X.strokeStyle = `rgba(255,214,120,${0.75 - j * 0.12})`; X.lineWidth = 3.2 - j * 0.5;
+    X.beginPath(); X.ellipse(0, 0, EC.r * a, EC.r * a * e, 0, 0, 7); X.stroke();
+    for (let q = 0; q < 150; q++) {
+      const th = R() * 7, d = 1 + rr(-0.05, 0.05), px = Math.cos(th) * EC.r * a * d, py = Math.sin(th) * EC.r * a * e * d, s = rr(1.4, 4.4);
+      X.fillStyle = R() < 0.3 ? 'rgba(255,200,110,0.95)' : 'rgba(240,244,250,0.9)';
+      X.save(); X.translate(px, py); X.rotate(R() * 3); X.fillRect(-s, -s * 0.45, s * 2, s * 0.9); X.restore();
+      if (R() < 0.02) { X.strokeStyle = 'rgba(255,255,255,0.9)'; X.lineWidth = 1.6; const L = rr(8, 14); X.beginPath(); X.moveTo(px - L, py); X.lineTo(px + L, py); X.moveTo(px, py - L); X.lineTo(px, py + L); X.stroke(); X.strokeStyle = `rgba(255,214,120,${0.6 - j * 0.12})`; }
+    }
+    X.restore();
+  });
+  // ---- far garden: hazy violet silhouettes
+  let L = layer();
+  for (let i = 0; i < 46; i++) { const x = rr(-0.05, 1.05) * W, side = Math.abs(x / W - 0.5) * 2, top = H * (0.99 - 0.34 * side * side - rr(0, 0.07));
+    frond(L, x, H * 1.04, (H * 1.04 - top) * rr(0.9, 1.25), -Math.PI / 2 + rr(-0.5, 0.5), rr(-0.5, 0.5), hsl(rr(186, 200), 45, rr(9, 13)), hsl(rr(176, 192), 40, rr(20, 28)), 30, 0.06); }
+  relight(L, 0.25, 0.3); put(L, 6);
+  // mist between the layers
+  g = X.createLinearGradient(0, H * 0.62, 0, H); g.addColorStop(0, 'rgba(120,200,200,0)'); g.addColorStop(0.6, 'rgba(110,180,180,0.14)'); g.addColorStop(1, 'rgba(255,180,100,0.26)');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // ---- middle garden: saturated teal and green, lit coral at the tips
+  L = layer();
+  const mid = (x) => { const side = Math.abs(x / W - 0.5) * 2; return H * (1.04 - 0.5 * Math.pow(side, 2.4)); };
+  for (let i = 0; i < 40; i++) { const x = (R() < 0.5 ? rr(-0.04, 0.3) : rr(0.7, 1.04)) * W, top = mid(x) - rr(0, 0.08) * H, len = (H * 1.05 - top) * rr(0.85, 1.2);
+    const h = rr(150, 178), dir = x < W / 2 ? 1 : -1;
+    const t = R();
+    if (t < 0.45) frond(L, x, H * 1.05, len, -Math.PI / 2 + dir * rr(-0.25, 0.3), dir * rr(-0.2, 0.45), hsl(h, 60, rr(6, 10)), hsl(h - 14, 52, rr(22, 30)), 40, 0.05);
+    else if (t < 0.8) { const a = -Math.PI / 2 + dir * rr(-0.3, 0.35); L.strokeStyle = hsl(h, 50, 16); L.lineWidth = 7; L.beginPath(); L.moveTo(x, H * 1.05); L.lineTo(x + Math.cos(a) * len * 0.45, H * 1.05 + Math.sin(a) * len * 0.45); L.stroke();
+      monstera(L, x + Math.cos(a) * len * 0.45, H * 1.05 + Math.sin(a) * len * 0.45, len * rr(0.36, 0.5), a + dir * rr(-0.5, 0.6), hsl(h, 60, rr(6, 10)), hsl(h - 14, 54, rr(22, 31))); }
+    else for (let q = 0; q < 5; q++) leaf(L, x + rr(-30, 30), H * 1.04, len * rr(0.7, 1), len * rr(0.1, 0.15), -Math.PI / 2 + dir * rr(-0.4, 0.4), hsl(h + 8, 58, 7), hsl(h - 14, 52, rr(22, 30)), 12);
+  }
+  relight(L, 0.3, 0.45); put(L, 1.0);
+  // ---- near garden: dark, glossy leaves framing the corners, and fronds hanging from the top
+  L = layer();
+  for (let i = 0; i < 14; i++) { const left = i % 2 === 0, x = (left ? rr(-0.06, 0.13) : rr(0.87, 1.06)) * W, dir = left ? 1 : -1, len = H * rr(0.3, 0.5), h = rr(172, 208);
+    if (R() < 0.5) frond(L, x, H * 1.08, len, -Math.PI / 2 + dir * rr(-0.1, 0.4), dir * rr(0.0, 0.5), hsl(h, 50, 3), hsl(h - 10, 45, rr(9, 14)), 38, 0.055);
+    else monstera(L, x, H * rr(0.9, 1.02), len * 0.6, -Math.PI / 2 + dir * rr(0.0, 0.7), hsl(h, 50, 3), hsl(h - 10, 45, rr(10, 15))); }
+  for (let i = 0; i < 10; i++) { const left = i % 2 === 0, x = (left ? rr(-0.05, 0.16) : rr(0.84, 1.05)) * W, dir = left ? 1 : -1;
+    frond(L, x, -H * 0.06, H * rr(0.22, 0.36), Math.PI / 2 - dir * rr(-0.1, 0.5), -dir * rr(0.0, 0.5), hsl(rr(170, 195), 50, 3), hsl(rr(165, 185), 42, rr(8, 13)), 34, 0.055); }
+  relight(L, 0.2, 0.6); put(L, 0);
+  // out-of-focus leaves right against the lens
+  L = layer();
+  [[-0.04, 1.06, 0.4, -0.9], [1.04, 1.06, 0.4, -2.25], [-0.03, -0.05, 0.32, 0.6], [1.03, -0.05, 0.32, 2.55]].forEach(([fx, fy, s, a]) => { for (let q = 0; q < 3; q++) leaf(L, fx * W, fy * H, H * s * rr(0.8, 1.1), H * s * 0.2, a + rr(-0.35, 0.35), '#010305', '#051417', 0); });
+  relight(L, 0.3, 0.4); put(L, 16);
+  // ---- drifting light: soft bokeh and a last wash of colour
+  for (let i = 0; i < 26; i++) { const x = (R() < 0.5 ? rr(0, 0.3) : rr(0.7, 1)) * W, y = H * rr(0.55, 1), r = rr(5, 20);
+    g = X.createRadialGradient(x, y, 0, x, y, r); const c = pick(['255,200,120', '255,222,160']);
+    g.addColorStop(0, `rgba(${c},${rr(0.25, 0.6)})`); g.addColorStop(1, `rgba(${c},0)`); X.fillStyle = g; X.fillRect(x - r, y - r, 2 * r, 2 * r); }
+  g = X.createRadialGradient(EC.x, EC.y, H * 0.35, EC.x, EC.y, W * 0.62); g.addColorStop(0, 'rgba(0,2,5,0)'); g.addColorStop(1, 'rgba(0,2,5,0.72)');
+  X.fillStyle = g; X.fillRect(0, 0, W, H);
+  // paper grain, so it reads as a print rather than a render
+  const im = X.getImageData(0, 0, W, H), d = im.data, N = mulberry(9);
+  for (let i = 0; i < d.length; i += 4) { const n = (N() - 0.5) * 20; d[i] += n; d[i + 1] += n; d[i + 2] += n; }
+  X.putImageData(im, 0, 0);
+  window.__ready = true;
+}
+</script></body></html>

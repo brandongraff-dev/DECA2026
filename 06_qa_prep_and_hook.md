@@ -141,7 +141,9 @@ Sources: ESA Space Environment Report (more than half of tracked objects are fra
 > "A fixed fee per object, paid on confirmed deorbit. At a 20 percent margin that's about $15.3 million per object on a single route, falling with reuse. The final price depends on what interviews show customers will pay."
 
 **Q20. What exactly is the ask for?**
-> "[$__] for twelve months: complete customer and expert interviews, a design study for the deorbit kit, and a signed pathfinder or capture partner."
+> "Seven hundred fifty thousand dollars for twelve months: four hundred thousand to design and test the rocket kit, two hundred thousand to plan a small test trip with a spacecraft partner, and one hundred fifty thousand to sign our first customers and get permissions."
+>
+> (The amount and the split are a draft: confirm them with your advisor.)
 >
 > Fill in the amount with your advisor; don't invent one in the room.
 
@@ -174,3 +176,61 @@ Judges reward honesty over bluffing.
 | SL-8 cluster | 142 stages, ~960 km, 83° |
 | Big derelicts that matter | ~500 in LEO; the worst 50 ≈ half the risk; NASA benchmark ≈ 5 a year; one reused truck ≈ 8 a year |
 | FCC rules | 5-year deorbit; 0.9 disposal reliability |
+
+
+---
+
+## Hard questions from a mock judging panel (3 Dec 2026)
+
+A business teacher, an investor and an engineer read the deck cold. These are the questions the slides don't fully answer. **[YOU DECIDE]** marks answers that need a fact or a choice only you and your advisor can supply: do not improvise those in the room.
+
+**H1. What do I get for my $750,000?** **[YOU DECIDE]**
+> Decide with your advisor before competition: a share of the company (for example "ten percent") or a note that turns into shares later. Have one sentence ready.
+
+**H2. How did you size $750,000? You're one student.**
+> "It's a first budget, and the split follows my biggest unknowns. The rocket kit gets the most because its price is my own assumption, with no public number. I don't build it myself: the money pays engineers and a spacecraft partner." **[YOU DECIDE]** who those would be.
+
+**H3. A trip costs $122 million. Where does that come from?**
+> "Not from this round. Space agencies buy with contracts paid in steps, so the customer's contract funds the truck. This $750,000 buys what I need to win that contract: a tested kit design, a partner's test-trip plan, and customers who have said yes in writing."
+
+**H4. You say you're paid when the junk comes down. Who pays for the truck up front?**
+> "The customer pays in steps as the work gets done, like agencies do today. Only the last payment for each piece waits until it's confirmed on its way down."
+
+**H5. What's your profit?**
+> "My cost is about $12.2 million a piece. At about $15.3 million a piece, one ten-pickup trip brings in about $153 million against $122 million of cost: about $31 million over sixteen months. Reusing the truck lowers the cost further."
+
+**H6. Eight times cheaper than what?**
+> "That compared my ten-pickup trip with my own one-pickup trip, $12 million against $97 million. Against real contracts at $40 to $93 million, my cost is three to seven times lower." (The "8×" label is off the slide now; don't say it.)
+
+**H7. Removal is only about $150 million a year. Is that enough?**
+> "Today that money buys two or three removals. At my price the same budgets buy about ten. Whether budgets grow is unproven, so I count real contracts, not market reports."
+
+**H8. No law makes India remove an old rocket. Why would they pay?**
+> "Nobody has signed with me yet, and I say so. All three countries have promised to cut space junk, and the US and Europe already pay $40 to $93 million a piece. I'm offering the same result for a fraction of that." **[YOU DECIDE]** add any real conversation you have had.
+
+**H9. What if only one country signs?**
+> "Then the price per piece goes up, because the truck is a fixed cost: with one pickup my estimate is $97 million. Ten pickups is what makes it work, so I'd fill a route before launching."
+
+**H10. The arm jams at stop three. Then what?**
+> "We're paid for the pieces we removed and we carry the loss on the rest. That's why a small test trip with two or three pickups comes before the ten-pickup truck."
+
+**H11. What stops a funded company like Astroscale doing this?**
+> "Nothing in the physics. They build the hardest part, the grabbing. My part is the route and the pricing that makes ten pickups cheap, so I'd rather be their partner than their rival."
+
+**H12. The NASA contest used ordinary rocket burns; your truck is electric. What does 2.2% prove?**
+> "It proves my math for how orbits drift and how big a push each hop needs. It doesn't prove the truck or the price, and I don't claim it does. The electric climb uses a standard textbook method (Edelbaum's), and I carry 10% spare fuel."
+
+**H13. How do you steer a falling rocket to the ocean?**
+> "On the first route I don't: the kit lowers the old rocket to about 250 kilometres, the air drags it down within months, and it burns up. Steering over open ocean is for extra-heavy pieces, which need a bigger kit."
+
+**H14. How do new kits and fuel get to a reused truck?**
+> "On another shared launch, as a refill pod. That's the least developed part of my plan, and my $12.2 million does not depend on it; only the $5.2 million reuse number does."
+
+**H15. Ten days per stop to stop the spin and attach a motor: is that real?**
+> "Ten days is my planning assumption. Nobody has done it yet. The first mission that tries will show real timings, and my test trip is where I'd measure it."
+
+### Numbers to keep straight
+- **Cost** per piece is $12.2M. **Price** would be about $15.3M. Don't call $12.2M the price.
+- One trip: 10 pickups in 490 days (16 months). That is about **7 a year**, not 8.
+- NASA check: 24.57 against 25.14 km/s of total push, **2.2% apart**. Ours is the lower one.
+- The $1.1–1.6B market figure is for tracking **and** removal together.

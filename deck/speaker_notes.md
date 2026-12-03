@@ -4,11 +4,11 @@ Word-for-word scripts. Text in [brackets] is a stage cue, not spoken. "Q&A backu
 ## Slide 1: cover
 
 HOOK (about 40 seconds; say it before anything else, slowly):
-"Look up tonight and you won't see it. But right now, about forty-seven thousand objects that we can track are racing around Earth at about twenty-seven thousand kilometres an hour. Two out of every three are junk: dead satellites, old rocket parts and broken pieces.
+"Look up tonight and you won't see it. But right now, about forty-seven thousand objects that we can track are racing around Earth at about twenty-seven thousand kilometres an hour. Two out of every three are trash: dead satellites, old rocket parts and broken pieces.
 
 When two of them crash, they shatter into thousands more. And the satellites we use every day, for maps, weather and the internet, have to fly through it.
 
-Today, cleaning up just one piece of junk costs forty to ninety million dollars. We're building a cheaper way: a garbage truck for space. That's Orbital Curbside."
+Today, cleaning up just one piece of trash costs forty to ninety-three million dollars. We're building a cheaper way: a garbage truck for space. That's Orbital Curbside."
 
 [Pause, then advance. Look at the judge on "garbage truck for space".]
 
@@ -18,7 +18,7 @@ Today, cleaning up just one piece of junk costs forty to ninety million dollars.
 
 [About 10 seconds. Don't read the address aloud.]
 
-Fill before competition: school name, street address, city/state/ZIP, presentation date, headshot.
+Fill before competition: presentation date. Check the school address is right.
 
 ## Slide 3: contents
 
@@ -30,7 +30,7 @@ Fill before competition: school name, street address, city/state/ZIP, presentati
 
 "Here's the whole idea on one slide.
 
-The problem: dead satellites and old rocket parts are piling up around Earth, and every crash makes more junk.
+The problem: dead satellites and old rocket parts are piling up around Earth, and every crash makes more trash.
 
 Our fix: one spacecraft that picks up ten pieces per trip, like a garbage truck on a route.
 
@@ -42,7 +42,7 @@ Q&A backup: Why "our model"? Nobody has flown this yet. Every number comes from 
 
 ## Slide 5: junk
 
-"This is every object in low orbit from this October's real catalogue. About forty-seven thousand objects are big enough to track. Only about sixteen thousand still work. The rest is junk: dead satellites, used rocket stages and broken pieces.
+"This is every object in low orbit from this October's real catalogue. About forty-seven thousand objects are big enough to track. Only about sixteen thousand still work. The rest is trash: dead satellites, old rockets and broken pieces.
 
 And they all move at about twenty-seven thousand kilometres an hour. Picture a highway where two of every three cars are abandoned wrecks, still moving at full speed."
 
@@ -54,13 +54,13 @@ Q&A backup: The speed is basic orbital physics: 7.4 to 7.7 km/s between 400 and 
 
 More than half of them are small pieces from past crashes, far too many and too small to grab one by one.
 
-The real danger is about five hundred big dead rocket stages and satellites, mostly one to nine tonnes each. They're the bombs. When two of them collide, one crash can make thousands of new pieces, like the two thousand two hundred from 2009.
+The real danger is about five hundred big old rockets and satellites, mostly one to nine tonnes each. They're the bombs. When two of them collide, one crash can make thousands of new pieces, like the two thousand two hundred from 2009.
 
-Experts have ranked the fifty worst. Removing just those would cut the risk of junk-making crashes about in half.
+Experts have ranked the fifty worst. Removing just those would cut the risk of trash-making crashes about in half.
 
-And NASA's models say removing about five big objects a year could keep low orbit from getting worse. One of our reusable trucks does about eight a year."
+And NASA's models say removing about five big objects a year could keep low orbit from getting worse. One of our trucks could do about seven a year."
 
-Q&A backup: Sources: ESA (more than half of tracked objects are fragments from 500+ breakups); McKnight, IAA memo (about 480 massive derelicts in LEO, about 810 tonnes); McKnight, Top 50 update presented at IAC 2025 (removing all 50 roughly halves debris-generating potential; the top 10 about 30%; reported by Ars Technica); Liou & Johnson, NASA (2009) and Liou (2011) (about 5 a year; NASA calls it a notional planning benchmark). About 8 a year = about 50 removals over about 6 years for one reused truck, our model. Also: the ISS has moved out of the way of junk 41 times since 1999 (NASA ODQN 29(3)). Honest limit: 34 of the 2025 top 50 are Russian/Soviet and 10 Chinese; about 30 are SL-16 and SL-8 stages. Our truck fits the 1.4-tonne SL-8s (a later route, with Russia's consent). The 9-tonne SL-16s need about 870 kg kits each, too heavy for a 10-stop truck, so they need a bigger tug or a partner.
+Q&A backup: Sources: ESA (more than half of tracked objects are fragments from 500+ breakups); McKnight, IAA memo (about 480 massive derelicts in LEO, about 810 tonnes); McKnight, Top 50 update presented at IAC 2025 (removing all 50 roughly halves debris-generating potential; the top 10 about 30%; reported by Ars Technica); Liou & Johnson, NASA (2009) and Liou (2011) (about 5 a year; NASA calls it a notional planning benchmark). About 8 a year = about 50 removals over about 6 years for one reused truck, our model. Also: the ISS has moved out of the way of trash 41 times since 1999 (NASA ODQN 29(3)). Honest limit: 34 of the 2025 top 50 are Russian/Soviet and 10 Chinese; about 30 are SL-16 and SL-8 stages. Our truck fits the 1.4-tonne SL-8s (a later route, with Russia's consent). The 9-tonne SL-16s need about 870 kg kits each, too heavy for a 10-stop truck, so they need a bigger tug or a partner.
 
 ## Slide 7: cost-today
 
@@ -86,19 +86,19 @@ Q&A backup: Why agencies first? They have budgets now. Companies own their satel
 
 ## Slide 9: first-route
 
-"So where do we start? With ten old rocket stages from the US, India and France.
+"So who are our first customers? India, France and the US. Our first trip removes ten old rockets they left in orbit.
 
-We picked them for two reasons. First, they sit in the orbit band where cheap, shared SpaceX launches already go, so our truck makes its first pickup just eighty days after launch.
+Why these ten? First, they are easy to reach. They circle Earth right where cheap, shared SpaceX launches already go, so our truck makes its first pickup just eighty days after launch.
 
-Second, no permission problem. Under space law, every object still belongs to the country that launched it. These belong to countries whose space agencies already pay for cleanup.
+Second, their owners want them gone. Under space law, every object still belongs to the country that launched it. These belong to three countries that have all promised to cut space trash, and the US and Europe already pay for removals. Nobody has signed with us yet; they are who we go to first.
 
-The bigger prize comes later: a hundred forty-two Soviet-era rocket stages, the same type that shows up on experts' list of the fifty most dangerous objects. But Russia must agree, and getting there takes a year of thrusting, so those cost about thirteen million each."
+Third, they lead to a bigger job: a hundred forty-two Soviet-era rockets, the same type that shows up on experts' list of the fifty most dangerous objects. But Russia must agree, and getting there takes a year of thrusting, so those cost about thirteen million each."
 
 Q&A backup: The stages: 4 Indian PSLV, 4 French Ariane and 2 US (Agena, Delta) upper stages, 600–1,900 kg each, in the sun-synchronous band at 650–850 km. Legal basis: Outer Space Treaty, Article VIII (state of registry keeps jurisdiction and control). Are these the most dangerous objects? No, and say so: the first route is chosen for consent and cheap access, to prove the truck works. The most-dangerous list is mostly Russian/Soviet (34 of 50) and Chinese (10); 11 SL-8 stages were on the 2021 list (McKnight et al. 2021).
 
 ## Slide 10: one-trip
 
-"Here's what makes us different. Today, every piece of junk gets its own custom mission, at forty to ninety-three million dollars each.
+"Here's what makes us different. Today, every piece of trash gets its own custom mission, at forty to ninety-three million dollars each.
 
 We run a route instead. One truck, one launch, ten stops. Because the expensive parts, the spacecraft and the launch, are shared by ten pickups, our model comes out at about twelve million dollars per piece.
 
@@ -108,7 +108,7 @@ Q&A backup: Is multi-target removal new? The idea has been studied (ESA's GTOC9 
 
 ## Slide 11: secret
 
-"So how can one truck reach ten objects cheaply? Here's the secret: we don't chase the junk. We let Earth bring it to us.
+"So how can one truck reach ten objects cheaply? Here's the secret: we don't chase the trash. We let Earth bring it to us.
 
 Every orbit slowly swings around Earth, like the hand of a clock. And lower orbits swing faster, because Earth isn't a perfect ball; it bulges at the equator.
 
@@ -120,17 +120,9 @@ Q&A backup: The swing is called nodal precession, caused by Earth's oblateness (
 
 ## Slide 12: how-it-works
 
-"Here's one trip, in four steps.
+"Here's a trip in six steps. One: the truck rides a shared SpaceX rocket. Two: it leaves the rocket and opens its solar wings. Three: it climbs for eighty days to reach the first old rocket. Four: the robot arm grabs the old rocket and holds it steady. Five: the truck clips a small rocket, called a kit, onto it. Six: the small rocket fires and sends the trash down, where it burns up. Then the truck moves to the next piece. Steps four to six happen ten times in one trip."
 
-One: the truck rides a shared SpaceX rocket, the cheapest seat to space.
-
-Two: it climbs to the junk's height and drifts, letting Earth line up the next target.
-
-Three: a robot arm holds the old rocket, and the truck latches on a small rocket kit.
-
-Four: the kit fires, the old rocket falls into the atmosphere and burns up, and the truck drives on to the next stop. Ten times per trip."
-
-Q&A backup: The kit lowers the stage's lowest point to 250 km so it re-enters within months; heavy objects get a controlled re-entry over the ocean. Kits weigh about 85 kg each on our first route. The arm and capture are the least-proven part; Japan's ADRAS-J2 plans to demonstrate capture around 2027–28.
+Q&A backup: The shared rocket drops the truck at about 550 km; the first old rocket is at about 830 km. The kit lowers the trash to about 250 km so the air drags it down within months. Grabbing is the least-proven part.
 
 ## Slide 13: truck
 
@@ -144,27 +136,50 @@ Q&A backup: Mass budget (first route): kits 852 kg, dry truck 600 kg, xenon 198 
 
 ## Slide 14: proof
 
-"How do you know a high-schooler's math is right? I checked it against the best.
+"You might ask: how do we know a high-schooler's math is right? Fair question, so I tested it.
 
-In 2017, the European Space Agency held a contest to plan exactly this kind of route. NASA's Jet Propulsion Laboratory won, and published every move. I rebuilt all one hundred thirteen. My fuel totals land within two point two percent of theirs. Each dot here is one move; on the line is a perfect match.
+Why does it matter? Fuel decides how heavy the truck is and what a trip costs. If my fuel math is wrong, my price is wrong.
 
-I also checked my orbit predictions against SGP4, the model used to track real satellites. They match within six hundredths of a degree."
+The test: in 2017 a NASA lab planned a cleanup trip like ours, a hundred and thirteen hops from one piece of trash to the next, and published how much engine push every hop needs.
 
-Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our model is about 2% optimistic, so plans carry a 10% fuel margin. Four search methods (beam search, simulated annealing, genetic algorithm, ant colony) compete to pick the best of 2.4×10²¹ possible routes.
+I worked out the same hundred and thirteen hops with my own math. NASA won that contest, so its total is the hundred percent bar. Mine came to ninety-eight. We're two point two percent apart. And to be safe, the truck still carries ten percent spare fuel."
+
+Q&A backup:
+- What exactly did you compare? The total speed change (engineers call it delta-v) for all 113 hops: ours 24.6 km/s, NASA's 25.1 km/s. Speed change is what sets how much fuel you burn.
+- Yours is lower. Isn't that risky? Yes, my math is about 2% optimistic, which is why every plan carries 10% spare fuel, more than four times the gap.
+- Was it NASA's real mission? No. It was a planning contest (GTOC9, run by the European Space Agency) with made-up trash. NASA's Jet Propulsion Laboratory won it and published every hop, so it is the best public answer key.
+- Does this prove the price? No. It proves the fuel math. The biggest unknown in the price is what the truck costs to build (slide 16).
+- Any other check? Yes: my orbit predictions match SGP4, the standard tool for tracking real satellites, within 0.06° on one route and 0.30° on our first route.
 
 ## Slide 15: demo
 
-[LIVE DEMO CUE: on the laptop, open Start Demo.bat (offline). It opens on our first route. Click Scene 3 "The garbage truck" and press play. Then click "See the truck in 3D", choose "The journey" and tap "Tag it". If anything fails, stay on this slide; the image is the same scene.]
+[CLIP CUE: in the presenting copy, each press of Next plays one step of the trip and then freezes on its last frame until you press again. Ten steps, about 40 seconds of motion. Talk while it is frozen. Back goes one step back. A plays it straight through, S skips to the next slide. No internet needed. In the PDF, and before you press Next, this slide is the day-by-day timeline of the route: point along it if you skip the clip. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
 
-"Let me show you one trip. These are the real orbits of these rocket stages as of October sixteenth. The orange line is our truck. Watch: it doesn't chase each stage. It parks, lets the orbits swing into line, then hops over.
+"Let me show you one trip."
 
-And here's a pickup up close: the arm holds the old stage, a kit latches on, the truck backs away, and the kit sends the stage down to burn up.
+[Next: 1 Launch] "The truck rides a shared rocket from California, the cheapest seat to space."
 
-Ten stages. Sixteen months. About two hundred kilograms of fuel for the whole trip."
+[Next: 2 Unfold] "It pops off the launch plate with the other passengers and unfolds its solar wings."
 
-[Demo: 60 seconds max. Then return to slides.]
+[Next: 3 Climb] "For eighty days its electric engines push it up to its first stop."
 
-Q&A backup: The route comes from our Python planner; the browser propagates every object with SGP4. The truck is a concept sized from our mass budget, not a flight design.
+[Next: 4 Meet stop 1] "There it is: an old rocket, nine hundred kilograms, slowly tumbling. The truck turns with it."
+
+[Next: 5 Grab it] "The arm grabs on, and small thrusters stop the spin."
+
+[Next: 6 Clip on a kit] "Then it clips on a small rocket kit. The truck carries ten."
+
+[Next: 7 Fire the kit] "The truck backs off and the kit fires."
+
+[Next: 8 It burns up] "Weeks to months later the old rocket falls and burns up."
+
+[Next: 9 Drive on] "And the truck drives on: it parks, lets Earth line up the next orbit, and hops over."
+
+[Next: 10 Ten pickups] "Ten stops in one trip, sixteen months, about twelve million dollars per piece."
+
+[About 75 seconds with the talking. Short on time? Press A and talk over it: 40 seconds. Then Next.]
+
+Q&A backup: The route comes from our Python planner, on real orbits from the 16 October catalogue. The truck is a concept sized from our mass budget, not a flight design. The clip is rendered from our own 3D model.
 
 ## Slide 16: economics
 
@@ -182,27 +197,27 @@ Q&A backup: Where the money goes on one route: truck $80M, kits $15M (10 × assu
 
 "What could stop us? Four things, and here's what we do about each.
 
-Grabbing it: nobody has grabbed a tumbling old rocket yet. Japan plans to try in 2027 or 2028, and we'll partner with whoever proves it rather than invent our own arm.
+Grabbing it: catching a slowly spinning old rocket is the hardest part. So we team up with a company that already builds robot arms, and we practise on a small test trip first.
 
-Cost: our prices are estimates, so I'm testing them with experts.
+Cost: our prices are estimates, so I'm checking them with people who build spacecraft.
 
-Permission: every object belongs to its country, so our first route uses American, Indian and French stages.
+Permission: every piece of trash still belongs to a country, so we start with countries that have promised to cut space trash: India, France and the US.
 
-Falling pieces: heavy objects are steered to burn up over the open ocean.
+Falling pieces: the kit lowers the old rocket until the air drags it down and it burns up. Extra-heavy pieces get a bigger kit that steers them down over open ocean.
 
 The plan: talk to customers and experts this year, sign a partner, fly a small test trip, then our first ten-pickup truck from 2029."
 
-Q&A backup: Why not build the arm ourselves? It's the hardest, least-proven part, and funded companies (Astroscale, ClearSpace) are already on it. Our edge is the route and the pricing. A rideshare as heavy as our truck needs a custom quote above the 831 kg standard port limit.
+Q&A backup: Has anyone grabbed one yet? Not yet. Only bring this up if asked: a Japanese mission (ADRAS-J2) plans to try around 2027–28, which would prove the method we rely on. Why not build the arm ourselves? It's the hardest, least-proven part, and funded companies (Astroscale, ClearSpace) are already on it. Our edge is the route and the pricing. A rideshare as heavy as our truck needs a custom quote above the 831 kg standard port limit.
 
 ## Slide 18: conclusion
 
-"Three things to remember. One: we don't need to remove all the junk; taking out the worst fifty would cut the danger about in half. Two: cleaning up costs forty to ninety-three million dollars per piece today; our route brings it to about twelve, including the launch. Three: Earth does the steering, and the math is checked against NASA.
+"Three things to remember. One: we don't need to remove all the trash; taking out the worst fifty would cut the danger about in half. Two: cleaning up costs forty to ninety-three million dollars per piece today; our route brings it to about twelve, including the launch. Three: one truck makes ten pickups per trip, and the math is checked against NASA.
 
-Our ask: [$__] in pre-seed funding for twelve months, to finish customer interviews, design the rocket kit, and sign a partner for a test trip.
+Our ask: seven hundred fifty thousand dollars in pre-seed funding for the next twelve months. Four hundred thousand designs and tests the rocket kit. Two hundred thousand plans a small test trip with a spacecraft partner. And one hundred fifty thousand signs our first customers and gets permissions.
 
-We don't chase the junk. We let Earth bring it to us. Thank you; I'm happy to take your questions."
+We don't chase the trash. We wait for it to line up. Thank you; I'm happy to take your questions."
 
-Q&A backup: The QR opens the online 3D demo (shared by link); the offline copy is on the laptop. Why about 50 pickups per reused truck? The thrusters are rated for about 13 MN·s of total impulse, enough for about 5.7 ten-stop routes; we count 5.
+Q&A backup: The live 3D demo is on the laptop, offline, if a judge asks to see it. Why about 50 pickups per reused truck? The thrusters are rated for about 13 MN·s of total impulse, enough for about 5.7 ten-stop routes; we count 5.
 
 ## Slide 19: bibliography
 

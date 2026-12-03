@@ -5,7 +5,7 @@ Outputs (in deck/):
   OrbitalCurbside_deck.pdf    1920x1080 pages, fonts embedded (works offline; bring on USB)
   speaker_notes.md            the word-for-word script for every slide
 
-The live, editable deck is the Slides artifact; this is the backup copy.
+The slide design is written by deck/make_slides.py; run that first if you change the design.
 Run: .venv/bin/python deck/build_deck.py
 """
 import html
@@ -44,12 +44,27 @@ BLOBS = {
     "e5469e7698611e387c19c7541be6518f": "journey_smoke.jpg",
     "0c6f103207ed312c367bd755e27c96ff": "truck_hero.jpg",
     "7db19cceb6252ff6e5fc7df2b49e1f03": "journey_grip.jpg",
+    "local-journey-closing": "journey_closing.jpg",     # added locally (never uploaded to the old Slides artifact)
+    "local-journey-reentry": "journey_reentry.jpg",
+    "local-founder": "founder.jpg",
+    "local-journey_launch": "journey_launch.jpg",
+    "local-journey_driveon": "journey_driveon.jpg",
+    "local-journey_deploy_big": "journey_deploy_big.jpg",
+    "local-journey_climb_big": "journey_climb_big.jpg",
+    "local-journey-burn": "journey_burn.jpg",
+    "local-journey-latched-big": "journey_latched_big.jpg",
+    "local-bg-cover": "bg_cover.jpg",
+    "local-baked-cover": "baked_cover.jpg",
+    "local-baked-title": "baked_title.jpg",
+    "local-baked-junk": "baked_junk.jpg",
+    "local-baked-secret": "baked_secret.jpg",
+    "local-baked-truck": "baked_truck.jpg",
 }
 
 CSS = """
 @page { size: 1920px 1080px; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { background: #04060A; }
+html, body { background: #000000; }
 section { position: relative; width: 1920px; height: 1080px; overflow: hidden; page-break-after: always; break-after: page; }
 section aside { display: none; }
 section > :not([style*="position:absolute"]) { position: relative; }
@@ -58,6 +73,9 @@ table { width: 100%; border-collapse: collapse; }
 th { text-align: left; font-weight: 600; padding: 14px 18px; border-bottom: 2px solid currentColor; }
 td { padding: 14px 18px; vertical-align: top; border-bottom: 1px solid rgba(128,128,128,0.25); line-height: 1.3; }
 u { text-decoration-color: #E8620C; text-decoration-thickness: 4px; text-underline-offset: 8px; }
+section::after { content: ""; position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; pointer-events: none;
+  background: url(assets/grain_dark.png); }
+section[data-theme="light"]::after { background: url(assets/grain_light.png); }
 """
 
 

@@ -71,13 +71,13 @@
       "family": "Big Shoulders Display",
       "href": "https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600..800&display=swap"
     },
-    "hanken-grotesk": {
-      "family": "Hanken Grotesk",
-      "href": "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300..700&display=swap"
-    },
     "ibm-plex-mono": {
       "family": "IBM Plex Mono",
       "href": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap"
+    },
+    "barlow": {
+      "family": "Barlow",
+      "href": "https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&display=swap"
     }
   },
   "designSystems": []

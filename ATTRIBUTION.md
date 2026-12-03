@@ -11,7 +11,7 @@
 | three.js r160 (`model/lib`) | three.js authors | MIT |
 | Earth imagery (`model/textures/earth_day.jpg`, `earth_night.jpg`, `clouds.jpg`): Blue Marble Next Generation (Dec 2004), Black Marble 2012 city lights, cloud composite | NASA Visible Earth / NASA Earth Observatory, https://visibleearth.nasa.gov | Public domain (NASA imagery); credit NASA |
 | satellite.js 5.0.0 (`sim/lib/satellite.min.js`) | Shashwat Kandadai and contributors | MIT (see `sim/lib/satellite.js-LICENSE.md`) |
-| Fonts: Big Shoulders Display, Instrument Sans, IBM Plex Mono (`sim/fonts`) | Google Fonts | SIL Open Font License 1.1 |
+| Fonts: Big Shoulders Display, Instrument Sans, IBM Plex Mono (`sim/fonts`); Barlow (`model/fonts`, and inside `deck/OrbitalCurbside_present.html`) | Google Fonts | SIL Open Font License 1.1 |
 | Python: numpy, scipy, sgp4, matplotlib | PyPI | BSD / MIT-style |
 
 All analysis code, figures, the simulation app and the written materials in this repository: (c) 2026 Brandon Graff.

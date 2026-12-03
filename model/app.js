@@ -20,7 +20,7 @@ const pulse = (dt, len) => (dt < 0 || dt > len ? 0 : Math.sin(Math.PI * dt / len
 const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
 
-const COL = { truck: 0xe8620c, xenon: 0x8c7cff, kit: 0xf2b33d };
+const COL = { truck: 0xffd21f, xenon: 0xa9c8ff, kit: 0xf2b33d };   // truck = road-marking yellow, as in the deck
 const SUN_DIR = new THREE.Vector3(0.55, 0.62, 0.56).normalize();
 
 // ------------------------------------------------------------------ renderer + post-processing
@@ -73,6 +73,22 @@ scene.add(earthshine);
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
   scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xc9d2e8, size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0.7, depthWrite: false })));
+})();
+
+// the Milky Way: a soft band of faint stars across the sky
+(function milkyWay() {
+  const n = 9000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), r = mulberry(21), R = 30000;
+  const tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(1.05, 0.4, 0.3));
+  for (let k = 0; k < n; k++) {
+    const th = r() * Math.PI * 2, lat = (r() + r() + r() - 1.5) * 0.22 * (0.6 + 0.8 * Math.pow(Math.cos(th * 0.5), 2));
+    const v = new THREE.Vector3(Math.cos(lat) * Math.cos(th), Math.sin(lat), Math.cos(lat) * Math.sin(th)).applyQuaternion(tilt);
+    pos.set([v.x * R, v.y * R, v.z * R], k * 3);
+    const b = 0.12 + 0.5 * Math.pow(r(), 4), w = r();
+    col.set([b * (0.85 + 0.15 * w), b * 0.9, b * (1.0 - 0.15 * w)], k * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.2, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false })));
 })();
 
 // ------------------------------------------------------------------ procedural textures
@@ -156,6 +172,29 @@ function stagePaint(seed) {
     for (let k = 0; k < 6; k++) g.fillRect(w * (0.1 + 0.15 * k), h * 0.45, w * 0.05, h * 0.012);
   });
 }
+// garbage-truck livery: hazard chevrons round the base of the bus, and the name on its sides
+const hazardTex = canvasTex(512, 64, (g, w, h) => {
+  g.fillStyle = '#ffd21f'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#121212';
+  for (let x = -h; x < w + h; x += 64) { g.beginPath(); g.moveTo(x, h); g.lineTo(x + 32, h); g.lineTo(x + 32 + h, 0); g.lineTo(x + h, 0); g.closePath(); g.fill(); }
+}, true, [3, 1]);
+const nameTex = canvasTex(1024, 256, (g, w, h) => {
+  g.fillStyle = '#f1f0ea'; g.fillRect(0, 0, w, h);
+  g.fillStyle = '#ffd21f'; g.fillRect(0, h - 36, w, 36);
+  g.fillStyle = '#121212'; g.textBaseline = 'middle';
+  g.font = '700 118px "Arial Narrow", Arial, sans-serif'; g.fillText('ORBITAL CURBSIDE', 34, 84);
+  g.font = '700 54px "Arial Narrow", Arial, sans-serif'; g.fillText('ROUTE 01  ·  10 PICKUPS PER TRIP', 36, 182);
+});
+function kitBandTex(n) {                                   // yellow band with the kit's number, repeated round the case
+  const t = canvasTex(512, 128, (g, w, h) => {
+    g.fillStyle = '#ffd21f'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#121212'; g.fillRect(0, 0, w, 10); g.fillRect(0, h - 10, w, 10);
+    g.font = '700 92px "Arial Narrow", Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    for (let k = 0; k < 4; k++) { g.save(); g.translate(64 + k * 128, h / 2 + 4); g.rotate(KIT_NUM_TURN); g.fillText(String(n), 0, 0); g.restore(); }
+  });
+  return t;
+}
+const KIT_NUM_TURN = Math.PI / 2;
 const carbonTex = canvasTex(256, 256, (g) => {
   g.fillStyle = '#1d1f23'; g.fillRect(0, 0, 256, 256);
   for (let i = 0; i < 16; i++) for (let j = 0; j < 16; j++) { g.fillStyle = (i + j) % 2 ? '#2a2d33' : '#16181c'; g.fillRect(i * 16, j * 16, 16, 16); }
@@ -189,6 +228,9 @@ const M = {
   cells: new THREE.MeshPhysicalMaterial({ map: cellTex, roughness: 0.32, metalness: 0.4, clearcoat: 1, clearcoatRoughness: 0.06 }),
   cellBack: new THREE.MeshStandardMaterial({ color: 0xd9d7cf, roughness: 0.75 }),
   orange: new THREE.MeshStandardMaterial({ color: COL.truck, roughness: 0.45, metalness: 0.1 }),
+  hazard: new THREE.MeshStandardMaterial({ map: hazardTex, roughness: 0.55, metalness: 0.1 }),
+  name: new THREE.MeshStandardMaterial({ map: nameTex, roughness: 0.6, metalness: 0.05 }),
+  beacon: new THREE.MeshStandardMaterial({ color: 0x3a2c00, emissive: 0xffb300, emissiveIntensity: 0, roughness: 0.3 }),
   carbon: new THREE.MeshStandardMaterial({ map: carbonTex, roughness: 0.45, metalness: 0.3 }),
   nozzle: new THREE.MeshStandardMaterial({ map: nozzleTex, roughness: 0.42, metalness: 0.85, side: THREE.DoubleSide }),
   nozzleIn: new THREE.MeshStandardMaterial({ color: 0x1b1a19, roughness: 0.8, metalness: 0.3, side: THREE.BackSide }),
@@ -234,7 +276,13 @@ function anchor(name, parent, pos) { const o = new THREE.Object3D(); o.position.
 function buildTruck(D) {
   // bus: gold MLI with a black MLI band, white radiators, aluminium longerons
   const shell = mesh(new THREE.BoxGeometry(BUS.w, BUS.h, BUS.l), M.mli); xrayHide.push(shell);
-  const band = mesh(new THREE.BoxGeometry(BUS.w + 0.012, 0.22, BUS.l + 0.012), M.mliBlack, null, [0, -BUS.h / 2 + 0.16, 0]); xrayHide.push(band);
+  const band = mesh(new THREE.BoxGeometry(BUS.w + 0.012, 0.22, BUS.l + 0.012), M.hazard, null, [0, -BUS.h / 2 + 0.16, 0]); xrayHide.push(band);
+  for (const s of [1, -1]) xrayHide.push(mesh(new THREE.PlaneGeometry(1.5, 0.375), M.name, null, [s * (BUS.w / 2 + 0.008), 0.42, 0.08], [0, s * Math.PI / 2, 0]));
+  // amber beacon, like the one on a garbage truck's roof: it flashes whenever the truck is working
+  const beacon = new THREE.Group(); truck.add(beacon); beacon.position.set(-0.3, BUS.h / 2 + 0.02, 0.55);
+  mesh(new THREE.CylinderGeometry(0.07, 0.08, 0.05, 20), M.dark, beacon, [0, 0.025, 0]);
+  mesh(new THREE.SphereGeometry(0.065, 20, 12, 0, Math.PI * 2, 0, Math.PI / 2), M.beacon, beacon, [0, 0.05, 0]);
+  const beaconLight = new THREE.PointLight(0xffb300, 0, 7, 1.8); beaconLight.position.set(0, 0.2, 0); beacon.add(beaconLight);
   for (const s of [1, -1]) xrayHide.push(mesh(new THREE.BoxGeometry(BUS.w * 0.86, 0.02, BUS.l * 0.8), M.radiator, null, [0, s * (BUS.h / 2 + 0.011), 0]));
   for (const x of [-1, 1]) for (const y of [-1, 1]) mesh(new THREE.BoxGeometry(0.04, 0.04, BUS.l + 0.02), M.alu, null, [x * BUS.w / 2, y * BUS.h / 2, 0]);
   for (const x of [-1, 1]) for (const z of [-1, 1]) mesh(new THREE.BoxGeometry(0.04, BUS.h, 0.04), M.alu, null, [x * BUS.w / 2, 0, z * BUS.l / 2]);
@@ -264,7 +312,7 @@ function buildTruck(D) {
     const ring = mesh(new THREE.RingGeometry(0.08, 0.15, 48), M.thrusterRing, g, [0, 0, -0.172], [0, Math.PI, 0]);
     mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.02, 24), M.steel, g, [0, 0, -0.175], [Math.PI / 2, 0, 0]);
     mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.18, 12), M.steel, g, [0.2, 0.12, -0.12], [Math.PI / 2 - 0.4, 0, -0.5]);
-    const plume = mesh(new THREE.ConeGeometry(0.5, 3.2, 40, 1, true), additive(COL.xenon, 0), g, [0, 0, -1.78], [-Math.PI / 2, 0, 0]);
+    const plume = mesh(new THREE.ConeGeometry(0.34, 2.4, 40, 1, true), additive(COL.xenon, 0), g, [0, 0, -1.38], [-Math.PI / 2, 0, 0]);
     const core = mesh(new THREE.ConeGeometry(0.16, 1.4, 32, 1, true), additive(0xdcd6ff, 0), g, [0, 0, -0.88], [-Math.PI / 2, 0, 0]);
     thr.push({ ring, plume, core });
   }
@@ -340,7 +388,7 @@ function buildTruck(D) {
   const kmax = Math.max(...D.mass.kits_kg);
   D.mass.kits_kg.forEach((kg, k) => {
     const a = ((k + 0.5) / 10) * Math.PI * 2;
-    const kit = makeKit(kg, kmax);
+    const kit = makeKit(kg, kmax, k + 1);
     kit.position.set(Math.cos(a) * MAG.r, Math.sin(a) * MAG.r, MAG.len / 2);
     kit.rotation.z = a;
     kit.userData.home = { pos: kit.position.clone(), rot: kit.rotation.clone(), parent: mag };
@@ -357,18 +405,18 @@ function buildTruck(D) {
   anchor('bus', truck, [-BUS.w / 2, 0.2, 0.2]);
   shadowAll(truck);
   scene.add(truck);
-  return { wings, thr, kits, mag, arm, tank, rcs, boom, booms };
+  return { wings, thr, kits, mag, arm, tank, rcs, boom, booms, beaconLight };
 }
 
 // a deorbit kit: composite motor case, contoured nozzle, latch ring with three claws, avionics box + status light
-function makeKit(kg, kmax) {
+function makeKit(kg, kmax, n = 1) {
   const g = new THREE.Group();
   const len = 0.36 + 0.32 * (kg / kmax), r = 0.17;
   const body = new THREE.Mesh(new THREE.CylinderGeometry(r, r, len, 32), M.carbon); body.rotation.x = Math.PI / 2; g.add(body);
   for (const z of [len / 2 - 0.02, -len / 2 + 0.02]) {
     const dome = new THREE.Mesh(new THREE.CylinderGeometry(r * 0.98, r, 0.04, 32), M.alu); dome.rotation.x = Math.PI / 2; dome.position.z = z; g.add(dome);
   }
-  const band = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.006, r + 0.006, 0.06, 32), M.orange); band.rotation.x = Math.PI / 2; band.position.z = len * 0.22; g.add(band);
+  const band = new THREE.Mesh(new THREE.CylinderGeometry(r + 0.006, r + 0.006, 0.15, 32, 1, true), new THREE.MeshStandardMaterial({ map: kitBandTex(n), roughness: 0.5, metalness: 0.1 })); band.rotation.x = Math.PI / 2; band.position.z = len * 0.1; g.add(band);
   const latch = new THREE.Mesh(new THREE.TorusGeometry(r * 0.85, 0.02, 10, 32), M.steel); latch.position.z = len / 2 + 0.05; g.add(latch);
   const claws = [];
   for (let k = 0; k < 3; k++) {
@@ -445,11 +493,15 @@ function setWings(T, d) {
     w.hinges[0].position.x = w.s * (0.06 + 0.49 * e);
   }
 }
+function setBeacon(T, t, on = 1) {           // double flash every 1.2 s
+  const ph = (t % 1.2) / 1.2, k = on * Math.max(pulse(ph, 0.12), pulse(ph - 0.2, 0.12));
+  M.beacon.emissiveIntensity = 0.4 * on + 7 * k; T.beaconLight.intensity = 9 * k;
+}
 function setThrust(T, on) {
   for (const t of T.thr) {
-    t.ring.material.emissiveIntensity = 3.0 * on;
-    t.plume.material.opacity = 0.28 * on;
-    t.core.material.opacity = 0.6 * on;
+    t.ring.material.emissiveIntensity = 2.2 * on;
+    t.plume.material.opacity = 0.1 * on;
+    t.core.material.opacity = 0.42 * on;
   }
 }
 function setRcs(T, t, events) {            // events: [[time, index], ...]; index -1 = all four
@@ -1026,6 +1078,74 @@ function reentryFrame(g, t, kit) {
   updateAtmo(backdrop);
 }
 
+// ------------------------------------------------------------------ the cinematic cut (index.html#cine)
+// The same journey with no panels: big captions, a few extra camera angles and a stop counter at the end.
+// It is what video/record_pitch.py renders for the pitch deck.
+const CINE = location.hash.startsWith('#cine');
+const CINE_DUR = { launch: 5, deploy: 6, climb: 7, approach: 10, tag: 13, deorbit: 12, driveon: 11 };
+const cineTotal = () => chapters.reduce((s, c) => s + CINE_DUR[c.key], 0);
+let cineShot = '';
+function cineCaption(step, title, sub = '') {
+  const key = step + title + sub;
+  if (cineCaption.last === key) return;
+  cineCaption.last = key;
+  $('cineStep').textContent = step; $('cineTitle').textContent = title; $('cineSub').textContent = sub;
+}
+function cineFrame(tc) {
+  let k = 0, acc = 0, jacc = 0;
+  while (k < chapters.length - 1 && tc >= acc + CINE_DUR[chapters[k].key]) { acc += CINE_DUR[chapters[k].key]; jacc += chapters[k].dur; k++; }
+  const c = chapters[k], f = clamp((tc - acc) / CINE_DUR[c.key], 0, 1);
+  const t = jacc + f * c.dur * 0.9999;
+  setBeacon(T, tc, c.key === 'approach' || c.key === 'tag' || (c.key === 'deorbit' && f < 0.62) ? 1 : 0);
+  journeyFrame(t);
+  const stops = D.route.stops, J = journey;
+  let shot = c.key, push = f;
+  const dockW = new THREE.Vector3(), axis = new THREE.Vector3(0, 1, 0).applyQuaternion(stage.quaternion);
+  if (stage.visible) { stage.updateMatrixWorld(); stage.userData.dock.getWorldPosition(dockW); }
+  $('cineCount').hidden = true;
+
+  if (c.key === 'launch') cineCaption('1', 'Ride a shared rocket', `Vandenberg, California, to ${fmt(D.insertion.from_alt_km)} km`);
+  else if (c.key === 'deploy') {
+    cineCaption('2', 'Unfold the solar wings', 'Day 0: off the launch plate with the other passengers');
+    const a = 0.75 + f * 0.9;                                   // slow arc round the truck as it opens
+    camera.position.set(Math.sin(a) * 12.5, 2.2 + 2.4 * f, Math.cos(a) * 12.5); camera.lookAt(0, 1.6, 0.3);
+  } else if (c.key === 'climb') cineCaption('3', `Climb for ${fmt(D.insertion.days)} days`, `Electric engines, ${fmt(D.insertion.xenon_kg)} kg of xenon`);
+  else if (c.key === 'approach') {
+    cineCaption('4', 'Meet stop 1', `An old rocket stage: ${fmt(D.stage.mass_kg)} kg, slowly tumbling`);
+    if (f < 0.32) {                                             // over the truck's shoulder: there it is
+      shot = 'approach-shoulder'; push = f / 0.32;
+      const away = vA.copy(truck.position).normalize();
+      camera.position.copy(truck.position).addScaledVector(away, 7.5 - 1.5 * push).add(vB.set(3.4, 2.4, 0));
+      camera.lookAt(0, 0.6, 0);
+    } else push = (f - 0.32) / 0.68;
+  } else if (c.key === 'tag') {
+    if (f < 0.44) cineCaption('5', 'Grab it. Stop the spin.', 'A robot arm holds on while small thrusters steady it');
+    else cineCaption('6', 'Clip on a rocket kit', `One of ${stops} on board. Green light: latched`);
+    if (f >= 0.44 && f < 0.8) {                                 // close on the kit as it latches
+      shot = 'tag-close'; push = (f - 0.44) / 0.36;
+      const side = new THREE.Vector3(1, 0.3, 0).cross(axis).normalize();
+      camera.position.copy(dockW).addScaledVector(side, 4.6 - 0.9 * push).addScaledVector(axis, 2.3).add(vB.set(0, 1.1, 0));
+      camera.lookAt(vA.copy(dockW).addScaledVector(axis, 0.9));
+    } else push = f < 0.44 ? f / 0.44 : (f - 0.8) / 0.2;
+  } else if (c.key === 'deorbit') {
+    if (f <= 0.62) { cineCaption('7', 'Back off. Fire the kit.', 'A burn of under a minute sends the old rocket down'); push = f / 0.62; }
+    else { shot = 'reentry'; cineCaption('8', 'It burns up', 'Weeks to months later, in the atmosphere'); push = (f - 0.62) / 0.38; }
+  } else {
+    // drive on: the other nine rings light up one by one, with a counter
+    const n = clamp(1 + Math.floor(seg(f, 0.12, 0.8) * (stops - 1) + 1e-6), 1, stops);
+    J.others.forEach((r, j) => {
+      const lit = seg(f, 0.12, 0.8) * (stops - 1) - j;          // > 0 once ring j is reached
+      r.material.opacity = lit <= 0 ? 0 : 0.45 + 0.55 * Math.max(0, 1 - lit);
+    });
+    $('cineCount').hidden = false; $('cineN').textContent = String(n);
+    if (f < 0.82) cineCaption('9', 'Drive on to the next one', 'Park, wait for Earth to line up the orbit, hop over');
+    else cineCaption('', `${stops} pickups. One trip.`, `About $${fmt(D.cost.per_removal_musd, 1)}M per piece in our model, launch included`);
+  }
+  if (shot !== cineShot) { cineShot = shot; }
+  camera.fov = 38 - 3.5 * smooth(push);                         // every shot pushes in a little
+  camera.updateProjectionMatrix();
+}
+
 // ------------------------------------------------------------------ boot
 function resize() {
   const w = innerWidth, h = innerHeight;
@@ -1052,16 +1172,17 @@ function loop() {
   if (mode === 'truck') {
     if (wingAnim) { wingAnim.t = Math.min(1, wingAnim.t + dt / 1.6); setWings(T, lerp(wingAnim.from, wingAnim.to, wingAnim.t)); if (wingAnim.t >= 1) wingAnim = null; }
     if (flyTarget) { controls.target.lerp(flyTarget, 0.08); if (controls.target.distanceTo(flyTarget) < 0.01) flyTarget = null; }
-    if ($('tFire').getAttribute('aria-pressed') === 'true') { const p = 0.85 + 0.15 * Math.sin(clock.elapsedTime * 9); T.thr.forEach((x) => { x.plume.material.opacity = 0.28 * p; }); }
+    if ($('tFire').getAttribute('aria-pressed') === 'true') { const p = 0.85 + 0.15 * Math.sin(clock.elapsedTime * 9); T.thr.forEach((x) => { x.plume.material.opacity = 0.1 * p; }); }
     backdrop.rotation.x = 0.35 + clock.elapsedTime * 0.004;
+    setBeacon(T, clock.elapsedTime);
     controls.update();
     updateAtmo(backdrop);
     updateLabels($('tLabels').getAttribute('aria-pressed') === 'true');
   } else {
     if (playing) jt += dt * (reduceMotion ? 0.6 : 1);
-    if (jt >= totalDur) jt = 0;
+    if (jt >= (CINE ? cineTotal() : totalDur)) jt = 0;
     backdrop.rotation.x = 0.35 + jt * 0.004;
-    journeyFrame(jt);
+    if (CINE) cineFrame(jt); else { setBeacon(T, jt); journeyFrame(jt); }
     updateLabels(false);
   }
   composer.render();
@@ -1079,7 +1200,9 @@ async function boot() {
     stage = makeStage(D.stage); stage.visible = false; scene.add(stage);
     plate = new THREE.Group();
     plate.add(new THREE.Mesh(new THREE.CylinderGeometry(1.4, 1.4, 0.12, 64), M.alu));
-    for (let k = 0; k < 5; k++) { const a = k * 1.25 + 0.6; const sat = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.6, 0.45), k % 2 ? M.mliBlack : M.mli); sat.position.set(Math.cos(a) * 1.0, 0.36, Math.sin(a) * 1.0); plate.add(sat); }
+    for (let k = 0; k < 5; k++) { const a = k * 1.25 + 0.6; const sat = new THREE.Mesh(new THREE.BoxGeometry(0.45, 0.6, 0.45), k % 2 ? M.mliSilver : M.mli); sat.position.set(Math.cos(a) * 1.0, 0.36, Math.sin(a) * 1.0); sat.rotation.y = -a; plate.add(sat);
+      const pv = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 0.54), M.cells); pv.position.x = 0.228; pv.rotation.y = Math.PI / 2; sat.add(pv);
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.1, 0.1, 0.03, 20), M.white); top.position.y = 0.315; sat.add(top); }
     plate.position.set(0, -0.62, 0); plate.visible = false; shadowAll(plate); scene.add(plate);
     smoke = makeSmoke(420); smoke.visible = false; scene.add(smoke);
     sparks = makeSmoke(500, 0xffa050, true); sparks.visible = false; scene.add(sparks);
@@ -1087,7 +1210,8 @@ async function boot() {
     chapters = CH(); totalDur = chapters.reduce((s, c) => s + c.dur, 0);
     journey = buildJourney(); journey.lastK = -1;
     buildLabels(D); buildSpecs(D); buildTicks(); bindUI();
-    resize(); setMode(location.hash === '#journey' ? 'journey' : 'truck');
+    resize(); setMode(location.hash === '#journey' || CINE ? 'journey' : 'truck');
+    if (CINE) document.body.classList.add('cine');
     $('loading').hidden = true;
     window.__ready = true;
     loop();
@@ -1099,4 +1223,5 @@ async function boot() {
 window.__setJourney = (t) => { setMode('journey'); playing = false; jt = t; };
 window.__setMode = setMode;
 window.__chapters = () => chapters.map((c) => [c.key, c.dur]);
+window.__cineTotal = () => cineTotal();
 boot();
