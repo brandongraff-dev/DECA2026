@@ -181,18 +181,22 @@ def _corner(pos, text, align="left"):
 
 # One huge lowercase name across the cover painting (deck/assets/bg_cover.jpg), with small labels in the corners.
 S["cover"] = section("cover", D, full(
-    baked("cover", "bg_cover.jpg", y=[(0, 0.35), (0.12, 0.12), (0.42, 0.12), (0.55, 0), (0.8, 0), (1, 0.45)]),
-    "Painting: a worker in a hi-vis jacket, seen from behind in a dark jungle, looking up at an Earth surrounded by dead satellites and old rockets")
-    + f'<h1 style="font-family:{SANS};font-size:232px;font-weight:500;line-height:1;letter-spacing:-7px;'
-      f'text-align:center;white-space:nowrap;text-shadow:0 4px 44px rgba(0,0,0,0.75), 0 0 12px rgba(0,0,0,0.35)">'
-      f'orbital curbside</h1>'
-    + _corner("left:64px;top:52px", "The garbage truck for space.")
-    + _corner("left:650px;top:52px", "DECA Innovation Plan 2026–27", "center")
-    + _corner("right:64px;top:52px", "Brandon Graff", "right")
-    + _corner("left:64px;bottom:52px", "Dead satellites and old rockets,")
-    + _corner("left:650px;bottom:52px", "Winter Park High School", "center")
-    + _corner("right:64px;bottom:52px", "removed ten per trip.", "right"),
-    pad="150px 40px 0", extra="justify-content:flex-start")
+    baked("cover", "bg_cover.jpg", x=[(0, 0.35), (0.3, 0.1), (0.5, 0), (1, 0)], y=[(0, 0), (0.55, 0), (1, 0.55)]),
+    "Earth from space, wrapped in dots: every tracked object in orbit, from our own data")
+    + f'<p style="{ABS};left:0;top:76px;width:560px;height:100px;border:2px solid #FFFFFF;border-left:0;'
+      f'border-radius:0 50px 50px 0;padding:0 0 0 88px;line-height:96px;font-size:30px;font-weight:600;'
+      f'font-style:italic">DECA Innovation Plan 2026–27</p>'
+    + f'<p style="{ABS};right:88px;top:92px;width:700px;text-align:right;font-size:34px;font-weight:700;'
+      f'line-height:1.15;text-shadow:0 0 12px #000">Brandon Graff<br><span style="font-weight:500;font-size:26px">'
+      f'Winter Park High School</span></p>'
+    + f'<p style="{ABS};left:94px;top:470px;width:520px;font-size:32px;font-weight:600;font-style:italic;'
+      f'line-height:1.25;color:{YELLOW}">Every dot is a real object in orbit.<br>Two out of three are trash.</p>'
+    + f'<h1 style="{ABS};left:88px;bottom:230px;width:1700px;font-family:{SANS};font-size:170px;font-weight:700;'
+      f'font-style:italic;line-height:1;letter-spacing:-2px;text-transform:uppercase;white-space:nowrap;'
+      f'text-shadow:0 4px 30px #000">Orbital Curbside</h1>'
+    + f'<p style="{ABS};left:94px;bottom:160px;width:1400px;font-size:36px;font-weight:700;font-style:italic;'
+      f'letter-spacing:5px;text-transform:uppercase;text-shadow:0 2px 14px #000">The garbage truck for space</p>',
+    pad="0")
 
 # 2 ─ title ───────────────────────────────────────────────────────────────────
 S["title"] = section("title", D,
@@ -848,8 +852,7 @@ _bib_r = [
     "Busek Co. BHT-1500 Hall thruster datasheet (accessed Oct 2026).",
     "Earth imagery: NASA Visible Earth / Earth Observatory (Blue Marble, Black Marble, clouds). "
     "Renders: our own.",
-    "Cover painting (slide 1): AI-generated with ChatGPT, OpenAI, 3 Dec. 2026, from the author's prompt. "
-    "Title and labels added by the author.",
+    "Cover: our own render of every tracked object in orbit (CelesTrak, 16 Oct 2026).",
 ]
 
 
