@@ -134,10 +134,10 @@ def _corner(pos, text, align="left"):
             f'text-transform:uppercase;color:{D["fg"]};text-shadow:0 1px 10px rgba(0,0,0,0.7)">{text}</p>')
 
 
-# One huge lowercase name across a full-frame Earth, with small labels in the corners.
+# One huge lowercase name across a painted illustration (model/cover_art.html), with small labels in the corners.
 S["cover"] = section("cover", D, full(
-    "bg_cover.jpg", "Earth from space, filling the frame: North America, the Pacific and swirls of cloud",
-    "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.45) 100%)")
+    "bg_cover.jpg", "Illustration: Earth rising over a tropical garden at dusk, circled by a thin ring of glinting space junk",
+    "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.0) 22%, rgba(0,0,0,0.0) 78%, rgba(0,0,0,0.3) 100%)")
     + f'<h1 style="font-family:{SANS};font-size:232px;font-weight:500;line-height:1;letter-spacing:-7px;'
       f'text-align:center;white-space:nowrap;text-shadow:0 4px 40px rgba(0,0,0,0.45)">orbital curbside</h1>'
     + p("The garbage truck for space.", 46, extra="text-align:center;font-weight:500;margin-top:26px;"
