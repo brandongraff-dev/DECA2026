@@ -120,9 +120,9 @@ Q&A backup: The swing is called nodal precession, caused by Earth's oblateness (
 
 ## Slide 12: how-it-works
 
-"Here's the whole trip. First, the truck rides a shared SpaceX rocket, the cheapest way up. Second, it leaves the rocket and opens its solar wings. Third, its electric engines push it higher for eighty days, up to the first old rocket. Fourth, when a pickup is done, it waits for the next piece to line up and hops over. Ten stops in one trip."
+"Here's a trip in six steps. One: the truck rides a shared SpaceX rocket. Two: it leaves the rocket and opens its solar wings. Three: it climbs for eighty days to reach the first old rocket. Four: the robot arm grabs the old rocket and holds it steady. Five: the truck clips a small rocket, called a kit, onto it. Six: the small rocket fires and sends the trash down, where it burns up. Then the truck moves to the next piece. Steps four to six happen ten times in one trip."
 
-Q&A backup: The shared rocket drops the truck at about 550 km; the first old rocket is at about 830 km, so the climb takes 80 days and about 58 kg of fuel.
+Q&A backup: The shared rocket drops the truck at about 550 km; the first old rocket is at about 830 km. The kit lowers the trash to about 250 km so the air drags it down within months. Grabbing is the least-proven part.
 
 ## Slide 13: truck
 

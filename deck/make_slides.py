@@ -537,27 +537,39 @@ def _how(n, name, alt, title, text, tags):
                "gap:28px;align-items:center;flex:1")
 
 
+def _six(n, name, alt, title, text, tags):
+    return col(pic(name, alt, 440, tags)
+               + row(num(n, 64, D["acc"], "flex:none") + p(title, 30, extra="font-weight:700;line-height:1.15"),
+                     "gap:14px;align-items:center;margin-top:10px")
+               + p(text, 23, D["mut"], "margin-top:4px;line-height:1.3"), "width:540px;flex:none")
+
+
 S["how-it-works"] = section("how-it-works", D,
-    h("How a whole trip works.", 84)
-    + p("Getting to space, and getting from one piece of trash to the next.", 32, D["mut"], "margin-top:10px")
+    h("How a trip works, in six steps.", 76)
     + row(
-        _how("1", "journey_launch.jpg", "Earth with a line showing the rocket's path up from California",
-             "Ride a shared rocket", "A SpaceX rocket shared with other satellites: the cheapest way up.",
+        _six("1", "journey_launch.jpg", "Earth with a line showing the rocket's path up from California",
+             "Ride a shared rocket", "A SpaceX rocket shared with other satellites.",
              tag(57, 30, "launch: California"))
-        + _how("2", "journey_deploy_big.jpg", "Our truck leaving the rocket and opening its solar wings",
-               "Open the solar wings", "The truck leaves the rocket and unfolds its wings for power.",
-               tag(50, 30, "our truck") + tag(30, 78, "the rocket it rode on")),
-        "gap:36px;margin-top:26px")
+        + _six("2", "journey_deploy_big.jpg", "Our truck leaving the rocket and opening its solar wings",
+               "Open the solar wings", "The truck leaves the rocket and unfolds its wings.",
+               tag(50, 30, "our truck"))
+        + _six("3", "journey_closing.jpg", "Our truck approaching an old rocket above Earth",
+               "Fly up to the trash", "It climbs for 80 days to reach the first old rocket.",
+               tag(24, 68, "our truck") + tag(70, 20, "old rocket (the trash)", True)),
+        "gap:38px;margin-top:30px")
     + row(
-        _how("3", "journey_climb_big.jpg", "Earth with a spiral line showing the truck climbing higher",
-             "Climb to the trash", "Electric engines push it higher for 80 days, up to the first old rocket.",
-             tag(30, 22, "the truck's path"))
-        + _how("4", "journey_driveon.jpg", "Earth with rings showing the paths of the ten old rockets",
-               "Move to the next piece", "It waits for the next piece of trash to line up, then hops over. Ten stops in all.",
-               tag(28, 20, "paths of the 10 old rockets")),
-        "gap:36px;margin-top:26px")
-    + foot(D, 12, "V · Solution", "Pictures from our own 3D model."),
-    pad="76px 112px 120px")
+        _six("4", "journey_grip.jpg", "Our truck holding the old rocket with its robot arm",
+             "The robot arm grabs it", "The arm holds the old rocket steady.",
+             tag(59, 38, "robot arm") + tag(80, 14, "old rocket", True))
+        + _six("5", "journey_latched_big.jpg", "A small rocket kit clipped onto the old rocket",
+               "It attaches a small rocket", "The truck clips a small rocket, called a kit, onto the trash.",
+               tag(66, 31, "small rocket (the kit)", True))
+        + _six("6", "journey_burn.jpg", "The kit firing on the old rocket while the truck backs away",
+               "The small rocket sends it down", "It burns up in the air. The truck moves to the next piece.",
+               tag(46, 40, "kit firing", True) + tag(76, 70, "our truck", True)),
+        "gap:38px;margin-top:22px")
+    + foot(D, 12, "V · Solution", "Pictures from our own 3D model. Steps 4 to 6 repeat ten times in one trip."),
+    pad="70px 112px 110px")
 
 # 13 ─ truck ──────────────────────────────────────────────────────────────────
 def _part(title, text):
