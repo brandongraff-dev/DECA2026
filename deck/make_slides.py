@@ -39,6 +39,7 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
 
 SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
 YELLOW = "#FFD21F"
+PINK = "#FF5FA2"    # a second accent for today's prices; always a solid colour, never a see-through glow
 NUM = "'Big Shoulders Display', 'Arial Narrow', sans-serif"
 MONO = "'IBM Plex Mono', 'Courier New', monospace"
 
@@ -157,21 +158,20 @@ def _corner(pos, text, align="left"):
             f'text-transform:uppercase;color:{D["fg"]};text-shadow:0 1px 10px rgba(0,0,0,0.7)">{text}</p>')
 
 
-# One huge lowercase name across a painted illustration (model/cover_art.html), with small labels in the corners.
+# One huge lowercase name across the cover painting (deck/assets/bg_cover.jpg), with small labels in the corners.
 S["cover"] = section("cover", D, full(
-    baked("cover", "bg_cover.jpg", y=[(0, 0.28), (0.22, 0), (0.78, 0), (1, 0.3)]),
-    "Illustration: Earth glowing over a dark jungle at night")
+    baked("cover", "bg_cover.jpg", y=[(0, 0.3), (0.16, 0), (0.8, 0), (1, 0.45)]),
+    "Painting: a worker in a hi-vis jacket, seen from behind in a dark jungle, reaching up toward a huge glowing Earth")
     + f'<h1 style="font-family:{SANS};font-size:232px;font-weight:500;line-height:1;letter-spacing:-7px;'
-      f'text-align:center;white-space:nowrap;text-shadow:0 4px 40px rgba(0,0,0,0.45)">orbital curbside</h1>'
-    + p("The garbage truck for space.", 46, extra="text-align:center;font-weight:500;margin-top:26px;"
-        "text-shadow:0 2px 16px rgba(0,0,0,0.8)")
-    + _corner("left:64px;top:52px", "Take out the trash.")
+      f'text-align:center;white-space:nowrap;text-shadow:0 4px 44px rgba(0,0,0,0.75), 0 0 12px rgba(0,0,0,0.35)">'
+      f'orbital curbside</h1>'
+    + _corner("left:64px;top:52px", "The garbage truck for space.")
     + _corner("left:650px;top:52px", "DECA Innovation Plan 2026–27", "center")
     + _corner("right:64px;top:52px", "Brandon Graff", "right")
     + _corner("left:64px;bottom:52px", "Dead satellites and old rockets,")
     + _corner("left:650px;bottom:52px", "Winter Park High School", "center")
     + _corner("right:64px;bottom:52px", "removed ten per trip.", "right"),
-    pad="0 40px", extra="justify-content:center")
+    pad="0 40px 60px", extra="justify-content:center")
 
 # 2 ─ title ───────────────────────────────────────────────────────────────────
 S["title"] = section("title", D,
@@ -231,7 +231,7 @@ S["overview"] = section("overview", D, row(
                             "A fixed fee per piece removed.", 32))
         + _ov("The cost", row(
             num("$12.2M", 150, D["acc"], "flex:none")
-            + p('is our cost per piece. We would charge about $15M.<br>Today it costs <b>$40–93M</b>.', 30),
+            + p('is our cost per piece. We would charge about $15M.<br>Today it costs <b style="color:' + PINK + '">$40–93M</b>.', 30),
             "gap:34px;align-items:flex-end")),
         "flex:1"),
     "gap:110px;align-items:center")
@@ -324,7 +324,7 @@ def _rule_item(n, text):
 
 
 S["cost-today"] = section("cost-today", L,
-    h('Cleaning up costs<br><span style="box-shadow:inset 0 -0.5em 0 ' + YELLOW + '">'
+    h('Cleaning up costs<br><span style="box-shadow:inset 0 -0.5em 0 #FF9CC4">'
       "$40–93 million</span> per piece.", 88)
     + p("Today every cleanup is a one-off mission that removes just one or two pieces. "
         "That's like hiring a whole garbage truck for every trash bag.", 32, L["mut"], "width:1240px;margin-top:22px")
@@ -440,7 +440,7 @@ _ledger = (
     + _line("One whole trip", "$122.2M", True).replace("border-top:1px solid", "border-top:0px solid")
     + _line("Shared by the pieces it removes", "÷ 10")
     + f'<div style="border-top:3px solid {D["fg"]};padding-top:44px">'
-    + num("$12.2M", 200, D["acc"]) + p("is our cost per piece. We would charge about $15.3M. Today: $40–93M.", 27, D["mut"], "margin-top:12px")
+    + num("$12.2M", 200, D["acc"]) + p(f'is our cost per piece. We would charge about $15.3M. Today: <span style="color:{PINK}">$40–93M</span>.', 27, D["mut"], "margin-top:12px")
     + "</div></div>")
 
 
@@ -701,14 +701,14 @@ def _bar(label, sub, value, start, end, style, vcolor):
         f'align-items:center;padding:19px 0;border-top:1px solid {D["rule"]}')
 
 
-_hatch = f'background:repeating-linear-gradient(135deg, #D8D9DB 0 5px, #2B2C2F 5px 14px);border:2px solid #D8D9DB'
+_hatch = f'background:repeating-linear-gradient(135deg, {PINK} 0 5px, #3A1727 5px 14px);border:2px solid {PINK}'
 S["economics"] = section("economics", D,
     f'<h2 style="font-family:{SANS};font-size:70px;font-weight:600;line-height:1.1;letter-spacing:2.1px;'
     f'text-transform:uppercase">'
     f'More pickups per trip,<br><span style="color:{D["acc"]}">lower price per piece.</span></h2>'
     + col(
         p("What it costs to remove one piece of junk", 26, D["mut"], "padding-bottom:14px")
-        + _bar("Today's missions", "real contracts that remove 1 or 2 pieces", "$40–93M", 40, 93, _hatch, D["fg"])
+        + _bar("Today's missions", "real contracts that remove 1 or 2 pieces", "$40–93M", 40, 93, _hatch, PINK)
         + _bar("Our truck, 1 pickup", "with one pickup we cost as much as today: sharing is the saving", "$97M", 0, 97,
                "background:#55575C", D["mut"])
         + _bar("Our truck, 10 pickups", "the same trip, with the cost shared by 10", "$12.2M", 0, 12.2,
@@ -833,7 +833,7 @@ _bib_r = [
     "Edelbaum, T. N. (1961). Propulsion requirements for controllable satellites. <i>ARS Journal</i>, 31(8).",
     "Busek Co. BHT-1500 Hall thruster datasheet (accessed Oct 2026).",
     "Earth imagery: NASA Visible Earth / Earth Observatory (Blue Marble, Black Marble, clouds). "
-    "Renders: our own.",
+    "Renders: our own. Cover painting: made with an AI image generator (ChatGPT).",
 ]
 
 
