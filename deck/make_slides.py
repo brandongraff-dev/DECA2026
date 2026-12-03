@@ -34,6 +34,7 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
     "journey_closing.jpg": "local-journey-closing",
     "journey_reentry.jpg": "local-journey-reentry",
     "founder.jpg": "local-founder",
+    "bg_cover.jpg": "local-bg-cover",
 }
 
 SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
@@ -128,17 +129,26 @@ S = {}
 D, L = DARK, LIGHT
 
 # 1 ─ cover ───────────────────────────────────────────────────────────────────
+def _corner(pos, text, align="left"):
+    return (f'<p style="{ABS};{pos};width:620px;text-align:{align};font-size:20px;font-weight:600;letter-spacing:3px;'
+            f'text-transform:uppercase;color:{D["fg"]};text-shadow:0 1px 10px rgba(0,0,0,0.7)">{text}</p>')
+
+
+# One huge lowercase name across a full-frame Earth, with small labels in the corners.
 S["cover"] = section("cover", D, full(
-    "bg_horizon.jpg", "Earth's curved horizon seen from low orbit, with the thin blue atmosphere and stars above") +
-    f'<h1 style="font-family:{NUM};font-size:250px;font-weight:800;line-height:0.84;letter-spacing:1px;'
-    f'text-transform:uppercase">Orbital <span style="color:{D["acc"]}">Curbside</span></h1>'
-    + p("The garbage truck for space.", 64, extra="font-weight:500;letter-spacing:-1px;margin-top:34px")
-    + p("One spacecraft that removes dead satellites and old rockets from orbit, ten per trip.", 32, D["mut"], "margin-top:14px")
-    + f'<p style="{ABS};left:112px;top:84px;width:900px;font-size:24px;color:{D["mut"]}">'
-      f'DECA Innovation Plan, 2026–27</p>'
-    + f'<p style="{ABS};right:112px;top:84px;width:700px;text-align:right;font-size:24px;color:{D["mut"]}">'
-      f'Brandon Graff</p>',
-    pad="270px 112px 160px")
+    "bg_cover.jpg", "Earth from space, filling the frame: North America, the Pacific and swirls of cloud",
+    "linear-gradient(180deg, rgba(0,0,0,0.25) 0%, rgba(0,0,0,0.1) 45%, rgba(0,0,0,0.45) 100%)")
+    + f'<h1 style="font-family:{SANS};font-size:232px;font-weight:500;line-height:1;letter-spacing:-7px;'
+      f'text-align:center;white-space:nowrap;text-shadow:0 4px 40px rgba(0,0,0,0.45)">orbital curbside</h1>'
+    + p("The garbage truck for space.", 46, extra="text-align:center;font-weight:500;margin-top:26px;"
+        "text-shadow:0 2px 16px rgba(0,0,0,0.8)")
+    + _corner("left:64px;top:52px", "Take out the trash.")
+    + _corner("left:650px;top:52px", "DECA Innovation Plan 2026–27", "center")
+    + _corner("right:64px;top:52px", "Brandon Graff", "right")
+    + _corner("left:64px;bottom:52px", "Dead satellites and old rockets,")
+    + _corner("left:650px;bottom:52px", "Winter Park High School", "center")
+    + _corner("right:64px;bottom:52px", "removed ten per trip.", "right"),
+    pad="0 40px", extra="justify-content:center")
 
 # 2 ─ title ───────────────────────────────────────────────────────────────────
 S["title"] = section("title", D,
@@ -148,8 +158,8 @@ S["title"] = section("title", D,
       f'background:linear-gradient(90deg, {D["bg"]} 0%, rgba(0,0,0,0) 100%)"></div>'
     + col(
         p("Innovation Plan", 26, D["mut"])
-        + f'<h1 style="font-family:{NUM};font-size:136px;font-weight:800;line-height:0.88;text-transform:uppercase;'
-          f'margin-top:10px">Orbital <span style="color:{D["acc"]}">Curbside</span></h1>'
+        + f'<h1 style="font-family:{SANS};font-size:112px;font-weight:500;line-height:1;letter-spacing:-3.5px;'
+          f'white-space:nowrap;margin-top:6px">orbital <span style="color:{D["acc"]}">curbside</span></h1>'
         + p("We remove space junk (dead satellites and old rockets) from orbit, ten pieces per trip.", 34, extra="margin-top:26px")
         + row(
             img("founder.jpg", "Brandon Graff", "width:190px;height:190px;object-fit:cover;flex:none")

@@ -35,6 +35,21 @@ function mulberry(a) { return () => { a |= 0; a = (a + 0x6d2b79f5) | 0; let t = 
   g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
   scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.3, sizeAttenuation: false, vertexColors: true, transparent: true, depthWrite: false })));
 })();
+// the Milky Way: a soft band of faint stars across the sky
+(function milkyWay() {
+  const n = 9000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), r = mulberry(21), R = 300;
+  const tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(1.05, 0.4, 0.3));
+  for (let k = 0; k < n; k++) {
+    const th = r() * Math.PI * 2, lat = (r() + r() + r() - 1.5) * 0.22 * (0.6 + 0.8 * Math.pow(Math.cos(th * 0.5), 2));
+    const v = new THREE.Vector3(Math.cos(lat) * Math.cos(th), Math.sin(lat), Math.cos(lat) * Math.sin(th)).applyQuaternion(tilt);
+    pos.set([v.x * R, v.y * R, v.z * R], k * 3);
+    const b = 0.12 + 0.5 * Math.pow(r(), 4), w = r();
+    col.set([b * (0.85 + 0.15 * w), b * 0.9, b * (1.0 - 0.15 * w)], k * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.2, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false })));
+})();
 function orbitRing(r, incDeg, raanDeg, color, opacity) {
   const pts = [], i = incDeg * Math.PI / 180, O = raanDeg * Math.PI / 180;
   for (let k = 0; k <= 400; k++) {
@@ -86,6 +101,8 @@ const SCENES = {
   lanes: { cam: [0.0, 2.3, 3.1], look: [-0.9, -0.1, 0], sun: [-0.6, 0.7, 0.6], rot: [0.0, 0.3, 0], lanes: true },
   // close limb seen edge-on, mostly night, for a dark title slide
   limb: { cam: [2.4, 0.25, 2.2], look: [0.6, 0.15, 0], sun: [0.2, 0.25, -1.0], rot: [0.1, 3.63, 0] },
+  // cover: one big, bright globe filling the frame behind the name
+  cover: { cam: [0, 0.25, 2.55], look: [0, 0.0, 0], sun: [-0.55, 0.4, 0.75], rot: [0.2, 0.4, 0], atmo: 1.02 },
 };
 
 const key = (location.hash || '#horizon').slice(1);

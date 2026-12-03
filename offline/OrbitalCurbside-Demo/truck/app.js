@@ -75,6 +75,22 @@ scene.add(earthshine);
   scene.add(new THREE.Points(g, new THREE.PointsMaterial({ color: 0xc9d2e8, size: 1.4, sizeAttenuation: false, transparent: true, opacity: 0.7, depthWrite: false })));
 })();
 
+// the Milky Way: a soft band of faint stars across the sky
+(function milkyWay() {
+  const n = 9000, pos = new Float32Array(n * 3), col = new Float32Array(n * 3), r = mulberry(21), R = 30000;
+  const tilt = new THREE.Quaternion().setFromEuler(new THREE.Euler(1.05, 0.4, 0.3));
+  for (let k = 0; k < n; k++) {
+    const th = r() * Math.PI * 2, lat = (r() + r() + r() - 1.5) * 0.22 * (0.6 + 0.8 * Math.pow(Math.cos(th * 0.5), 2));
+    const v = new THREE.Vector3(Math.cos(lat) * Math.cos(th), Math.sin(lat), Math.cos(lat) * Math.sin(th)).applyQuaternion(tilt);
+    pos.set([v.x * R, v.y * R, v.z * R], k * 3);
+    const b = 0.12 + 0.5 * Math.pow(r(), 4), w = r();
+    col.set([b * (0.85 + 0.15 * w), b * 0.9, b * (1.0 - 0.15 * w)], k * 3);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 1.2, sizeAttenuation: false, vertexColors: true, transparent: true, opacity: 0.8, depthWrite: false })));
+})();
+
 // ------------------------------------------------------------------ procedural textures
 function canvasTex(w, h, draw, srgb = true, repeat) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;

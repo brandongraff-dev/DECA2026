@@ -47,6 +47,7 @@ BLOBS = {
     "local-journey-closing": "journey_closing.jpg",     # added locally (never uploaded to the old Slides artifact)
     "local-journey-reentry": "journey_reentry.jpg",
     "local-founder": "founder.jpg",
+    "local-bg-cover": "bg_cover.jpg",
 }
 
 CSS = """
