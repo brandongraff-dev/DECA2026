@@ -5,7 +5,7 @@ written back unchanged. After running this, run deck/build_deck.py for the PDF.
 
 Design rules (so the deck reads as hand-made, not templated):
   - flat black backgrounds with film grain; white slides for tables and lists
-  - black, white and grey with yellow for us; pink appears once, on the bar for today's prices
+  - black, white and grey with yellow for us; shading is painted into the pictures (see baked())
   - no boxes around text: hairline rules, real tables, bars drawn to scale
   - Earth renders only where the picture is the point
   - a few short typed notes with arrows where a presenter would point
@@ -39,12 +39,35 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
 
 SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
 YELLOW = "#FFD21F"
-PINK = "#FF5FA2"    # one job only: the bar for today's prices on slide 16. Yellow is us.
 NUM = "'Big Shoulders Display', 'Arial Narrow', sans-serif"
 MONO = "'IBM Plex Mono', 'Courier New', monospace"
 
 DARK = dict(bg="#000000", fg="#FFFFFF", mut="#9A9DA2", acc=YELLOW, rule="rgba(255,255,255,0.28)")
 LIGHT = dict(bg="#F1F1EF", fg="#0B0B0C", mut="#5F6166", acc="#0B0B0C", rule="rgba(11,11,12,0.30)")
+
+def baked(sid, name, x=None, y=None, crop=None):
+    """Darken a picture toward black and save it as assets/baked_<sid>.jpg.
+
+    The shading is painted into the picture itself. See-through gradient overlays are avoided on
+    purpose: some PDF viewers draw them in pink. x and y are lists of (position 0..1, darkness 0..1),
+    measured from the left and from the top; crop=(left, width) cuts a strip out of a 1920-wide picture.
+    """
+    import numpy as np
+    from PIL import Image
+    im = Image.open(HERE / "assets" / name).convert("RGB").resize((1920, 1080), Image.LANCZOS)
+    if crop:
+        im = im.crop((crop[0], 0, crop[0] + crop[1], 1080))
+    a = np.asarray(im, dtype=np.float32)
+    h, w = a.shape[:2]
+    for stops, n, axis in ((x, w, 1), (y, h, 0)):
+        if stops:
+            k = 1 - np.interp(np.linspace(0, 1, n), [q[0] for q in stops], [q[1] for q in stops])
+            a *= k[None, :, None] if axis == 1 else k[:, None, None]
+    out = f"baked_{sid}.jpg"
+    Image.fromarray(a.clip(0, 255).astype("uint8")).save(HERE / "assets" / out, quality=92)
+    IMG[out] = f"local-baked-{sid}"
+    return out
+
 
 ABS = "position:absolute"  # build_deck's CSS keys on this exact spelling
 
@@ -136,8 +159,8 @@ def _corner(pos, text, align="left"):
 
 # One huge lowercase name across a painted illustration (model/cover_art.html), with small labels in the corners.
 S["cover"] = section("cover", D, full(
-    "bg_cover.jpg", "Illustration: Earth glowing over a dark jungle at night",
-    "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.0) 22%, rgba(0,0,0,0.0) 78%, rgba(0,0,0,0.3) 100%)")
+    baked("cover", "bg_cover.jpg", y=[(0, 0.28), (0.22, 0), (0.78, 0), (1, 0.3)]),
+    "Illustration: Earth glowing over a dark jungle at night")
     + f'<h1 style="font-family:{SANS};font-size:232px;font-weight:500;line-height:1;letter-spacing:-7px;'
       f'text-align:center;white-space:nowrap;text-shadow:0 4px 40px rgba(0,0,0,0.45)">orbital curbside</h1>'
     + p("The garbage truck for space.", 46, extra="text-align:center;font-weight:500;margin-top:26px;"
@@ -152,10 +175,8 @@ S["cover"] = section("cover", D, full(
 
 # 2 ─ title ───────────────────────────────────────────────────────────────────
 S["title"] = section("title", D,
-    img("model_truck.png", "3D concept model of the Orbital Curbside truck",
-        f"{ABS};left:900px;top:0;width:1020px;height:1080px;object-fit:cover")
-    + f'<div style="{ABS};left:900px;top:0;width:420px;height:1080px;'
-      f'background:linear-gradient(90deg, {D["bg"]} 0%, rgba(0,0,0,0) 100%)"></div>'
+    img(baked("title", "model_truck.png", x=[(0, 1), (0.41, 0), (1, 0)], crop=(450, 1020)),
+        "3D concept model of the Orbital Curbside truck", f"{ABS};left:900px;top:0;width:1020px;height:1080px")
     + col(
         p("Innovation Plan", 26, D["mut"])
         + f'<h1 style="font-family:{SANS};font-size:112px;font-weight:500;line-height:1;letter-spacing:-3.5px;'
@@ -224,8 +245,8 @@ def _stat(n, cap, t=D, size=104, color=None):
 
 
 S["junk"] = section("junk", D, full(
-    "bg_debris.jpg", "Earth from space surrounded by a dense swarm of dots, one for every tracked object in orbit",
-    "linear-gradient(90deg, rgba(0,0,0,0.94) 0%, rgba(0,0,0,0.78) 34%, rgba(0,0,0,0) 58%)")
+    baked("junk", "bg_debris.jpg", x=[(0, 0.94), (0.34, 0.78), (0.58, 0), (1, 0)]),
+    "Earth from space surrounded by a dense swarm of dots, one for every tracked object in orbit")
     + col(
         h("Earth is wrapped<br>in junk.", 90, width=760)
         + col(_stat("47,000", "objects are circling Earth (counting only those big enough to track)")
@@ -303,7 +324,7 @@ def _rule_item(n, text):
 
 
 S["cost-today"] = section("cost-today", L,
-    h('Cleaning up costs<br><span style="background:linear-gradient(0deg, ' + YELLOW + ' 0 46%, rgba(0,0,0,0) 46%)">'
+    h('Cleaning up costs<br><span style="box-shadow:inset 0 -0.5em 0 ' + YELLOW + '">'
       "$40–93 million</span> per piece.", 88)
     + p("Today every cleanup is a one-off mission that removes just one or two pieces. "
         "That's like hiring a whole garbage truck for every trash bag.", 32, L["mut"], "width:1240px;margin-top:22px")
@@ -459,8 +480,8 @@ def _fuel(label, kg, width, color):
 
 
 S["secret"] = section("secret", D, full(
-    "bg_lanes.jpg", "Earth from space with several tilted orbit rings around it",
-    "linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.9) 40%, rgba(0,0,0,0) 62%)")
+    baked("secret", "bg_lanes.jpg", x=[(0, 0.96), (0.4, 0.9), (0.62, 0), (1, 0)]),
+    "Earth from space with several tilted orbit rings around it")
     + col(
         h("We don't chase the junk. We wait for it to line up.", 76)
         + p("Every piece of junk circles Earth on its own path, called an <b>orbit</b>. These paths slowly "
@@ -517,9 +538,8 @@ def _seg_bar(pct, color, label):
 
 
 S["truck"] = section("truck", D, full(
-    "truck_hero.jpg", "The Orbital Curbside truck above Earth: solar wings, a robot arm and a ring of rocket kits",
-    "linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.9) 30%, rgba(0,0,0,0) 50%), "
-    "linear-gradient(0deg, rgba(0,0,0,0.8) 0%, rgba(0,0,0,0) 30%)")
+    baked("truck", "truck_hero.jpg", x=[(0, 0.96), (0.3, 0.9), (0.5, 0), (1, 0)], y=[(0, 0), (0.7, 0), (1, 0.8)]),
+    "The Orbital Curbside truck above Earth: solar wings, a robot arm and a ring of rocket kits")
     + col(
         h("About as heavy as a car.", 96)
         + col(_part("Electric engines", "Run on xenon gas and use about 5× less fuel than ordinary rocket engines.")
@@ -615,8 +635,7 @@ def _timeline():
     W = 1696
     x = lambda day: W * day / total
     o = [f'<div style="position:relative;width:{W}px;height:290px">'
-         f'<div style="{ABS};left:0;top:142px;width:{x(climb):.0f}px;height:6px;background:repeating-linear-gradient('
-         f'90deg, {D["mut"]} 0 10px, rgba(0,0,0,0) 10px 18px)"></div>'
+         f'<div style="{ABS};left:0;top:142px;width:{x(climb):.0f}px;height:0;border-top:6px dashed {D["mut"]}"></div>'
          f'<div style="{ABS};left:{x(climb):.0f}px;top:142px;width:{W - x(climb):.0f}px;height:6px;background:{D["fg"]}">'
          f'</div>'
          f'<div style="{ABS};left:0;top:130px;width:4px;height:30px;background:{D["fg"]}"></div>'
@@ -682,15 +701,14 @@ def _bar(label, sub, value, start, end, style, vcolor):
         f'align-items:center;padding:19px 0;border-top:1px solid {D["rule"]}')
 
 
-_hatch = (f'background:repeating-linear-gradient(135deg, {PINK} 0 5px, rgba(255,95,162,0.14) 5px 14px);'
-          f'border:2px solid {PINK}')
+_hatch = f'background:repeating-linear-gradient(135deg, #D8D9DB 0 5px, #2B2C2F 5px 14px);border:2px solid #D8D9DB'
 S["economics"] = section("economics", D,
     f'<h2 style="font-family:{SANS};font-size:70px;font-weight:600;line-height:1.1;letter-spacing:2.1px;'
     f'text-transform:uppercase">'
     f'More pickups per trip,<br><span style="color:{D["acc"]}">lower price per piece.</span></h2>'
     + col(
         p("What it costs to remove one piece of junk", 26, D["mut"], "padding-bottom:14px")
-        + _bar("Today's missions", "real contracts that remove 1 or 2 pieces", "$40–93M", 40, 93, _hatch, PINK)
+        + _bar("Today's missions", "real contracts that remove 1 or 2 pieces", "$40–93M", 40, 93, _hatch, D["fg"])
         + _bar("Our truck, 1 pickup", "with one pickup we cost as much as today: sharing is the saving", "$97M", 0, 97,
                "background:#55575C", D["mut"])
         + _bar("Our truck, 10 pickups", "the same trip, with the cost shared by 10", "$12.2M", 0, 12.2,

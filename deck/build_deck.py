@@ -48,6 +48,11 @@ BLOBS = {
     "local-journey-reentry": "journey_reentry.jpg",
     "local-founder": "founder.jpg",
     "local-bg-cover": "bg_cover.jpg",
+    "local-baked-cover": "baked_cover.jpg",
+    "local-baked-title": "baked_title.jpg",
+    "local-baked-junk": "baked_junk.jpg",
+    "local-baked-secret": "baked_secret.jpg",
+    "local-baked-truck": "baked_truck.jpg",
 }
 
 CSS = """
