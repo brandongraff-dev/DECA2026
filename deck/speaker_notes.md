@@ -144,13 +144,20 @@ Q&A backup: Mass budget (first route): kits 852 kg, dry truck 600 kg, xenon 198 
 
 ## Slide 14: proof
 
-"How do you know a high-schooler's math is right? I checked it against the best.
+"You might ask: how do we know a high-schooler's math is right? Fair question, so I tested it.
 
-In 2017, the European Space Agency held a contest to plan exactly this kind of route. NASA's Jet Propulsion Laboratory won, and published every move. I rebuilt all one hundred thirteen. My fuel totals land within two point two percent of theirs. Each dot here is one move; on the line is a perfect match.
+Why does it matter? Fuel decides how heavy the truck is and what a trip costs. If my fuel math is wrong, my price is wrong.
 
-I also checked my orbit predictions against SGP4, the model used to track real satellites. They match within six hundredths of a degree."
+The test: in 2017 a NASA lab planned a cleanup trip like ours, a hundred and thirteen hops from one piece of junk to the next, and published how much engine push every hop needs.
 
-Q&A backup: 0.06° median on the SL-8 route; 0.30° on our first route. Our model is about 2% optimistic, so plans carry a 10% fuel margin. Four search methods (beam search, simulated annealing, genetic algorithm, ant colony) compete to pick the best of 2.4×10²¹ possible routes.
+I worked out the same hundred and thirteen hops with my own math. NASA's total is the hundred percent bar. Mine came to ninety-eight. We're two point two percent apart, like being two dollars off on a hundred-dollar bill. And to be safe, the truck still carries ten percent spare fuel."
+
+Q&A backup:
+- What exactly did you compare? The total speed change (engineers call it delta-v) for all 113 hops: ours 24.6 km/s, NASA's 25.1 km/s. Speed change is what sets how much fuel you burn.
+- Yours is lower. Isn't that risky? Yes, my math is about 2% optimistic, which is why every plan carries 10% spare fuel, five times the gap.
+- Was it NASA's real mission? No. It was a planning contest (GTOC9, run by the European Space Agency) with made-up junk. NASA's Jet Propulsion Laboratory won it and published every hop, so it is the best public answer key.
+- Does this prove the price? No. It proves the fuel math. The biggest unknown in the price is what the truck costs to build (slide 16).
+- Any other check? Yes: my orbit predictions match SGP4, the standard tool for tracking real satellites, within 0.06° on one route and 0.30° on our first route.
 
 ## Slide 15: demo
 

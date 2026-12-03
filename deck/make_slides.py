@@ -5,7 +5,7 @@ written back unchanged. After running this, run deck/build_deck.py for the PDF.
 
 Design rules (so the deck reads as hand-made, not templated):
   - flat black backgrounds with film grain; white slides for tables and lists
-  - black, white and grey; yellow for us, a little pink for the problem; uppercase DIN-style headlines
+  - black, white and grey with yellow for us; pink appears once, on the bar for today's prices
   - no boxes around text: hairline rules, real tables, bars drawn to scale
   - Earth renders only where the picture is the point
   - a few short typed notes with arrows where a presenter would point
@@ -39,7 +39,7 @@ IMG = {  # local asset -> uploaded-asset id used in the slide files (see build_d
 
 SANS = "'Barlow', Arial, sans-serif"  # DIN-style, close to the SpaceX house face
 YELLOW = "#FFD21F"
-PINK = "#FF5FA2"    # used sparingly: the problem and today's prices. Yellow is us.
+PINK = "#FF5FA2"    # one job only: the bar for today's prices on slide 16. Yellow is us.
 NUM = "'Big Shoulders Display', 'Arial Narrow', sans-serif"
 MONO = "'IBM Plex Mono', 'Courier New', monospace"
 
@@ -136,7 +136,7 @@ def _corner(pos, text, align="left"):
 
 # One huge lowercase name across a painted illustration (model/cover_art.html), with small labels in the corners.
 S["cover"] = section("cover", D, full(
-    "bg_cover.jpg", "Illustration: Earth glowing over a dark jungle at night, circled by thin gold rings of space junk",
+    "bg_cover.jpg", "Illustration: Earth glowing over a dark jungle at night",
     "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.0) 22%, rgba(0,0,0,0.0) 78%, rgba(0,0,0,0.3) 100%)")
     + f'<h1 style="font-family:{SANS};font-size:232px;font-weight:500;line-height:1;letter-spacing:-7px;'
       f'text-align:center;white-space:nowrap;text-shadow:0 4px 40px rgba(0,0,0,0.45)">orbital curbside</h1>'
@@ -210,7 +210,7 @@ S["overview"] = section("overview", D, row(
                             "A fixed fee per piece removed.", 32))
         + _ov("The price", row(
             num("$12.2M", 150, D["acc"], "flex:none")
-            + p(f'per piece removed, by our estimate.<br>Today it costs <b style="color:{PINK}">$40–93M</b>.', 30),
+            + p(f'per piece removed, by our estimate.<br>Today it costs <b>$40–93M</b>.', 30),
             "gap:34px;align-items:flex-end")),
         "flex:1"),
     "gap:110px;align-items:center")
@@ -266,7 +266,7 @@ S["crashes"] = section("crashes", D,
                     "to pick up one by one.",
                     f'font-size:132px;color:transparent;-webkit-text-stroke:2px {D["mut"]}')
             + _funnel("~500", "big dead satellites and old rockets, each as heavy as a car or a bus. When one is hit, "
-                      "it shatters: a single crash in 2009 made about 2,200 new pieces.", f'font-size:132px;color:{PINK}')
+                      "it shatters: a single crash in 2009 made about 2,200 new pieces.", f'font-size:132px;color:{D["fg"]}')
             + _funnel("50", "are the most dangerous. Removing just these 50 would cut the risk of new crashes "
                       "<b>about in half</b>.", f'font-size:190px;color:{D["acc"]}'),
             "width:1030px;flex:none")
@@ -303,7 +303,7 @@ def _rule_item(n, text):
 
 
 S["cost-today"] = section("cost-today", L,
-    h('Cleaning up costs<br><span style="background:linear-gradient(0deg, #FF9CC4 0 46%, rgba(0,0,0,0) 46%)">'
+    h('Cleaning up costs<br><span style="background:linear-gradient(0deg, ' + YELLOW + ' 0 46%, rgba(0,0,0,0) 46%)">'
       "$40–93 million</span> per piece.", 88)
     + p("Today every cleanup is a one-off mission that removes just one or two pieces. "
         "That's like hiring a whole garbage truck for every trash bag.", 32, L["mut"], "width:1240px;margin-top:22px")
@@ -419,7 +419,7 @@ _ledger = (
     + _line("One whole trip", "$122.2M", True).replace("border-top:1px solid", "border-top:0px solid")
     + _line("Shared by the pieces it removes", "÷ 10")
     + f'<div style="border-top:3px solid {D["fg"]};padding-top:44px">'
-    + num("$12.2M", 200, D["acc"]) + p(f'per piece. Today: <span style="color:{PINK}">$40–93M</span>.', 27, D["mut"], "margin-top:12px")
+    + num("$12.2M", 200, D["acc"]) + p("per piece. Today: $40–93M.", 27, D["mut"], "margin-top:12px")
     + "</div></div>")
 
 
@@ -435,8 +435,8 @@ S["one-trip"] = section("one-trip", D,
     f'text-transform:uppercase">'
     f'One trip.<br><span style="color:{D["acc"]}">Ten pickups.</span></h2>'
     + col(
-        row(col(p("Today", 24, PINK, "font-weight:600") + p("One whole mission for each piece", 30), "width:470px;flex:none")
-            + _stops(1, PINK), f'align-items:center;padding:26px 0;border-top:1px solid {D["rule"]}')
+        row(col(p("Today", 24, D["mut"], "font-weight:600") + p("One whole mission for each piece", 30), "width:470px;flex:none")
+            + _stops(1, D["mut"]), f'align-items:center;padding:26px 0;border-top:1px solid {D["rule"]}')
         + row(col(p("Orbital Curbside", 24, D["acc"], "font-weight:600") + p("One truck, one route, ten stops", 30),
                   "width:470px;flex:none") + _stops(10, D["acc"]),
               f'align-items:center;padding:26px 0;border-top:1px solid {D["rule"]};'
@@ -560,33 +560,39 @@ def _scatter():
     return f'<div style="font-family:{SANS}">' + "".join(o) + "</div>"
 
 
-def _check(n, text):
-    return row(num(n, 60, D["mut"], "width:56px;flex:none") + p(text, 30, extra="flex:1"),
-               f'align-items:baseline;padding:18px 0;border-top:1px solid {D["rule"]}')
+def _check(label, text):
+    return row(p(label, 24, D["acc"], "width:190px;flex:none;font-weight:700;padding-top:5px") + p(text, 31, extra="flex:1"),
+               f'padding:20px 0;border-top:1px solid {D["rule"]}')
 
 
-S["proof"] = section("proof", D, row(
-    col(h("We checked our math against NASA.", 84)
-        + col(_check("1", "A NASA lab planned a junk-cleanup trip with 113 moves, and published how big a push "
-                     "each move needs.")
-              + _check("2", "We worked out the push for the same 113 moves with our own math."),
-              "margin-top:34px")
-        + row(num("2.2%", 190, D["acc"], "flex:none")
-              + p("<b>Our total was only 2.2% different from NASA's.</b><br>That's like being $2 off on a "
-                  "$100 bill.", 30),
-              f'gap:36px;align-items:center;padding-top:30px;border-top:3px solid {D["fg"]}'),
-        "width:900px;flex:none")
-    + col(_scatter()
-          + p("Each dot is one of the 113 moves. A dot on the line means our answer matched NASA's.", 24,
-              D["mut"], "margin-top:14px;width:720px"),
-          "flex:none"),
-    "gap:76px;align-items:center")
-    + note("on the line =<br>same answer", 1500, 590, -5, 44, width=300)
-    + arrow((1520, 586), (1470, 540), (1478, 480))
+def _match(label, sub, value, width, color):
+    return col(row(p(label, 30, extra="font-weight:700") + p(sub, 24, D["mut"]), "gap:16px;align-items:baseline")
+               + row(f'<div style="width:{width}px;height:64px;background:{color};flex:none"></div>'
+                     + num(value, 76, color, "margin-left:22px"), "align-items:center;margin-top:10px"),
+               "padding:16px 0")
+
+
+S["proof"] = section("proof", D,
+    h("Is our fuel math right? We tested it against NASA.", 80)
+    + row(
+        col(_check("Why it matters", "Fuel decides how heavy the truck is and what a trip costs. "
+                   "If our fuel math is wrong, our price is wrong.")
+            + _check("The test", "NASA already planned a cleanup trip like ours: 113 hops from one piece "
+                     "of junk to the next. They published how big an engine push every hop needs.")
+            + _check("What we did", "We worked out the same 113 hops with our own math, then compared totals."),
+            "width:920px;flex:none")
+        + col(p("Total engine push for all 113 hops", 26, D["mut"], "padding-bottom:6px")
+              + _match("NASA's answer", "the known right answer", "100%", 620, D["mut"])
+              + _match("Our answer", "same hops, our math", "98%", 606, D["acc"])
+              + p("<b>We are 2.2% apart.</b> That's like being $2 off on a $100 bill. "
+                  "To be safe, our truck still carries 10% spare fuel.", 30,
+                  extra=f'margin-top:14px;padding-top:22px;border-top:3px solid {D["fg"]}'),
+              "flex:1"),
+        "gap:80px;margin-top:44px;align-items:flex-start")
     + foot(D, 14, "V · Solution",
-           "NASA lab: Jet Propulsion Laboratory, winner of ESA's 2017 GTOC9 contest (Petropoulos et al., 2018) · "
-           "Totals: ours 24.6 km/s, JPL 25.1 km/s"),
-    extra="justify-content:center")
+           "NASA's Jet Propulsion Laboratory won ESA's 2017 route-planning contest (GTOC9) and published every hop "
+           "(Petropoulos et al., 2018) · Totals: ours 24.6 km/s, NASA's 25.1 km/s"),
+    pad="84px 112px 120px")
 
 # 15 ─ one trip, day by day ───────────────────────────────────────────────────
 ROCKETS = {"IRS-P2 R/B": "PSLV", "PSLV R/B": "PSLV", "THOR AGENA D R/B": "Thor Agena", "DELTA 1 R/B": "Delta",
