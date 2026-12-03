@@ -1129,7 +1129,7 @@ function cineFrame(tc) {
     } else push = f < 0.44 ? f / 0.44 : (f - 0.8) / 0.2;
   } else if (c.key === 'deorbit') {
     if (f <= 0.62) { cineCaption('7', 'Back off. Fire the kit.', 'A burn of under a minute sends the old rocket down'); push = f / 0.62; }
-    else { shot = 'reentry'; cineCaption('8', 'It burns up', 'Weeks later, over the open ocean'); push = (f - 0.62) / 0.38; }
+    else { shot = 'reentry'; cineCaption('8', 'It burns up', 'Weeks to months later, in the atmosphere'); push = (f - 0.62) / 0.38; }
   } else {
     // drive on: the other nine rings light up one by one, with a counter
     const n = clamp(1 + Math.floor(seg(f, 0.12, 0.8) * (stops - 1) + 1e-6), 1, stops);

@@ -8,7 +8,7 @@ HOOK (about 40 seconds; say it before anything else, slowly):
 
 When two of them crash, they shatter into thousands more. And the satellites we use every day, for maps, weather and the internet, have to fly through it.
 
-Today, cleaning up just one piece of junk costs forty to ninety million dollars. We're building a cheaper way: a garbage truck for space. That's Orbital Curbside."
+Today, cleaning up just one piece of junk costs forty to ninety-three million dollars. We're building a cheaper way: a garbage truck for space. That's Orbital Curbside."
 
 [Pause, then advance. Look at the judge on "garbage truck for space".]
 
@@ -58,7 +58,7 @@ The real danger is about five hundred big old rockets and satellites, mostly one
 
 Experts have ranked the fifty worst. Removing just those would cut the risk of junk-making crashes about in half.
 
-And NASA's models say removing about five big objects a year could keep low orbit from getting worse. One of our reusable trucks does about eight a year."
+And NASA's models say removing about five big objects a year could keep low orbit from getting worse. One of our trucks could do about seven a year."
 
 Q&A backup: Sources: ESA (more than half of tracked objects are fragments from 500+ breakups); McKnight, IAA memo (about 480 massive derelicts in LEO, about 810 tonnes); McKnight, Top 50 update presented at IAC 2025 (removing all 50 roughly halves debris-generating potential; the top 10 about 30%; reported by Ars Technica); Liou & Johnson, NASA (2009) and Liou (2011) (about 5 a year; NASA calls it a notional planning benchmark). About 8 a year = about 50 removals over about 6 years for one reused truck, our model. Also: the ISS has moved out of the way of junk 41 times since 1999 (NASA ODQN 29(3)). Honest limit: 34 of the 2025 top 50 are Russian/Soviet and 10 Chinese; about 30 are SL-16 and SL-8 stages. Our truck fits the 1.4-tonne SL-8s (a later route, with Russia's consent). The 9-tonne SL-16s need about 870 kg kits each, too heavy for a 10-stop truck, so they need a bigger tug or a partner.
 
@@ -90,7 +90,7 @@ Q&A backup: Why agencies first? They have budgets now. Companies own their satel
 
 Why these ten? First, they are easy to reach. They circle Earth right where cheap, shared SpaceX launches already go, so our truck makes its first pickup just eighty days after launch.
 
-Second, their owners want them gone. Under space law, every object still belongs to the country that launched it. These belong to countries whose space agencies already pay for cleanup.
+Second, their owners want them gone. Under space law, every object still belongs to the country that launched it. These belong to three countries that have all promised to cut space junk, and the US and Europe already pay for removals. Nobody has signed with us yet; they are who we go to first.
 
 Third, they lead to a bigger job: a hundred forty-two Soviet-era rockets, the same type that shows up on experts' list of the fifty most dangerous objects. But Russia must agree, and getting there takes a year of thrusting, so those cost about thirteen million each."
 
@@ -150,11 +150,11 @@ Why does it matter? Fuel decides how heavy the truck is and what a trip costs. I
 
 The test: in 2017 a NASA lab planned a cleanup trip like ours, a hundred and thirteen hops from one piece of junk to the next, and published how much engine push every hop needs.
 
-I worked out the same hundred and thirteen hops with my own math. NASA's total is the hundred percent bar. Mine came to ninety-eight. We're two point two percent apart, like being two dollars off on a hundred-dollar bill. And to be safe, the truck still carries ten percent spare fuel."
+I worked out the same hundred and thirteen hops with my own math. NASA won that contest, so its total is the hundred percent bar. Mine came to ninety-eight. We're two point two percent apart, like being two dollars off on a hundred-dollar bill. And to be safe, the truck still carries ten percent spare fuel."
 
 Q&A backup:
 - What exactly did you compare? The total speed change (engineers call it delta-v) for all 113 hops: ours 24.6 km/s, NASA's 25.1 km/s. Speed change is what sets how much fuel you burn.
-- Yours is lower. Isn't that risky? Yes, my math is about 2% optimistic, which is why every plan carries 10% spare fuel, five times the gap.
+- Yours is lower. Isn't that risky? Yes, my math is about 2% optimistic, which is why every plan carries 10% spare fuel, more than four times the gap.
 - Was it NASA's real mission? No. It was a planning contest (GTOC9, run by the European Space Agency) with made-up junk. NASA's Jet Propulsion Laboratory won it and published every hop, so it is the best public answer key.
 - Does this prove the price? No. It proves the fuel math. The biggest unknown in the price is what the truck costs to build (slide 16).
 - Any other check? Yes: my orbit predictions match SGP4, the standard tool for tracking real satellites, within 0.06° on one route and 0.30° on our first route.
@@ -179,7 +179,7 @@ Q&A backup:
 
 [Next: 7 Fire the kit] "The truck backs off and the kit fires."
 
-[Next: 8 It burns up] "Weeks later the old rocket burns up over the ocean."
+[Next: 8 It burns up] "Weeks to months later the old rocket falls and burns up."
 
 [Next: 9 Drive on] "And the truck drives on: it parks, lets Earth line up the next orbit, and hops over."
 
@@ -209,9 +209,9 @@ Grabbing it: catching a slowly spinning old rocket is the hardest part. So we te
 
 Cost: our prices are estimates, so I'm checking them with people who build spacecraft.
 
-Permission: every piece of junk still belongs to a country, so we start with countries that already pay for cleanup: India, France and the US.
+Permission: every piece of junk still belongs to a country, so we start with countries that have promised to cut space junk: India, France and the US.
 
-Falling pieces: big pieces are steered to come down over the open ocean, away from people.
+Falling pieces: the kit lowers the old rocket until the air drags it down and it burns up. Extra-heavy pieces get a bigger kit that steers them down over open ocean.
 
 The plan: talk to customers and experts this year, sign a partner, fly a small test trip, then our first ten-pickup truck from 2029."
 
