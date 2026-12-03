@@ -833,7 +833,9 @@ _bib_r = [
     "Edelbaum, T. N. (1961). Propulsion requirements for controllable satellites. <i>ARS Journal</i>, 31(8).",
     "Busek Co. BHT-1500 Hall thruster datasheet (accessed Oct 2026).",
     "Earth imagery: NASA Visible Earth / Earth Observatory (Blue Marble, Black Marble, clouds). "
-    "Renders: our own. Cover painting: made with an AI image generator (ChatGPT).",
+    "Renders: our own.",
+    "Cover image: AI-generated. “Worker reaching toward Earth from a jungle at night.” ChatGPT, OpenAI, 3 Dec. 2026. "
+    "Title and labels added by the author.",
 ]
 
 
