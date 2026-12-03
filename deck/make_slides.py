@@ -204,7 +204,7 @@ S["overview"] = section("overview", D, row(
             "gap:34px;align-items:flex-end")),
         "flex:1"),
     "gap:110px;align-items:center")
-    + foot(D, 4, "I · Overview", "Price is our model's estimate (base assumptions, appendix)"),
+    + foot(D, 4, "I · Overview", "The price is our own estimate. The assumptions behind it are in the appendix."),
     extra="justify-content:center")
 
 # 5 ─ junk ────────────────────────────────────────────────────────────────────
@@ -303,12 +303,12 @@ S["cost-today"] = section("cost-today", L,
             + _cost("Europe (ESA), 2020", "1", "€86M")
             + _cost("Japan (JAXA), 2024", "1", "≈$82M")
             + _cost("UK Space Agency, Oct 2026", "2", "≈$80M")
-            + _cost("US Space Development Agency, 2026", "1 + options", "$52.5M")
+            + _cost("US Space Development Agency, 2026", "1 or more", "$52.5M")
             + "</table>", "width:900px;flex:none")
         + col(p("And the rules just got stricter", 30, extra="font-weight:700;padding-bottom:16px")
               + _rule_item("5 years", "New US rule: dead satellites must come down within 5 years.")
               + _rule_item("1 in 10", "The rule accepts that up to 1 in 10 satellites will fail to come down. Those need a pickup.")
-              + _rule_item("$1.1–1.6B", "What analysts say the space-cleanup market was worth in 2025."),
+              + _rule_item("$1.1–1.6B", "The size of the space-cleanup market in 2025, by analysts' estimates."),
               "flex:1"),
         "gap:110px;margin-top:54px;align-items:flex-start")
     + note("one or two pieces each!", 290, 900, -3, 46, L["acc"], 420, "right")
@@ -336,11 +336,11 @@ S["who-pays"] = section("who-pays", L,
     + row(
         _seg("1", "Space agencies", "ESA · Japan · UK · US",
              "Their old rockets are up there, and they already pay for cleanup.",
-             "Contracts, paid at milestones.", True)
+             "Contracts, paid in steps as the work gets done.", True)
         + _seg("2", "Satellite companies", "Iridium · OneWeb · Planet",
                "Must bring dead satellites down within 5 years. Some will fail.",
                "A fixed fee per satellite removed.")
-        + _seg("3", "Insurers", "Space underwriters",
+        + _seg("3", "Insurers", "Companies that insure satellites",
                "They pay out when satellites are lost or hit.",
                "Removal included in insurance policies, once it's proven to work."),
         "margin-top:64px")
@@ -401,13 +401,13 @@ def _line(a, b, bold=False):
 
 _ledger = (
     f'<div style="{ABS};left:1240px;top:104px;width:568px;display:flex;flex-direction:column">'
-    + p("Where the price comes from", 30, extra="font-weight:700;padding-bottom:14px")
-    + _line("Truck hardware", "$80.0M") + _line("10 rocket kits", "$15.0M")
-    + _line("Launch, 1,650 kg", "$12.5M") + _line("Fuel, 198 kg of xenon gas", "$0.6M")
-    + _line("Operations, 490 days", "$6.7M") + _line("Insurance", "$7.4M")
+    + p("How we get the price", 30, extra="font-weight:700;padding-bottom:14px")
+    + _line("Building the truck", "$80.0M") + _line("10 small rocket kits", "$15.0M")
+    + _line("The rocket ride to space", "$12.5M") + _line("Fuel", "$0.6M")
+    + _line("Running the trip for 16 months", "$6.7M") + _line("Insurance", "$7.4M")
     + f'<div style="border-top:3px solid {D["fg"]}"></div>'
-    + _line("Whole trip", "$122.2M", True).replace("border-top:1px solid", "border-top:0px solid")
-    + _line("Pieces removed", "10")
+    + _line("One whole trip", "$122.2M", True).replace("border-top:1px solid", "border-top:0px solid")
+    + _line("Shared by the pieces it removes", "÷ 10")
     + f'<div style="border-top:3px solid {D["fg"]};padding-top:44px">'
     + num("$12.2M", 200, D["acc"]) + p(f'per piece. Today: <span style="color:{PINK}">$40–93M</span>.', 27, D["mut"], "margin-top:12px")
     + "</div></div>")
@@ -436,7 +436,7 @@ S["one-trip"] = section("one-trip", D,
         "width:960px;margin-top:60px")
     + _ledger
     + foot(D, 10, "IV · Unique Value Proposition",
-           "Our figure: model estimate with launch included, base assumptions (appendix) · Today's prices: slide 7"),
+           "Our own estimate, with the rocket ride included. The assumptions are in the appendix · Today's prices: slide 7"),
     pad="92px 112px 120px")
 
 # 11 ─ secret ─────────────────────────────────────────────────────────────────
@@ -452,18 +452,20 @@ S["secret"] = section("secret", D, full(
     "bg_lanes.jpg", "Earth from space with several tilted orbit rings around it",
     "linear-gradient(90deg, rgba(0,0,0,0.96) 0%, rgba(0,0,0,0.9) 40%, rgba(0,0,0,0) 62%)")
     + col(
-        h("We don't chase the junk. We let Earth bring it to us.", 76)
-        + p("<b>Every orbit slowly turns around Earth</b>, like the hand of a clock, and lower orbits turn "
-            "faster. (Earth's bulge at the equator causes this.)", 28, extra="margin-top:34px")
-        + p("<b>So the truck parks a little higher or lower</b> than the next piece of junk and waits until "
-            "their orbits line up, like clock hands meeting. Then it hops across.", 28, extra="margin-top:18px")
-        + col(_fuel("Using the engines", "1,094 kg", 720, D["fg"]) + _fuel("Waiting a year", "19 kg", 13, D["acc"]),
-              f'margin-top:34px;padding-top:14px;border-top:1px solid {D["rule"]}'),
+        h("We don't chase the junk. We wait for it to line up.", 76)
+        + p("Every piece of junk circles Earth on its own path, called an <b>orbit</b>. These paths slowly "
+            "drift around Earth by themselves, like clock hands moving at different speeds.", 28,
+            extra="margin-top:30px")
+        + p("<b>So the truck doesn't burn fuel chasing the next piece.</b> It waits until the two paths line "
+            "up, like clock hands meeting, and then makes a short hop.", 28, extra="margin-top:16px")
+        + p("Fuel to get from one piece of junk to the next:", 24, D["mut"], "margin-top:26px")
+        + col(_fuel("Chasing it", "1,094 kg", 720, D["fg"]) + _fuel("Waiting a year", "19 kg", 13, D["acc"]),
+              f'margin-top:10px;padding-top:6px;border-top:1px solid {D["rule"]}'),
         "width:730px")
     + note("about 58× less fuel", 300, 880, -3, 50, width=420)
     + arrow((292, 912), (210, 930), (146, 908))
     + foot(D, 11, "IV · Unique Value Proposition",
-           "Fuel to move between two orbits that are 19° apart, our estimate · The effect: J2 nodal precession (Vallado, 2013)"),
+           "Our estimate for two orbits 19° apart · Why orbits drift: Earth is slightly wider at the equator (Vallado, 2013)"),
     pad="84px 112px 120px")
 
 # 12 ─ how it works ───────────────────────────────────────────────────────────
@@ -520,7 +522,7 @@ S["truck"] = section("truck", D, full(
               + _seg_bar(12, "#4A4C50", "Fuel · 198 kg"), "gap:4px;margin-top:14px;width:780px"),
         "width:640px")
     + foot(D, 13, "V · Solution",
-           "Concept sized from our model (first route). Not a flight design. Thruster class: Busek BHT-1500."),
+           "A concept sized by our own math for the first route, not a final design. Engine type: Busek BHT-1500."),
     pad="76px 112px 120px")
 
 # 14 ─ proof ──────────────────────────────────────────────────────────────────
@@ -555,12 +557,13 @@ def _check(n, text):
 
 S["proof"] = section("proof", D, row(
     col(h("We checked our math against NASA.", 84)
-        + col(_check("1", "A NASA lab planned a junk-cleanup trip like ours and published how much effort "
-                     "each of its 113 moves took.")
-              + _check("2", "We worked out the same 113 moves with our own math."), "margin-top:34px")
+        + col(_check("1", "A NASA lab planned a junk-cleanup trip with 113 moves, and published how big a push "
+                     "each move needs.")
+              + _check("2", "We worked out the push for the same 113 moves with our own math."),
+              "margin-top:34px")
         + row(num("2.2%", 190, D["acc"], "flex:none")
-              + p("<b>Our total came within 2.2% of NASA's.</b><br>That is why we trust the fuel numbers "
-                  "in this deck.", 30),
+              + p("<b>Our total was only 2.2% different from NASA's.</b><br>That's like being $2 off on a "
+                  "$100 bill.", 30),
               f'gap:36px;align-items:center;padding-top:30px;border-top:3px solid {D["fg"]}'),
         "width:900px;flex:none")
     + col(_scatter()
@@ -670,20 +673,23 @@ S["economics"] = section("economics", D,
     f'text-transform:uppercase">'
     f'More pickups per trip,<br><span style="color:{D["acc"]}">lower price per piece.</span></h2>'
     + col(
-        _bar("Today's missions", "real contracts, 1–2 pieces each", "$40–93M", 40, 93, _hatch, PINK)
-        + _bar("Our truck, 1 pickup", "a check on our math: it matches today's prices", "$97M", 0, 97,
+        p("What it costs to remove one piece of junk", 26, D["mut"], "padding-bottom:14px")
+        + _bar("Today's missions", "real contracts that remove 1 or 2 pieces", "$40–93M", 40, 93, _hatch, PINK)
+        + _bar("Our truck, 1 pickup", "about the same as today, so our numbers are realistic", "$97M", 0, 97,
                "background:#55575C", D["mut"])
-        + _bar("Our truck, 10 pickups", "our first route", "$12.2M", 0, 12.2, f'background:{D["acc"]}', D["acc"])
-        + _bar("Reused truck", "refilled with new kits: about 50 pickups in 6 years", "$5.2M", 0, 5.2,
+        + _bar("Our truck, 10 pickups", "the same trip, with the cost shared by 10", "$12.2M", 0, 12.2,
+               f'background:{D["acc"]}', D["acc"])
+        + _bar("Our truck, used again", "we send up new kits: about 50 pickups in 6 years", "$5.2M", 0, 5.2,
                f'background:{D["acc"]}', D["acc"]),
-        f'margin-top:44px;border-bottom:1px solid {D["rule"]}')
-    + p("Cost per piece removed, launch included. We ran 20,000 what-if cases, and 8 in 10 came out between "
-        "$11.2M and $15.4M. <b>Biggest unknown:</b> what the truck itself costs ($50–115M).", 27,
-        extra="margin-top:28px;width:1500px")
-    + note("same truck, 8× cheaper per piece", 1010, 566, -3, 48, width=600)
-    + arrow((1000, 600), (900, 610), (850, 590))
+        f'margin-top:30px;border-bottom:1px solid {D["rule"]}')
+    + p("<b>Why it gets cheaper:</b> the truck is the expensive part, and ten pickups share one truck. "
+        "We tested 20,000 what-if cases, and 8 out of 10 landed between $11.2M and $15.4M. "
+        "<b>Biggest unknown:</b> what the truck costs to build ($50–115M).", 27,
+        extra="margin-top:24px;width:1560px")
+    + note("8× cheaper per piece", 1490, 590, -3, 48, width=320)
+    + arrow((1480, 624), (1445, 630), (1415, 612))
     + foot(D, 16, "V · Solution",
-           "Our model; inputs from NASA OTPS (2023), SpaceX rideshare prices, Busek · assumptions in appendix"),
+           "Our own estimate, using prices from NASA (2023), SpaceX and Busek. The assumptions are in the appendix."),
     pad="84px 112px 120px")
 
 # 17 ─ risks and roadmap ──────────────────────────────────────────────────────
@@ -712,7 +718,7 @@ S["risks-roadmap"] = section("risks-roadmap", L,
         + _risk("Falling pieces", "Big pieces are steered to come down over the open ocean, away from people."),
         "margin-top:36px")
     + row(_when("2026–27", "Talk to customers and experts; improve our estimates", True)
-          + _when("2027–28", "Sign a partner for the arm and spacecraft")
+          + _when("2027–28", "Sign a partner to build the arm and spacecraft")
           + _when("2028–29", "Small test trip: 2–3 pickups")
           + _when("2029+", "First 10-pickup truck"),
           f'margin-top:96px;border-top:3px solid {L["fg"]}')
@@ -737,9 +743,10 @@ S["conclusion"] = section("conclusion", D, full(
         col(_take("1", "Space junk is dead satellites and old rockets. Removing just the worst 50 cuts the "
                   "danger about in half.")
             + _take("2", "Cleanup costs $40–93M per piece today. Our route: about $12M, launch included.")
-            + _take("3", "Earth lines up the orbits for free, and our math is checked against NASA JPL's.")
+            + _take("3", "We wait for orbits to line up instead of burning fuel, and our math is checked "
+                    "against NASA's.")
             + col(p("The ask", 26, D["acc"], "font-weight:700")
-                  + p("<b>[$__] in pre-seed funding for 12 months:</b> finish customer interviews, design the "
+                  + p("<b>[$__] in early funding for 12 months:</b> finish customer interviews, design the "
                       "rocket kit, and sign a test-trip partner.", 36, extra="line-height:1.28;margin-top:6px"),
                   f'margin-top:10px;padding-top:24px;border-top:3px solid {D["fg"]}'),
             "width:1400px;flex:none")
@@ -830,30 +837,30 @@ def _tor(label, lo, hi):
 S["appendix"] = section("appendix", L,
     h("Assumptions behind the numbers", 64)
     + row(
-        col(f'<table style="width:100%;border-collapse:collapse"><tr><th style="{_AH}">Input</th>'
-            f'<th style="{_AH}">Low · base · high</th><th style="{_AH}">Source</th></tr>'
-            + _in("Truck hardware", "$50 · 80 · 115M", "NASA OTPS (2023); base = assumption")
-            + _in("Rocket kit, each", "$0.5 · 1.5 · 3.0M", "Assumption: no public price")
-            + _in("Launch", "$7.0 · 7.5 · 15k/kg", "SpaceX rideshare to 550 km; truck climbs")
-            + _in("Xenon", "$2.8 · 2.8 · 12k/kg", "Market reports (2024–26)")
-            + _in("Operations", "$3 · 5 · 10M/yr", "Assumption")
-            + _in("Insurance", "5 · 8 · 12%", "Assumption, of hardware + launch")
-            + _in("Fuel margin", "10 · 10 · 25%", "Our JPL and SGP4 checks")
-            + _in("Truck", "600 kg dry; Hall thrusters, Isp 1,710 s; 10 days per stop")
-            + _in("Kits", "Solid motor, Isp 285 s; lowers orbit to 250 km; ≈85 kg each (first route)")
+        col(f'<table style="width:100%;border-collapse:collapse"><tr><th style="{_AH}">What it costs</th>'
+            f'<th style="{_AH}">Low · our guess · high</th><th style="{_AH}">Source</th></tr>'
+            + _in("Building the truck", "$50 · 80 · 115M", "NASA study (2023); middle value is our assumption")
+            + _in("Each rocket kit", "$0.5 · 1.5 · 3.0M", "Our assumption: no public price exists")
+            + _in("Rocket ride", "$7.0 · 7.5 · 15k per kg", "SpaceX shared launch; the truck climbs the rest")
+            + _in("Fuel (xenon gas)", "$2.8 · 2.8 · 12k per kg", "Market reports (2024–26)")
+            + _in("Running the trip", "$3 · 5 · 10M a year", "Our assumption")
+            + _in("Insurance", "5 · 8 · 12%", "Our assumption, as a share of truck + launch")
+            + _in("Spare fuel", "10 · 10 · 25%", "Sized from our checks against NASA")
+            + _in("The truck", "600 kg empty; electric (Hall) engines; 10 days at each stop")
+            + _in("The kits", "Solid rocket motor, about 85 kg each; lowers the junk to 250 km so the air drags it down")
             + "</table>", "width:900px;flex:none")
-        + col(p("What moves the price most", 34, extra="font-weight:700;letter-spacing:-0.6px")
-              + p("Cost per piece if one input goes from low to high, others at base ($12.2M, the black line):",
+        + col(p("What changes the price most", 34, extra="font-weight:700;letter-spacing:-0.6px")
+              + p("Price per piece if one cost goes from its low to its high value and the rest stay the same. The black line is our $12.2M.",
                   23, L["mut"], "margin:6px 0 16px")
-              + _tor("Truck hardware", 9.0, 16.0) + _tor("Kit price", 11.2, 13.7)
-              + _tor("Launch price", 12.1, 13.6) + _tor("Operations", 12.0, 12.9)
-              + _tor("Insurance", 11.9, 12.6) + _tor("Xenon price", 12.2, 12.4)
+              + _tor("Truck cost", 9.0, 16.0) + _tor("Kit price", 11.2, 13.7)
+              + _tor("Rocket ride", 12.1, 13.6) + _tor("Running it", 12.0, 12.9)
+              + _tor("Insurance", 11.9, 12.6) + _tor("Fuel price", 12.2, 12.4)
               + p("<b>Truck cost matters most.</b> Fuel barely matters.", 27,
                   extra=f'margin-top:20px;padding-top:18px;border-top:1px solid {L["rule"]}'),
               "flex:1"),
         f'gap:60px;margin-top:30px;padding-top:28px;border-top:2px solid {L["fg"]};align-items:flex-start')
     + foot(L, 20, "VIII · Appendix",
-           "Base case: first route, 10 pickups, 490 days from launch, launch included. Sources in paper."),
+           "These numbers are for our first route: 10 pickups in 490 days, rocket ride included. Full sources are in the paper."),
     pad="70px 112px 110px")
 
 
