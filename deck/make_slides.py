@@ -189,8 +189,8 @@ S["cover"] = section("cover", D, full(
     + f'<p style="{ABS};right:88px;top:92px;width:700px;text-align:right;font-size:34px;font-weight:700;'
       f'line-height:1.15;text-shadow:0 0 12px #000">Brandon Graff<br><span style="font-weight:500;font-size:26px">'
       f'Winter Park High School</span></p>'
-    + f'<p style="{ABS};left:94px;top:470px;width:520px;font-size:32px;font-weight:600;font-style:italic;'
-      f'line-height:1.25;color:{YELLOW}">Every dot is a real object in orbit.<br>Two out of three are trash.</p>'
+    + note("every dot is a real object.<br>two out of three are trash.", 150, 400, -4, 50, width=460)
+    + arrow((420, 490), (520, 520), (590, 600))
     + f'<h1 style="{ABS};left:88px;bottom:230px;width:1700px;font-family:{SANS};font-size:170px;font-weight:700;'
       f'font-style:italic;line-height:1;letter-spacing:-2px;text-transform:uppercase;white-space:nowrap;'
       f'text-shadow:0 4px 30px #000">Orbital Curbside</h1>'
