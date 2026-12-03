@@ -549,10 +549,10 @@ S["how-it-works"] = section("how-it-works", D,
              "Climb to the trash", "Electric engines push it higher for 80 days, up to the first old rocket.",
              tag(30, 22, "the truck's path"))
         + _how("4", "journey_driveon.jpg", "Earth with rings showing the paths of the ten old rockets",
-               "Pick up, then move on", "After each pickup it waits for the next piece to line up, then hops over.",
+               "Move to the next piece", "It waits for the next piece of trash to line up, then hops over. Ten stops in all.",
                tag(28, 20, "paths of the 10 old rockets")),
         "gap:36px;margin-top:26px")
-    + foot(D, 12, "V · Solution", "Pictures from our own 3D model. The pickup itself is shown on slide 4."),
+    + foot(D, 12, "V · Solution", "Pictures from our own 3D model."),
     pad="76px 112px 120px")
 
 # 13 ─ truck ──────────────────────────────────────────────────────────────────
