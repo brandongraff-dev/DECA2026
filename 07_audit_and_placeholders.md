@@ -73,7 +73,7 @@ These are my estimates of where the **materials** sit today, not a prediction of
 | School address | 2 Title | filled: 2100 Summerfield Road, Winter Park, FL 32792. **Check it** |
 | `[City, State ZIP]` | 2 Title | |
 | `[Presentation date]` | 2 Title | competition date (TBD) |
-| Headshot | 2 Title | filled from zevron.ai (`deck/assets/founder.jpg`, 360 px; swap in a larger photo if you have one) |
+| Headshot | 2 Title | filled with the photo you supplied (`deck/assets/founder.jpg`) |
 | Pre-seed ask | 18 Conclusion (slide text **and** script) | set to a draft $750,000 ($400K kit, $200K test-trip plan, $150K customers and permissions); confirm with your advisor |
 
 ### Paper and one-pager
