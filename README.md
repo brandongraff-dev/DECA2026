@@ -30,7 +30,7 @@ Credits and licenses: `ATTRIBUTION.md`.
 | `research/` | Sourced inputs, verified expert and industry contacts, outreach tracker |
 | `model/` | 3D concept truck + journey (three.js, offline). Sized from `model/data/truck.json` (`engine/scripts/export_model.py`). Earth from NASA imagery (`model/earth.js`) |
 | `video/` | `OrbitalCurbside_pitch.mp4`, the 40-second clip of one trip in ten steps that the deck plays step by step (`record_pitch.py` renders it from `model/index.html#cine`; `.json` holds the step times; the `.gif` is a short loop of the pickup for PowerPoint or Google Slides). `OrbitalCurbside_demo.mp4` is the older 2½-minute walk-through of the demo (`record_video.py`); it predates the truck's yellow livery |
-| `model/cover_art.html` | The cover illustration, painted in code (Earth over a garden at dusk, ringed by junk); `python model/capture_cover.py` renders it |
+| `model/cover_art.html` | The cover illustration, painted in code (Earth over a dark jungle at night, ringed by junk); `python model/capture_cover.py` renders it |
 | `model/backgrounds.html` | Renders the deck's Earth background plates (horizon, night, globe, debris swarm, orbit rings); `python model/capture_backgrounds.py` writes them to `figures/backgrounds/`. `python model/capture_clean.py` writes clean model renders to `figures/model_clean/` |
 
 ## Re-run everything

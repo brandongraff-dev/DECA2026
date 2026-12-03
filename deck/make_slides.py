@@ -136,7 +136,7 @@ def _corner(pos, text, align="left"):
 
 # One huge lowercase name across a painted illustration (model/cover_art.html), with small labels in the corners.
 S["cover"] = section("cover", D, full(
-    "bg_cover.jpg", "Illustration: Earth rising over a tropical garden at dusk, circled by a thin ring of glinting space junk",
+    "bg_cover.jpg", "Illustration: Earth glowing over a dark jungle at night, circled by thin gold rings of space junk",
     "linear-gradient(180deg, rgba(0,0,0,0.28) 0%, rgba(0,0,0,0.0) 22%, rgba(0,0,0,0.0) 78%, rgba(0,0,0,0.3) 100%)")
     + f'<h1 style="font-family:{SANS};font-size:232px;font-weight:500;line-height:1;letter-spacing:-7px;'
       f'text-align:center;white-space:nowrap;text-shadow:0 4px 40px rgba(0,0,0,0.45)">orbital curbside</h1>'
