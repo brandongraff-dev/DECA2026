@@ -160,7 +160,7 @@ def _corner(pos, text, align="left"):
 
 # One huge lowercase name across the cover painting (deck/assets/bg_cover.jpg), with small labels in the corners.
 S["cover"] = section("cover", D, full(
-    baked("cover", "bg_cover.jpg", y=[(0, 0.3), (0.16, 0), (0.8, 0), (1, 0.45)]),
+    baked("cover", "bg_cover.jpg", y=[(0, 0.35), (0.12, 0.12), (0.42, 0.12), (0.55, 0), (0.8, 0), (1, 0.45)]),
     "Painting: a worker in a hi-vis jacket, seen from behind in a dark jungle, reaching up toward a huge glowing Earth")
     + f'<h1 style="font-family:{SANS};font-size:232px;font-weight:500;line-height:1;letter-spacing:-7px;'
       f'text-align:center;white-space:nowrap;text-shadow:0 4px 44px rgba(0,0,0,0.75), 0 0 12px rgba(0,0,0,0.35)">'
@@ -171,7 +171,7 @@ S["cover"] = section("cover", D, full(
     + _corner("left:64px;bottom:52px", "Dead satellites and old rockets,")
     + _corner("left:650px;bottom:52px", "Winter Park High School", "center")
     + _corner("right:64px;bottom:52px", "removed ten per trip.", "right"),
-    pad="0 40px 60px", extra="justify-content:center")
+    pad="150px 40px 0", extra="justify-content:flex-start")
 
 # 2 ─ title ───────────────────────────────────────────────────────────────────
 S["title"] = section("title", D,
