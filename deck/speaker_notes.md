@@ -142,7 +142,7 @@ Why does it matter? Fuel decides how heavy the truck is and what a trip costs. I
 
 The test: in 2017 a NASA lab planned a cleanup trip like ours, a hundred and thirteen hops from one piece of trash to the next, and published how much engine push every hop needs.
 
-I worked out the same hundred and thirteen hops with my own math. NASA won that contest, so its total is the hundred percent bar. Mine came to ninety-eight. We're two point two percent apart, like being two dollars off on a hundred-dollar bill. And to be safe, the truck still carries ten percent spare fuel."
+I worked out the same hundred and thirteen hops with my own math. NASA won that contest, so its total is the hundred percent bar. Mine came to ninety-eight. We're two point two percent apart. And to be safe, the truck still carries ten percent spare fuel."
 
 Q&A backup:
 - What exactly did you compare? The total speed change (engineers call it delta-v) for all 113 hops: ours 24.6 km/s, NASA's 25.1 km/s. Speed change is what sets how much fuel you burn.

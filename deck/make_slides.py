@@ -648,8 +648,7 @@ S["proof"] = section("proof", D,
         + col(p("Total engine push for all 113 hops", 26, D["mut"], "padding-bottom:6px")
               + _match("NASA's answer", "the contest winner", "100%", 620, D["mut"])
               + _match("Our answer", "same hops, our math", "98%", 606, D["acc"])
-              + p("<b>We are 2.2% apart.</b> That's like being $2 off on a $100 bill. "
-                  "To be safe, our truck still carries 10% spare fuel.", 30,
+              + p("<b>We are 2.2% apart.</b>", 34,
                   extra=f'margin-top:14px;padding-top:22px;border-top:3px solid {D["fg"]}'),
               "flex:1"),
         "gap:80px;margin-top:44px;align-items:flex-start")
