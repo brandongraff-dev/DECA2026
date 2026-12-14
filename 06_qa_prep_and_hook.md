@@ -234,3 +234,20 @@ A business teacher, an investor and an engineer read the deck cold. These are th
 - One trip: 10 pickups in 490 days (16 months). That is about **7 a year**, not 8.
 - NASA check: 24.57 against 25.14 km/s of total push, **2.2% apart**. Ours is the lower one.
 - The $1.1–1.6B market figure is for tracking **and** removal together.
+
+
+---
+
+## Mock judging, 14 Dec 2026 (Start-Up Business Plan rubric)
+
+Three judges (an investor, a business teacher with no science background, a space engineer) scored the deck three times. Averages: 74, then 79, then 80 out of 100. The points still missing all come from facts only you can add:
+
+1. **Proof a customer wants it (rubric item 3).** Every judge asked. Even one real email, call or letter from a space agency, a spacecraft company or an expert, with a name and a date, belongs on slide 9.
+2. **What the investor gets for $750,000 (item 5).** A share of the company, or a note that turns into shares later. Decide it with your advisor and put one line on slide 18.
+3. **Who pays for the truck before the first customer payment (item 5).** The slide says the customer pays in steps. Be ready to say what happens between signing and the first payment.
+4. **Who pays for India's four old rockets (item 3).** India has never bought a removal. Either say who pays, or swap them for pieces whose owners already buy cleanups.
+
+The question every judge ended on, in one form or another:
+> "Nobody has signed, nobody has caught a spinning rocket, and the truck costs $80 million. What do I own for my $750,000, and what signed document in twelve months makes someone else pay for the rest?"
+
+A straight answer: "You own [your terms]. In twelve months I aim to have a tested kit design, a spacecraft partner's test-trip plan, and one written letter of interest from an agency. If I don't have the letter, I don't ask for the next round."
