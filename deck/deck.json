@@ -5,7 +5,7 @@
     "at": "2026-10-16T15:20:00Z"
   },
   "lists": "css",
-  "title": "Orbital Curbside — DECA Innovation Plan",
+  "title": "Orbital Curbside — DECA Start-Up Business Plan",
   "order": [
     "cover",
     "title",
@@ -19,11 +19,11 @@
     "one-trip",
     "secret",
     "how-it-works",
-    "truck",
     "proof",
     "demo",
-    "economics",
     "risks-roadmap",
+    "economics",
+    "revenue",
     "conclusion",
     "bibliography",
     "appendix"
@@ -34,35 +34,39 @@
       "start": "cover"
     },
     "s1": {
-      "description": "I. Overview: the idea on one page",
+      "description": "I. Overview & Business Concept",
       "start": "overview"
     },
     "s2": {
-      "description": "II. Business Opportunity: space junk, why it matters, why it isn't fixed",
+      "description": "II. Problem & Business Opportunity",
       "start": "junk"
     },
     "s3": {
-      "description": "III. Customer Segments: who pays, and our first route",
+      "description": "III. Customer Segments & Channels",
       "start": "who-pays"
     },
     "s4": {
-      "description": "IV. Unique Value Proposition: one trip, ten pickups; letting Earth do the steering",
+      "description": "IV. Unique Value Proposition & Competitive Advantage",
       "start": "one-trip"
     },
     "s5": {
-      "description": "V. Solution: how it works, the truck, proof, demo, money, risks and roadmap",
+      "description": "V. Solution",
       "start": "how-it-works"
     },
     "s6": {
-      "description": "VI. Conclusion and the ask",
-      "start": "conclusion"
+      "description": "VI. Revenue & Key Metrics",
+      "start": "economics"
     },
     "s7": {
-      "description": "VII. Bibliography",
-      "start": "bibliography"
+      "description": "VII. Conclusion & Financial Request",
+      "start": "conclusion"
     },
     "s8": {
-      "description": "VIII. Appendix: assumptions and what moves the price",
+      "description": "VIII. Bibliography",
+      "start": "bibliography"
+    },
+    "s9": {
+      "description": "IX. Appendix",
       "start": "appendix"
     }
   },

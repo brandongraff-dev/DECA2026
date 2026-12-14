@@ -1,5 +1,8 @@
 # Step 9: DECA rubric audit and placeholder checklist
 
+> **Update, 14 Dec 2026: the entry is in Start-Up Business Plan (ESB), not Innovation Plan.** It won first place at Florida District 4 (12 Dec 2026) with 82/100: Concept 14, Problem 10, Customers & Channels 11, Value Proposition & Advantage 13, Financial Plan & Request 13, technique 4/4/4/4/5. The deck now follows the ESB outline (nine sections; guidelines: https://cdn.prod.website-files.com/635c470cc81318fc3e9c1e0e/6a3c72b99c21bd0cc6a58841_HS_ESB_Guidelines.pdf). Format rules are identical to Innovation Plan; the audit below was written for the old outline.
+> Still open: state conference date on slide 2, what an investor gets for the $750,000, an AI-use disclosure, and the signed Statement of Assurances.
+
 Audited 16 Oct 2026 against the official **DECA Guide 2026–27, Innovation Plan (EIP)** pages 74–77:
 - Pitch Deck Guidelines
 - Presentation Guidelines

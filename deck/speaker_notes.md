@@ -1,4 +1,4 @@
-# Orbital Curbside — DECA Innovation Plan: speaker notes
+# Orbital Curbside — DECA Start-Up Business Plan: speaker notes
 Word-for-word scripts. Text in [brackets] is a stage cue, not spoken. "Q&A backup" lines are for judge questions.
 
 ## Slide 1: cover
@@ -86,25 +86,19 @@ Q&A backup: Why agencies first? They have budgets now. Companies own their satel
 
 ## Slide 9: first-route
 
-"So who are our first customers? India, France and the US. Our first trip removes ten old rockets they left in orbit.
+"Our first target customers are India, France and the United States. Our first trip removes ten old rockets those three countries left in orbit. They are easy to reach, and all three have promised to cut space trash. Nobody has signed with us yet; they are who we go to first.
 
-Why these ten? First, they are easy to reach. They circle Earth right where cheap, shared SpaceX launches already go, so our truck makes its first pickup just eighty days after launch.
+How do we reach them? Three ways. One: we bid on government cleanup contracts. Europe, Japan, the UK and the US have each already paid for one. Two: we team up with a spacecraft builder that already sells to space agencies. Three, later: we sell direct to satellite companies, through their insurers."
 
-Second, their owners want them gone. Under space law, every object still belongs to the country that launched it. These belong to three countries that have all promised to cut space trash, and the US and Europe already pay for removals. Nobody has signed with us yet; they are who we go to first.
-
-Third, they lead to a bigger job: a hundred forty-two Soviet-era rockets, the same type that shows up on experts' list of the fifty most dangerous objects. But Russia must agree, and getting there takes a year of thrusting, so those cost about thirteen million each."
-
-Q&A backup: The stages: 4 Indian PSLV, 4 French Ariane and 2 US (Agena, Delta) upper stages, 600–1,900 kg each, in the sun-synchronous band at 650–850 km. Legal basis: Outer Space Treaty, Article VIII (state of registry keeps jurisdiction and control). Are these the most dangerous objects? No, and say so: the first route is chosen for consent and cheap access, to prove the truck works. The most-dangerous list is mostly Russian/Soviet (34 of 50) and Chinese (10); 11 SL-8 stages were on the 2021 list (McKnight et al. 2021).
+Q&A backup: The 10 old rockets: 4 Indian PSLV, 4 French Ariane and 2 US (Agena, Delta), 600–1,900 kg each. Legal basis: Outer Space Treaty, Article VIII. Next: 142 old Soviet rockets, which need Russia's permission and cost about $13M each.
 
 ## Slide 10: one-trip
 
-"Here's what makes us different. Today, every piece of trash gets its own custom mission, at forty to ninety-three million dollars each.
+"So what makes us different? Today, companies like Astroscale, ClearSpace and Starfish Space remove one or two pieces per mission, at forty to ninety-three million dollars per piece. We remove ten pieces in one mission, for about fifteen million each.
 
-We run a route instead. One truck, one launch, ten stops. Because the expensive parts, the spacecraft and the launch, are shared by ten pickups, our model comes out at about twelve million dollars per piece.
+Why is that hard to copy? One: their spacecraft are built for one job; ours is designed around ten rocket kits from the start. Two: our route software already plans ten-stop trips, and its fuel math is checked against NASA's. Three: we sign whole routes, so once a country agrees to a ten-piece route with us, a rival has to win it away."
 
-And we price it like a garbage route: a fixed fee per piece, paid only when it's confirmed coming down."
-
-Q&A backup: Is multi-target removal new? The idea has been studied (ESA's GTOC9 contest in 2017, Di Carlo and Vasile, a 2026 IAC paper), and Astroscale and ClearSpace are working on servicing more than one object. We know of no company selling a priced, multi-stop route on today's catalogue; we'd welcome being corrected.
+Q&A backup: Their prices are real public contracts (slide 7); ours is an estimate. Nothing in the physics stops a funded competitor, so partnering with one of them is also an option.
 
 ## Slide 11: secret
 
@@ -124,17 +118,7 @@ Q&A backup: The swing is called nodal precession, caused by Earth's oblateness (
 
 Q&A backup: The shared rocket drops the truck at about 550 km; the first old rocket is at about 830 km. The kit lowers the trash to about 250 km so the air drags it down within months. Grabbing is the least-proven part.
 
-## Slide 13: truck
-
-"This is the truck, from our 3D model. At launch it weighs about one thousand six hundred fifty kilograms, about as heavy as a car.
-
-It has electric engines that run on xenon gas and are about five times more fuel-efficient than chemical rockets. A robot arm to hold each old rocket steady. Ten rocket kits, one for each pickup. And solar wings that power the engines.
-
-More than half its launch weight is the kits. The fuel for the whole trip is only about two hundred kilograms."
-
-Q&A backup: Mass budget (first route): kits 852 kg, dry truck 600 kg, xenon 198 kg. Two Hall thrusters, 0.202 N each class, Isp 1,710 s. "5× more efficient" compares specific impulse (≈1,710 s vs ≈300 s for a chemical engine). An electric truck can run about five routes before its thrusters wear out.
-
-## Slide 14: proof
+## Slide 13: proof
 
 "You might ask: how do we know a high-schooler's math is right? Fair question, so I tested it.
 
@@ -151,7 +135,7 @@ Q&A backup:
 - Does this prove the price? No. It proves the fuel math. The biggest unknown in the price is what the truck costs to build (slide 16).
 - Any other check? Yes: my orbit predictions match SGP4, the standard tool for tracking real satellites, within 0.06° on one route and 0.30° on our first route.
 
-## Slide 15: demo
+## Slide 14: demo
 
 [CLIP CUE: in the presenting copy, each press of Next plays one step of the trip and then freezes on its last frame until you press again. Ten steps, about 40 seconds of motion. Talk while it is frozen. Back goes one step back. A plays it straight through, S skips to the next slide. No internet needed. In the PDF, and before you press Next, this slide is the day-by-day timeline of the route: point along it if you skip the clip. The clickable live demo (Start Demo.bat) is the backup for Q&A.]
 
@@ -181,19 +165,7 @@ Q&A backup:
 
 Q&A backup: The route comes from our Python planner, on real orbits from the 16 October catalogue. The truck is a concept sized from our mass budget, not a flight design. The clip is rendered from our own 3D model.
 
-## Slide 16: economics
-
-"Now the money. Every number here includes the launch.
-
-Today's missions cost forty to ninety-three million per piece. As a sanity check, if our truck picked up just one piece, our model says ninety-seven million: right in line with today.
-
-But with ten pickups on one trip, it drops to about twelve million per piece. And if we keep the truck and just send up new kits, about five million, for around fifty pickups.
-
-Out of twenty thousand simulated cases, eighty percent land between eleven and fifteen million. The biggest unknown is what the truck itself costs, and that's what I'm working hardest to pin down."
-
-Q&A backup: Where the money goes on one route: truck $80M, kits $15M (10 × assumed $1.5M), launch ≈$12.5M ($7,500/kg × 1,650 kg), operations ≈$7M, insurance ≈$7M. Price at a 20% margin: ≈$15.3M. A dedicated rocket instead of a rideshare adds $4–7M per piece.
-
-## Slide 17: risks-roadmap
+## Slide 15: risks-roadmap
 
 "What could stop us? Four things, and here's what we do about each.
 
@@ -208,6 +180,28 @@ Falling pieces: the kit lowers the old rocket until the air drags it down and it
 The plan: talk to customers and experts this year, sign a partner, fly a small test trip, then our first ten-pickup truck from 2029."
 
 Q&A backup: Has anyone grabbed one yet? Not yet. Only bring this up if asked: a Japanese mission (ADRAS-J2) plans to try around 2027–28, which would prove the method we rely on. Why not build the arm ourselves? It's the hardest, least-proven part, and funded companies (Astroscale, ClearSpace) are already on it. Our edge is the route and the pricing. A rideshare as heavy as our truck needs a custom quote above the 831 kg standard port limit.
+
+## Slide 16: economics
+
+"Now the money. Every number here includes the launch.
+
+Today's missions cost forty to ninety-three million per piece. As a sanity check, if our truck picked up just one piece, our model says ninety-seven million: right in line with today.
+
+But with ten pickups on one trip, it drops to about twelve million per piece. And if we keep the truck and just send up new kits, about five million, for around fifty pickups.
+
+Out of twenty thousand simulated cases, eighty percent land between eleven and fifteen million. The biggest unknown is what the truck itself costs, and that's what I'm working hardest to pin down."
+
+Q&A backup: Where the money goes on one route: truck $80M, kits $15M (10 × assumed $1.5M), launch ≈$12.5M ($7,500/kg × 1,650 kg), operations ≈$7M, insurance ≈$7M. Price at a 20% margin: ≈$15.3M. A dedicated rocket instead of a rideshare adds $4–7M per piece.
+
+## Slide 17: revenue
+
+"Here's how we make money. We charge a fixed fee for each piece of trash we remove: about fifteen point three million dollars. One trip removes ten pieces, so it brings in about a hundred fifty-three million.
+
+The trip costs about a hundred twenty-two million. The biggest cost is building the truck, at eighty million. That leaves about thirty-one million in profit per trip, or twenty percent.
+
+We track four numbers: our cost per piece, how many pieces we remove per trip, how many pieces are signed before we launch, and what a piece costs once the truck is reused."
+
+Q&A backup: Price is cost plus a 20% margin. With a reused truck the cost per piece falls to about $5.2M. The biggest unknown is the truck's build cost ($50–115M). We tested 20,000 what-if cases and 8 out of 10 landed between $11.2M and $15.4M per piece.
 
 ## Slide 18: conclusion
 
