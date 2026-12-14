@@ -337,7 +337,7 @@ S["crashes"] = section("crashes", D,
             + p("<b>About 5 a year.</b> NASA's studies say removing about 5 big pieces a year could stop the "
                 "problem from getting worse.", 26, extra="margin-top:16px")
             + _stages(7, D["acc"], D["acc"]).replace('style="display:flex;', 'style="display:flex;margin-top:44px;')
-            + p("<b>About 7 a year.</b> What one of our trucks could remove, by our estimate.", 26,
+            + p("<b>7 to 8 a year.</b> What one of our trucks could remove, starting with mid-size old rockets.", 26,
                 extra="margin-top:16px"),
             f'flex:1;padding:34px 0 0 56px;border-left:1px solid {D["rule"]}'),
         "gap:56px;margin-top:26px")
@@ -378,7 +378,7 @@ S["cost-today"] = section("cost-today", L,
         + col(p("And the rules just got stricter", 30, extra="font-weight:700;padding-bottom:16px")
               + _rule_item("5 years", "New US rule: dead satellites must come down within 5 years.")
               + _rule_item("1 in 10", "The rule accepts that up to 1 in 10 satellites will fail to come down. Those need a pickup.")
-              + _rule_item("$1.1–1.6B", "The 2025 market for tracking and removing space trash (analysts' estimates). One of our trips is $153M."),
+              + _rule_item("$1.1–1.6B", "The 2025 market for tracking and removing space trash. Removing all ~500 big pieces at our price: $7.6B."),
               "flex:1"),
         "gap:110px;margin-top:54px;align-items:flex-start")
     + note("one or two pieces each!", 290, 900, -3, 46, L["acc"], 420, "right")
@@ -407,9 +407,9 @@ S["who-pays"] = section("who-pays", L,
         _seg("1", "Space agencies", "ESA · Japan · UK · US",
              "Their old rockets are up there, and several already pay for cleanup.",
              "Contracts, paid in steps as the work gets done.", True)
-        + _seg("2", "Satellite companies", "Iridium · OneWeb · Planet",
+        + _seg("2", "Satellite companies", "Later customers",
                "New rules: newer satellites must come down within 5 years. Some will fail.",
-               "A fixed fee per satellite removed.")
+               "A fixed fee per satellite, once reuse lowers our price.")
         + _seg("3", "Insurers", "Companies that insure satellites",
                "They pay out when satellites are lost or hit.",
                "Removal included in insurance policies, once it's proven to work."),
@@ -446,9 +446,9 @@ def _chan(n, title, text):
 
 
 S["first-route"] = section("first-route", D, row(
-    col(h("Our first target customers: India, France and the US.", 70)
-        + p("Our first planned route: 10 old rockets these three countries left in orbit. Nobody has signed yet. "
-            "The US and Europe (France is a member) already pay for cleanups.", 29, extra="margin-top:22px")
+    col(h("Our first route: 10 old rockets from India, France and the US.", 66)
+        + p("<b>Who we ask to pay first:</b> the US and Europe's space agency (France is a member). Both already "
+            "buy cleanups. India has not paid for one yet. Nobody has signed.", 29, extra="margin-top:22px")
         + row(_flag(4, "from India", D["fg"], D["fg"]) + _flag(4, "from France", "transparent", D["fg"])
               + _flag(2, "from the US", "#6E7176", "#6E7176"), "gap:50px;margin-top:40px")
         + p("<b>Next route:</b> 142 old Soviet rockets, among the most dangerous trash in orbit. "
@@ -518,11 +518,11 @@ S["one-trip"] = section("one-trip", D,
             "width:800px;flex:none")
         + col(p("Why it is hard to beat", 34, extra="font-weight:700;letter-spacing:-0.6px;padding-bottom:16px")
               + _chan("1", "Designed for ten from the start",
-                      "Contracts so far remove 1 or 2 pieces each. A rival needs a new spacecraft to match us.")
+                      "Contracts so far remove 1 or 2 pieces each. Ours removes 10.")
               + _chan("2", "Our cost keeps falling",
                       "Reusing the truck takes our cost from $12.2M to $5.2M per piece.")
-              + _chan("3", "The route planner is already built",
-                      "It plans ten-stop trips and matches a NASA lab's published answers within about 2%."),
+              + _chan("3", "First to sign a route keeps it",
+                      "Once a customer signs a ten-piece route with us, a rival has to win it away."),
               "flex:1"),
         "gap:90px;margin-top:70px;align-items:flex-start")
     + foot(D, 10, "IV · Value Proposition &amp; Competitive Advantage",
@@ -811,7 +811,7 @@ S["conclusion"] = section("conclusion", D, full(
             + _take("1", "Space trash is dead satellites and old rockets. Removing just the worst 50 cuts the "
                     "danger about in half.")
             + _take("2", "Cleanup costs $40–93M per piece today. We charge about $15M and still earn $31M a trip.")
-            + _take("3", "One truck makes ten pickups per trip, and our math is checked against NASA's."),
+            + _take("3", "One truck makes ten pickups per trip, and our fuel math is checked against a NASA lab's."),
             "width:800px;flex:none")
         + col(p("Our ask", 28, D["acc"], "font-weight:700")
               + num("$750,000", 140, D["acc"], "margin-top:8px")
@@ -853,7 +853,7 @@ S["revenue"] = section("revenue", D,
             + _money("The rocket ride to space", "$12.5M") + _money("Insurance", "$7.4M")
             + _money("Running the trip for 16 months", "$6.7M") + _money("Fuel", "$0.6M")
             + _money("Total cost", "$122M", True)
-            + row(num("$31M", 130, D["acc"], "flex:none") + p("profit per trip.<br>That is 20% of revenue.", 28),
+            + row(num("$31M", 130, D["acc"], "flex:none") + p("profit per trip (20% of revenue).<br>Our price is still less than half the cheapest contract today.", 26),
                   f'gap:26px;align-items:center;padding-top:20px;border-top:3px solid {D["fg"]}'),
             "width:760px;flex:none")
         + col(p("The numbers we track", 34, extra="font-weight:700;letter-spacing:-0.6px;padding-bottom:14px")
@@ -861,8 +861,9 @@ S["revenue"] = section("revenue", D,
               + _metric("10", "Pieces removed per trip", "More pickups share the cost of one truck.")
               + _metric("10", "Pieces signed before launch", "We fly when a full route is under contract.")
               + _metric("$5.2M", "Cost per piece with a reused truck", "Reuse is where profit grows.")
-              + p("<b>Biggest risk:</b> if the truck costs its high estimate ($115M), a piece costs $16.0M, more than "
-                  "our price. So we fix the truck's price with its builder before we sign a customer.", 24,
+              + p("<b>Biggest risks:</b> if the truck costs its high estimate ($115M), a piece costs $16.0M, more than "
+                  "our price. A rocket of our own instead of a shared one adds $4–7M per piece. So we fix both "
+                  "prices before we sign a customer.", 23,
                   extra=f'padding-top:16px;border-top:1px solid {D["rule"]}'),
               "flex:1"),
         "gap:90px;margin-top:34px;align-items:flex-start")
@@ -958,13 +959,13 @@ S["appendix"] = section("appendix", L,
             f'<th style="{_AH}">Low · our guess · high</th><th style="{_AH}">Source</th></tr>'
             + _in("Building the truck", "$50 · 80 · 115M", "NASA study (2023); middle value is our assumption")
             + _in("Each rocket kit", "$0.5 · 1.5 · 3.0M", "Our assumption: no public price exists")
-            + _in("Rocket ride", "$7.0 · 7.5 · 15k per kg", "SpaceX shared launch; the truck climbs the rest")
+            + _in("Rocket ride", "$7.0 · 7.5 · 15k per kg", "SpaceX shared-launch price; our size needs a custom quote")
             + _in("Fuel (xenon gas)", "$2.8 · 2.8 · 12k per kg", "Market reports (2024–26)")
             + _in("Running the trip", "$3 · 5 · 10M a year", "Our assumption")
             + _in("Insurance", "5 · 8 · 12%", "Our assumption, as a share of truck + launch")
             + _in("Spare fuel", "10 · 10 · 25%", "Sized from our checks against NASA")
             + _in("The truck", "600 kg empty; electric (Hall) engines; 10 days at each stop")
-            + _in("The kits", "Solid rocket motor, about 85 kg each; lowers the trash to 250 km so the air drags it down")
+            + _in("The kits", "Solid rocket motor, 50 to 130 kg, sized to each old rocket; lowers it to 250 km so the air drags it down")
             + "</table>", "width:900px;flex:none")
         + col(p("What changes the price most", 34, extra="font-weight:700;letter-spacing:-0.6px")
               + p("Price per piece if one cost goes from its low to its high value and the rest stay the same. The black line is our $12.2M.",

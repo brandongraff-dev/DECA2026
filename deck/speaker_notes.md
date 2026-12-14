@@ -74,19 +74,19 @@ Q&A backup: Contract values: ClearSpace-1 (ESA, 2020) €86M; ADRAS-J2 (JAXA, 20
 
 ## Slide 8: who-pays
 
-"Who pays to take out the trash? Three customers, in the order they'll pay.
+"So who pays to take out the trash? Three kinds of customer, in the order they'd buy.
 
-First, space agencies: Europe, Japan, the UK and the US. Their old rockets are up there, and they're already signing cleanup contracts.
+First, space agencies. Their old rockets are up there, and they already pay for cleanup. Four of them have each paid fifty-two to ninety-three million dollars since 2020 to remove just one or two pieces. They buy with contracts and pay in steps as the work gets done.
 
-Second, satellite companies like Iridium and OneWeb. They must bring dead satellites down within five years, and some will fail. But listen to Iridium's CEO: at millions per satellite, he said, it doesn't make sense. So companies need a much lower price, which is exactly what a route gives.
+Second, later on, satellite companies. New rules say newer satellites must come down within five years, and some will fail. Today's price is too high for them, so they come once reusing the truck lowers our price.
 
-Third, insurers, who pay out when satellites are lost. They'll join once removal is proven."
+Third, insurers, once it's proven to work."
 
-Q&A backup: Why agencies first? They have budgets now. Companies own their satellites, which makes them legally simple, but they're price-sensitive, so they're early design partners. 24 dead first-generation Iridium satellites are still in orbit (Oct 2026 data); a 10-stop route through them models ≈$12.5M each. Rocket Lab agreed to buy Iridium in June 2026 (≈$8B).
+Q&A backup: The four contracts are on slide 7 (ESA, Japan, the UK and the US). Iridium's CEO said in 2019 that millions per satellite was too much, which is why satellite companies are later customers, not first ones.
 
 ## Slide 9: first-route
 
-"Our first target customers are India, France and the United States. Our first trip removes ten old rockets those three countries left in orbit. They are easy to reach, and all three have promised to cut space trash. Nobody has signed with us yet; they are who we go to first.
+"Our first route is ten old rockets that India, France and the United States left in orbit. Who do we ask to pay first? The US and Europe's space agency, which France belongs to. Both already buy cleanups. India has not paid for one yet, and nobody has signed with us.
 
 How do we reach them? Three ways. One: we bid on government cleanup contracts. Europe, Japan, the UK and the US have each already paid for one. Two: we team up with a spacecraft builder that already sells to space agencies. Three, later: we sell direct to satellite companies, through their insurers."
 
