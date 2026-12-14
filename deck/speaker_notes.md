@@ -36,7 +36,7 @@ Our fix: one spacecraft that picks up ten pieces per trip, like a garbage truck 
 
 Who pays: space agencies first, then satellite companies and insurers, with a fixed fee for each piece we remove.
 
-And the price: our model says about twelve million dollars per piece, including the launch. Today it's forty to ninety-three million."
+And the price: about fifteen million dollars per piece. Our cost is about twelve. Today it's forty to ninety-three million."
 
 Q&A backup: Why "our model"? Nobody has flown this yet. Every number comes from our open-source model, checked against NASA JPL's competition-winning solution, with every assumption in the appendix.
 
@@ -159,7 +159,7 @@ Q&A backup:
 
 [Next: 9 Drive on] "And the truck drives on: it parks, lets Earth line up the next orbit, and hops over."
 
-[Next: 10 Ten pickups] "Ten stops in one trip, sixteen months, about twelve million dollars per piece."
+[Next: 10 Ten pickups] "Ten stops in one trip, sixteen months, about twelve million dollars of cost per piece."
 
 [About 75 seconds with the talking. Short on time? Press A and talk over it: 40 seconds. Then Next.]
 
@@ -187,7 +187,7 @@ Q&A backup: Has anyone grabbed one yet? Not yet. Only bring this up if asked: a 
 
 Today's missions cost forty to ninety-three million per piece. As a sanity check, if our truck picked up just one piece, our model says ninety-seven million: right in line with today.
 
-But with ten pickups on one trip, it drops to about twelve million per piece. And if we keep the truck and just send up new kits, about five million, for around fifty pickups.
+But with ten pickups on one trip, our cost drops to about twelve million per piece. We would charge about fifteen. And if we keep the truck and just send up new kits, about five million, for around fifty pickups.
 
 Out of twenty thousand simulated cases, eighty percent land between eleven and fifteen million. The biggest unknown is what the truck itself costs, and that's what I'm working hardest to pin down."
 
@@ -201,7 +201,7 @@ The trip costs about a hundred twenty-two million. The biggest cost is building 
 
 We track four numbers: our cost per piece, how many pieces we remove per trip, how many pieces are signed before we launch, and what a piece costs once the truck is reused."
 
-Q&A backup: Price is cost plus a 20% margin. With a reused truck the cost per piece falls to about $5.2M. The biggest unknown is the truck's build cost ($50–115M). We tested 20,000 what-if cases and 8 out of 10 landed between $11.2M and $15.4M per piece.
+Q&A backup: The price leaves a 20% profit margin (cost $12.2M, price $15.3M). If the truck costs its high estimate of $115M, a piece costs $16.0M, above our price, so the truck's price gets fixed with the builder before we sign a customer. Each later route with a reused truck uses about 135 kg of fuel. With a reused truck the cost per piece falls to about $5.2M. The biggest unknown is the truck's build cost ($50–115M). We tested 20,000 what-if cases and 8 out of 10 landed between $11.2M and $15.4M per piece.
 
 ## Slide 18: conclusion
 

@@ -290,7 +290,7 @@ S["junk"] = section("junk", D, full(
               + _stat("16,000", "of them still work. The rest is trash.")
               + _stat("27,000 km/h", "is how fast they travel. A hit at that speed destroys a satellite."),
               "margin-top:34px")
-        + p("<b>Why it matters:</b> GPS, weather forecasts and internet all run on satellites that fly through "
+        + p("<b>Why it matters:</b> weather forecasts, maps and internet all use satellites that fly through "
             "this trash.", 28, extra=f'padding-top:20px;border-top:1px solid {D["rule"]}'),
         "width:640px")
     + note("every dot is a<br>real object", 800, 70, -4, 50, width=300).replace(
@@ -369,7 +369,7 @@ S["cost-today"] = section("cost-today", L,
     + p("Today each cleanup is a whole mission built to remove just one or two pieces.", 32, L["mut"], "width:1240px;margin-top:22px")
     + row(
         col(f'<table style="width:100%;border-collapse:collapse"><tr><th style="{_TH}">Who paid</th>'
-            f'<th style="{_TH};text-align:center">Pieces</th><th style="{_TH};text-align:right">Price</th></tr>'
+            f'<th style="{_TH};text-align:center">Pieces</th><th style="{_TH};text-align:right">Total price</th></tr>'
             + _cost("Europe (ESA), 2020", "1", "€86M")
             + _cost("Japan (JAXA), 2024", "1", "≈$82M")
             + _cost("UK Space Agency, Oct 2026", "2", "≈$80M")
@@ -378,7 +378,7 @@ S["cost-today"] = section("cost-today", L,
         + col(p("And the rules just got stricter", 30, extra="font-weight:700;padding-bottom:16px")
               + _rule_item("5 years", "New US rule: dead satellites must come down within 5 years.")
               + _rule_item("1 in 10", "The rule accepts that up to 1 in 10 satellites will fail to come down. Those need a pickup.")
-              + _rule_item("$1.1–1.6B", "The market for tracking and removing space trash in 2025, by analysts' estimates."),
+              + _rule_item("$1.1–1.6B", "The 2025 market for tracking and removing space trash (analysts' estimates). One of our trips is $153M."),
               "flex:1"),
         "gap:110px;margin-top:54px;align-items:flex-start")
     + note("one or two pieces each!", 290, 900, -3, 46, L["acc"], 420, "right")
@@ -408,22 +408,21 @@ S["who-pays"] = section("who-pays", L,
              "Their old rockets are up there, and several already pay for cleanup.",
              "Contracts, paid in steps as the work gets done.", True)
         + _seg("2", "Satellite companies", "Iridium · OneWeb · Planet",
-               "Must bring dead satellites down within 5 years. Some will fail.",
+               "New rules: newer satellites must come down within 5 years. Some will fail.",
                "A fixed fee per satellite removed.")
         + _seg("3", "Insurers", "Companies that insure satellites",
                "They pay out when satellites are lost or hit.",
                "Removal included in insurance policies, once it's proven to work."),
         "margin-top:64px")
-    + row(
-        f'<p style="font-family:Georgia, serif;font-size:150px;line-height:0.8;color:{L["acc"]};flex:none">“</p>'
-        + col(p("I expect the cost is really in the millions or tens of millions, at which price "
-                "I know it doesn't make sense.", 34, extra="font-style:italic;line-height:1.3")
-              + p("Matt Desch, CEO of Iridium (2019), on removing its dead satellites", 24, L["mut"],
-                  "margin-top:8px")),
-        f'gap:24px;margin-top:46px;padding-top:34px;border-top:2px solid {L["fg"]};align-items:flex-start')
+    + row(num("4", 150, L["acc"], "flex:none")
+          + col(p("space agencies have each paid $52–93M since 2020 to remove just 1 or 2 pieces.", 36,
+                  extra="font-weight:700;line-height:1.25")
+                + p("They already buy cleanup. What they need is a lower price per piece.", 30, L["mut"],
+                    "margin-top:8px")),
+          f'gap:34px;margin-top:46px;padding-top:34px;border-top:2px solid {L["fg"]};align-items:center')
     + note("pays first", 300, 190, -6, 48, L["acc"], 240)
     + arrow((292, 222), (220, 216), (178, 262), L["acc"])
-    + foot(L, 8, "III · Customer Segments &amp; Channels", "Numbered by who pays first · Quote: C. Henry, SpaceNews, 30 Dec 2019"),
+    + foot(L, 8, "III · Customer Segments &amp; Channels", "Numbered by who pays first · The four contracts are listed on slide 7"),
     pad="84px 112px 120px")
 
 # 9 ─ first route ─────────────────────────────────────────────────────────────
@@ -448,10 +447,12 @@ def _chan(n, title, text):
 
 S["first-route"] = section("first-route", D, row(
     col(h("Our first target customers: India, France and the US.", 70)
-        + p("Our first trip removes 10 old rockets these three countries left in orbit. They are easy to "
-            "reach, and all three have promised to cut space trash.", 29, extra="margin-top:22px")
+        + p("Our first planned route: 10 old rockets these three countries left in orbit. Nobody has signed yet. "
+            "The US and Europe (France is a member) already pay for cleanups.", 29, extra="margin-top:22px")
         + row(_flag(4, "from India", D["fg"], D["fg"]) + _flag(4, "from France", "transparent", D["fg"])
-              + _flag(2, "from the US", "#6E7176", "#6E7176"), "gap:50px;margin-top:44px"),
+              + _flag(2, "from the US", "#6E7176", "#6E7176"), "gap:50px;margin-top:40px")
+        + p("<b>Next route:</b> 142 old Soviet rockets, among the most dangerous trash in orbit. "
+            "That one needs Russia's permission.", 25, D["mut"], "margin-top:30px"),
         "width:800px;flex:none")
     + col(
         p("How we reach them", 38, extra="font-weight:700;letter-spacing:-0.6px;padding-bottom:20px")
@@ -515,13 +516,13 @@ S["one-trip"] = section("one-trip", D,
             + p("Price per piece removed. Theirs are real contracts; ours is our estimate.", 23, D["mut"],
                 f'padding-top:16px;border-top:1px solid {D["rule"]}'),
             "width:800px;flex:none")
-        + col(p("Why it is hard to copy", 34, extra="font-weight:700;letter-spacing:-0.6px;padding-bottom:16px")
-              + _chan("1", "Their spacecraft are built for one job",
-                      "Ours is designed around ten rocket kits from the start.")
-              + _chan("2", "Our route software already works",
-                      "It plans ten-stop trips, and its fuel math is checked against NASA's.")
-              + _chan("3", "We sign whole routes",
-                      "Once a country agrees to a ten-piece route with us, a rival has to win it away."),
+        + col(p("Why it is hard to beat", 34, extra="font-weight:700;letter-spacing:-0.6px;padding-bottom:16px")
+              + _chan("1", "Designed for ten from the start",
+                      "Contracts so far remove 1 or 2 pieces each. A rival needs a new spacecraft to match us.")
+              + _chan("2", "Our cost keeps falling",
+                      "Reusing the truck takes our cost from $12.2M to $5.2M per piece.")
+              + _chan("3", "The route planner is already built",
+                      "It plans ten-stop trips and matches a NASA lab's published answers within about 2%."),
               "flex:1"),
         "gap:90px;margin-top:70px;align-items:flex-start")
     + foot(D, 10, "IV · Value Proposition &amp; Competitive Advantage",
@@ -637,7 +638,7 @@ def _match(label, sub, value, width, color):
 
 
 S["proof"] = section("proof", D,
-    h("Is our fuel math right? We tested it against NASA.", 80)
+    h("Is our fuel math right? We checked it against a NASA lab.", 80)
     + row(
         col(_check("Why it matters", "Fuel sets how heavy the truck is and what a trip costs.")
             + _check("The test", "In a 2017 contest, a NASA lab planned a cleanup trip with 113 hops and "
@@ -647,7 +648,7 @@ S["proof"] = section("proof", D,
         + col(p("Total engine push for all 113 hops", 26, D["mut"], "padding-bottom:6px")
               + _match("NASA's answer", "the contest winner", "100%", 620, D["mut"])
               + _match("Our answer", "same hops, our math", "98%", 606, D["acc"])
-              + p("<b>We are 2.2% apart.</b>", 34,
+              + p("<b>We are about 2% apart.</b> We still carry 10% spare fuel.", 32,
                   extra=f'margin-top:14px;padding-top:22px;border-top:3px solid {D["fg"]}'),
               "flex:1"),
         "gap:80px;margin-top:44px;align-items:flex-start")
@@ -735,7 +736,7 @@ _hatch = f'background:repeating-linear-gradient(135deg, {PINK} 0 5px, #3A1727 5p
 S["economics"] = section("economics", D,
     f'<h2 style="font-family:{SANS};font-size:70px;font-weight:600;line-height:1.1;letter-spacing:2.1px;'
     f'text-transform:uppercase">'
-    f'More pickups per trip,<br><span style="color:{D["acc"]}">lower price per piece.</span></h2>'
+    f'More pickups per trip,<br><span style="color:{D["acc"]}">lower cost per piece.</span></h2>'
     + col(
         p("Pricing: what it costs to remove one piece of trash", 26, D["mut"], "padding-bottom:14px")
         + _bar("Today's missions", "real contracts that remove 1 or 2 pieces", "$40–93M", 40, 93, _hatch, PINK)
@@ -771,12 +772,12 @@ def _when(year, text, now=False):
 S["risks-roadmap"] = section("risks-roadmap", L,
     h("What could stop us, and what we do about it.", 80)
     + col(
-        _risk("Grabbing it", "Catching a slowly spinning old rocket is the hardest part. We team up with a "
-              "company that builds robot arms, and practise on a small test trip first.")
+        _risk("Grabbing it", "Nobody has caught a spinning old rocket yet. We team up with a company that builds "
+              "robot arms, and prove it on a small test trip before building the full truck.")
         + _risk("Cost", "Our truck and kit prices are estimates. I am checking them with people who build "
                 "spacecraft.")
         + _risk("Permission", "Every piece of trash belongs to a country. We start with ones that promised to cut space trash.")
-        + _risk("Falling pieces", "The air drags it down and it burns up. Extra-heavy pieces are steered over open ocean."),
+        + _risk("Falling pieces", "The air drags it down within months and most of it burns up. We study what survives first."),
         "margin-top:36px")
     + row(_when("2026–27", "Talk to customers and experts; design the rocket kit", True)
           + _when("2027–28", "Sign a partner to build the arm and spacecraft")
@@ -813,14 +814,14 @@ S["conclusion"] = section("conclusion", D, full(
             + _take("3", "One truck makes ten pickups per trip, and our math is checked against NASA's."),
             "width:800px;flex:none")
         + col(p("Our ask", 28, D["acc"], "font-weight:700")
-              + num("$750,000", 170, D["acc"], "margin-top:8px")
+              + num("$750,000", 140, D["acc"], "margin-top:8px")
               + p("in pre-seed funding (a startup's first money) for the next 12 months", 27,
                   extra="margin:12px 0 20px")
               + _use("$400K", "Design and test the rocket kit")
               + _use("$200K", "Plan a small test trip with a spacecraft partner")
               + _use("$150K", "Win our first customers and the owners' written OK")
-              + p("<b>Why this amount:</b> these are the three things we need before a space agency can sign "
-                  "a first contract.", 25, D["mut"], f'padding-top:14px;border-top:1px solid {D["rule"]}'),
+              + p("<b>Who pays for the truck?</b> The customer. Agencies pay in steps, and we launch only when "
+                  "10 pieces are signed. This money gets us to that contract.", 25, f'padding-top:14px;border-top:1px solid {D["rule"]}'),
               f'flex:1;padding-left:60px;border-left:1px solid {D["rule"]}'),
         "gap:60px;margin-top:40px;align-items:flex-start")
     + foot(D, 18, "VII · Conclusion &amp; Financial Request"),
@@ -859,7 +860,10 @@ S["revenue"] = section("revenue", D,
               + _metric("$12.2M", "Cost per piece removed", "If this rises above our price, we lose money.")
               + _metric("10", "Pieces removed per trip", "More pickups share the cost of one truck.")
               + _metric("10", "Pieces signed before launch", "We fly when a full route is under contract.")
-              + _metric("$5.2M", "Cost per piece with a reused truck", "Reuse is where profit grows."),
+              + _metric("$5.2M", "Cost per piece with a reused truck", "Reuse is where profit grows.")
+              + p("<b>Biggest risk:</b> if the truck costs its high estimate ($115M), a piece costs $16.0M, more than "
+                  "our price. So we fix the truck's price with its builder before we sign a customer.", 24,
+                  extra=f'padding-top:16px;border-top:1px solid {D["rule"]}'),
               "flex:1"),
         "gap:90px;margin-top:34px;align-items:flex-start")
     + foot(D, 17, "VI · Revenue &amp; Key Metrics",
