@@ -320,7 +320,8 @@ def _stages(n, fill, border):
 S["crashes"] = section("crashes", D,
     h("The big pieces are the real danger.", 84)
     + p("<b>The cause:</b> for decades, no rule made anyone bring old satellites and rockets back down. "
-        "<b>Why now:</b> every crash makes more trash, so it keeps growing even if nothing new is launched.", 28,
+        "<b>Why now:</b> every crash makes more trash, so it keeps growing. The Space Station has already had to dodge "
+        "trash 41 times.", 28,
         extra="margin-top:18px;width:1640px")
     + row(
         col(
@@ -374,7 +375,7 @@ S["cost-today"] = section("cost-today", L,
             + _cost("Europe (ESA), 2020", "1", "€86M")
             + _cost("Japan (JAXA), 2024", "1", "≈$82M")
             + _cost("UK Space Agency, Oct 2026", "2", "≈$80M")
-            + _cost("US Space Development Agency, 2026", "1 or more", "$52.5M")
+            + _cost("US Space Development Agency, 2026", "1", "$52.5M")
             + "</table>", "width:900px;flex:none")
         + col(p("And the rules just got stricter", 30, extra="font-weight:700;padding-bottom:16px")
               + _rule_item("5 years", "New US rule: dead satellites must come down within 5 years.")
@@ -390,7 +391,7 @@ S["cost-today"] = section("cost-today", L,
     pad="84px 112px 120px")
 
 # 8 ─ who pays ────────────────────────────────────────────────────────────────
-def _seg(n, name, who, why, how, first=False):
+def _seg(n, name, who, why, how, fit, first=False):
     edge = "" if first else f'border-left:1px solid {L["rule"]};padding-left:48px;'
     lab = f'font-size:21px;font-weight:600;color:{L["mut"]};margin-top:22px'
     return col(
@@ -398,31 +399,35 @@ def _seg(n, name, who, why, how, first=False):
                                         + p(who, 24, L["mut"], "margin-top:4px"), "padding-bottom:10px"),
             "gap:24px;align-items:flex-end")
         + f'<p style="{lab}">Why they care</p>' + p(why, 28)
-        + f'<p style="{lab}">How they buy</p>' + p(how, 28),
+        + f'<p style="{lab}">How they buy</p>' + p(how, 28)
+        + f'<p style="{lab}">Why we fit</p>' + p(fit, 28),
         f'flex:1;{edge}padding-right:40px')
 
 
 S["who-pays"] = section("who-pays", L,
-    h("Who pays to take out the trash?", 88)
+    h("Who pays to take out the trash?", 80)
     + row(
         _seg("1", "Space agencies", "ESA · Japan · UK · US",
              "Their old rockets are up there, and several already pay for cleanup.",
-             "Contracts, paid in steps as the work gets done.", True)
+             "Contracts, paid in steps as the work gets done.",
+             "The same cleanup for a fraction of today's price.", True)
         + _seg("2", "Satellite companies", "Later customers",
                "New rules: newer satellites must come down within 5 years. Some will fail.",
-               "A fixed fee per satellite, once reuse lowers our price.")
+               "A fixed fee per satellite, once reuse lowers our price.",
+               "One price per satellite, with no mission of their own to run.")
         + _seg("3", "Insurers", "Companies that insure satellites",
                "They pay out when satellites are lost or hit.",
-               "Removal included in insurance policies, once it's proven to work."),
-        "margin-top:64px")
+               "Removal included in insurance policies, once it's proven to work.",
+               "Fewer crashes mean fewer payouts."),
+        "margin-top:40px")
     + row(num("4", 150, L["acc"], "flex:none")
           + col(p("space agencies have each signed a $52–93M contract since 2020 to remove just 1 or 2 pieces.", 36,
                   extra="font-weight:700;line-height:1.25")
                 + p("They already buy cleanup. What they need is a lower price per piece.", 30, L["mut"],
                     "margin-top:8px")),
-          f'gap:34px;margin-top:46px;padding-top:34px;border-top:2px solid {L["fg"]};align-items:center')
-    + note("pays first", 300, 190, -6, 48, L["acc"], 240)
-    + arrow((292, 222), (220, 216), (178, 262), L["acc"])
+          f'gap:34px;margin-top:30px;padding-top:26px;border-top:2px solid {L["fg"]};align-items:center')
+    + note("pays first", 300, 150, -6, 48, L["acc"], 240)
+    + arrow((292, 182), (236, 176), (196, 214), L["acc"])
     + foot(L, 8, "III · Customer Segments &amp; Channels", "Numbered by who pays first · The four contracts are listed on slide 7"),
     pad="84px 112px 120px")
 
@@ -448,8 +453,9 @@ def _chan(n, title, text):
 
 S["first-route"] = section("first-route", D, row(
     col(h("Our first route: 10 old rockets from India, France and the US.", 66)
-        + p("<b>Who we ask to pay first:</b> the US and Europe's space agency (France is a member). Both already "
-            "buy cleanups. India has not paid for one yet. Nobody has signed.", 29, extra="margin-top:22px")
+        + p("<b>Who pays first:</b> the US and Europe's space agency (France is a member), for their own six "
+            "rockets. Both already buy cleanups. From India we first ask only for permission, then offer the "
+            "same price. Nobody has signed yet.", 27, extra="margin-top:20px")
         + row(_flag(4, "from India", D["fg"], D["fg"]) + _flag(4, "from France", "transparent", D["fg"])
               + _flag(2, "from the US", "#6E7176", "#6E7176"), "gap:50px;margin-top:40px")
         + p("<b>Next route:</b> 142 old Soviet rockets, among the most dangerous trash in orbit. "
@@ -647,7 +653,7 @@ S["proof"] = section("proof", D,
                      "published the engine push needed for each one.")
             + _check("What we did", "We worked out the same 113 hops with our own math and compared."),
             "width:920px;flex:none")
-        + col(p("Total engine push for all 113 hops", 26, D["mut"], "padding-bottom:6px")
+        + col(p("Total engine push for all 113 hops (more push means more fuel)", 26, D["mut"], "padding-bottom:6px")
               + _match("NASA's answer", "the contest winner", "100%", 620, D["mut"])
               + _match("Our answer", "same hops, our math", "98%", 606, D["acc"])
               + p("<b>We are about 2% apart.</b> Ours runs slightly low, so we carry 10% spare fuel.", 30,
@@ -815,15 +821,15 @@ S["conclusion"] = section("conclusion", D, full(
             + _take("2", "Cleanup costs $40–93M per piece today. We charge about $15M and still earn $31M a trip.")
             + _take("3", "One truck makes ten pickups per trip, and our fuel math matches a NASA lab's within 2%."),
             "width:800px;flex:none")
-        + col(p("Our ask", 28, D["acc"], "font-weight:700")
-              + num("$750,000", 140, D["acc"], "margin-top:8px")
-              + p("in pre-seed funding (a startup's first money) for the next 12 months", 27,
-                  extra="margin:12px 0 20px")
-              + _use("$400K", "Design and test the rocket kit")
-              + _use("$200K", "Plan a small test trip with a spacecraft partner")
-              + _use("$150K", "Win our first customers and the owners' written OK")
-              + p("<b>Who pays for the truck?</b> The customer. Agencies pay in steps, and we launch only when "
-                  "10 pieces are signed. This money gets us to that contract.", 25, f'padding-top:14px;border-top:1px solid {D["rule"]}'),
+        + col(p("Our ask, and what it delivers in 12 months", 28, D["acc"], "font-weight:700")
+              + num("$750,000", 130, D["acc"], "margin-top:8px")
+              + p("<b>for 10% of the company.</b> This is pre-seed funding, a startup's first money, for the "
+                  "next 12 months.", 27, extra="margin:12px 0 18px")
+              + _use("$400K", "A designed and tested rocket kit")
+              + _use("$200K", "A test-trip plan with a spacecraft partner")
+              + _use("$150K", "A written letter of interest from a space agency")
+              + p("<b>Who pays for the truck?</b> The customer, in steps, starting when the contract is signed. "
+                  "We launch only when 10 pieces are signed.", 25, f'padding-top:14px;border-top:1px solid {D["rule"]}'),
               f'flex:1;padding-left:60px;border-left:1px solid {D["rule"]}'),
         "gap:60px;margin-top:40px;align-items:flex-start")
     + foot(D, 18, "VII · Conclusion &amp; Financial Request"),

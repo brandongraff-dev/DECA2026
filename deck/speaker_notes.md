@@ -207,7 +207,7 @@ Q&A backup: The price leaves a 20% profit margin (cost $12.2M, price $15.3M). If
 
 "Three things to remember. One: we don't need to remove all the trash; taking out the worst fifty would cut the danger about in half. Two: cleaning up costs forty to ninety-three million dollars per piece today; our route brings it to about twelve, including the launch. Three: one truck makes ten pickups per trip, and the math is checked against NASA.
 
-Our ask: seven hundred fifty thousand dollars in pre-seed funding for the next twelve months. Four hundred thousand designs and tests the rocket kit. Two hundred thousand plans a small test trip with a spacecraft partner. And one hundred fifty thousand signs our first customers and gets permissions.
+Our ask: seven hundred fifty thousand dollars for ten percent of the company. That's pre-seed funding, a startup's first money, for the next twelve months. In those twelve months it delivers three things: a designed and tested rocket kit, a test-trip plan with a spacecraft partner, and a written letter of interest from a space agency. Who pays for the truck? The customer, in steps, starting when the contract is signed. And we only launch when all ten pieces are signed.
 
 We don't chase the trash. We wait for it to line up. Thank you; I'm happy to take your questions."
 
